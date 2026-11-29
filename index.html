@@ -477,7 +477,7 @@ body.posanim-full section { flex:1 1 auto !important; overflow-y:auto !important
         <span class="text-sm font-black text-white">복기 스터디</span>
       </button>
     </div>
-    <div class="text-center mt-8 text-[11px] text-slate-600 font-bold">v815 · 로컬 파일</div>
+    <div class="text-center mt-8 text-[11px] text-slate-600 font-bold">v816 · 로컬 파일</div>
   </div>
 </div>
 <!-- 차트 원래 위치로 복원 -->
@@ -8495,7 +8495,7 @@ body.posanim-full section { flex:1 1 auto !important; overflow-y:auto !important
       TYPE_NAMES: { step_2_alt: "저점상승 후 다이버 돌파리테 롱", step_3: "크트키", step_3_fast: "다이버 롱", step_3_alt: "다이버 돌파 리테 롱", step_3_type_d: "리테 롱", step_3_type_f: "리테 숏", step_3_type_g: "1강", step_3_type_h: "빠른 1강 롱 진입", npc_manual: "npc 메뉴얼", missed: "차트 분석" },
       CAL_KEY: "antifomo_review_study_calendar_v1",
       PROG_KEY: "antifomo_review_study_progress_v1",
-      types: [], typeIdx: 0, list: [], idx: 0, phase: "guess", revealed: {}, correct: 0, totalReviews: 0, lastActual: null, lastCorrect: false, masked: true, currentSrc: "",
+      types: [], typeIdx: 0, list: [], idx: 0, phase: "guess", revealed: {}, correct: 0, totalReviews: 0, lastActual: null, lastCorrect: false, masked: true, currentSrc: "", studyTimeMs: 0, cardStartMs: 0, // v816: 1장당 평균 시간 (누적 체류 시간·현재 장 시작 시각)
       shuffle: function(arr) {
         var a = arr.slice();
         for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
@@ -8539,9 +8539,22 @@ body.posanim-full section { flex:1 1 auto !important; overflow-y:auto !important
         try { var v = JSON.parse(localStorage.getItem(this.CAL_KEY) || "[]"); if (!Array.isArray(v)) v = []; var seed = ["2026-11-01", "2026-11-10", "2026-11-12", "2026-11-27", "2026-11-28"]; seed.forEach(function(d) { if (v.indexOf(d) < 0) v.push(d); }); return v; } catch (e) { return ["2026-11-01", "2026-11-10", "2026-11-12", "2026-11-27", "2026-11-28"]; }
       },
       saveCalendar: function(dates) { try { localStorage.setItem(this.CAL_KEY, JSON.stringify(dates)); } catch (e) {} },
+      // v816: 스터디 1장당 평균 시간 — 장 체류 시간 누적
+      accumulateCardTime: function() {
+        if (!this.cardStartMs) return;
+        this.studyTimeMs += Date.now() - this.cardStartMs;
+        this.cardStartMs = 0;
+      },
+      startCardTimer: function() { this.cardStartMs = Date.now(); },
+      formatAvgTime: function(sec) {
+        if (!sec || sec <= 0) return "0초";
+        if (sec < 60) return sec + "초";
+        var m = Math.floor(sec / 60), s = sec % 60;
+        return s ? (m + "분 " + s + "초") : (m + "분");
+      },
       saveProgress: function() {
         try {
-          var data = { date: this.todayStr(), types: this.types, typeIdx: this.typeIdx, listIds: this.list.map(function(r) { return r.id; }), idx: this.idx, correct: this.correct, phase: this.phase, checked: this.checked, lastActual: this.lastActual, lastCorrect: this.lastCorrect };
+          var data = { date: this.todayStr(), types: this.types, typeIdx: this.typeIdx, listIds: this.list.map(function(r) { return r.id; }), idx: this.idx, correct: this.correct, phase: this.phase, checked: this.checked, lastActual: this.lastActual, lastCorrect: this.lastCorrect, studyTimeMs: this.studyTimeMs }; // v816: 누적 시간도 저장
           localStorage.setItem(this.PROG_KEY, JSON.stringify(data));
         } catch (e) {}
       },
@@ -8577,6 +8590,7 @@ body.posanim-full section { flex:1 1 auto !important; overflow-y:auto !important
         this.checked = s.checked || {};
         this.lastActual = s.lastActual || null;
         this.lastCorrect = !!s.lastCorrect;
+        this.studyTimeMs = s.studyTimeMs || 0; // v816: 누적 시간 복원
         var r = this.currentReview();
         var key = this.types[this.typeIdx];
         document.getElementById("rs2Progress").textContent = "유형 " + (this.typeIdx + 1) + "/" + this.types.length + " · " + this.typeName(key) + " · 복기 " + (this.idx + 1) + "/" + this.list.length;
@@ -8591,6 +8605,7 @@ body.posanim-full section { flex:1 1 auto !important; overflow-y:auto !important
         } else {
           this.renderReview();
         }
+        this.startCardTimer(); // v816: 이어보기 — 의견 단계에서도 타이머 시작 (renderReview에서 이미 시작한 경우 재설정일 뿐)
       },
       todayStr: function() {
         var d = new Date();
@@ -8663,6 +8678,7 @@ body.posanim-full section { flex:1 1 auto !important; overflow-y:auto !important
         modal.classList.add("flex");
       },
       close: function() {
+        if (this.types && this.types.length && this.typeIdx < this.types.length) { this.accumulateCardTime(); this.saveProgress(); } // v816: 닫을 때 현재 장 체류 시간 누적·저장
         var modal = document.getElementById("reviewStudyModal");
         if (modal) { modal.classList.add("hidden"); modal.classList.remove("flex"); }
         var entry = document.getElementById("rs2EntryModal");
@@ -8777,6 +8793,8 @@ body.posanim-full section { flex:1 1 auto !important; overflow-y:auto !important
         this.types = this.shuffle(Object.keys(this.allByType));
         this.typeIdx = 0;
         this.correct = 0;
+        this.studyTimeMs = 0; // v816: 새 스터디 — 누적 시간 초기화
+        this.cardStartMs = 0;
         this.loadType();
         this.renderReview();
       },
@@ -8814,6 +8832,8 @@ body.posanim-full section { flex:1 1 auto !important; overflow-y:auto !important
       renderReview: function() {
         var r = this.currentReview();
         if (!r) { this.complete(); return; }
+        this.accumulateCardTime(); // v816: 이전 장 체류 시간 누적
+        this.startCardTimer(); // v816: 이번 장 타이머 시작
         var key = this.types[this.typeIdx];
         this.phase = "guess";
         this.checked = {};
@@ -8950,15 +8970,36 @@ body.posanim-full section { flex:1 1 auto !important; overflow-y:auto !important
           studiedCount += (this.allByType[_keys[_i]] || []).length;
         }
         if (!studiedCount) studiedCount = this.totalReviews || 0;
+        this.accumulateCardTime(); // v816: 마지막 장 체류 시간 누적
+        var avgSec = studiedCount > 0 ? Math.round(this.studyTimeMs / 1000 / studiedCount) : 0; // v816: 1장당 평균 시간(초)
         document.getElementById("rs2Progress").textContent = "스터디 완료 ✓";
         var h = '<div class="text-center mb-4"><div class="text-lg font-black text-slate-800 dark:text-white">오늘 스터디 완료!</div>';
         h += '<div class="mt-1 text-sm font-black text-violet-600 dark:text-violet-400">오늘 복기 ' + studiedCount + '장 공부했어</div>';
+        h += '<div class="mt-1 text-sm font-bold text-slate-500 dark:text-slate-400">1장당 평균 ' + this.formatAvgTime(avgSec) + ' 봤어</div>'; // v816
         h += '</div>';
         h += this.calendarHtml();
         h += '<button onclick="ReviewStudy.close()" class="mt-4 w-full py-3.5 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white font-black cursor-pointer shadow-lg">닫기</button>';
         document.getElementById("rs2Body").innerHTML = h;
       }
     };
+
+    // v816: 스터디 중 앱이 화면에서 사라질 때 현재 장 체류 시간 저장 (꺼버리기 직전 시간)
+    function studyModalOpen816() {
+      var m = document.getElementById("reviewStudyModal");
+      return !!(m && !m.classList.contains("hidden"));
+    }
+    document.addEventListener("visibilitychange", function() {
+      if (typeof ReviewStudy === "undefined" || !studyModalOpen816()) return;
+      if (document.hidden) {
+        if (ReviewStudy.cardStartMs) { ReviewStudy.accumulateCardTime(); ReviewStudy.saveProgress(); }
+      } else if (ReviewStudy.types && ReviewStudy.types.length && ReviewStudy.typeIdx < ReviewStudy.types.length) {
+        ReviewStudy.startCardTimer(); // 다시 보이면 타이머 재시작 (숨김 중에 저장돼 cardStartMs가 0이어도 시작)
+      }
+    });
+    document.addEventListener("pagehide", function() {
+      if (typeof ReviewStudy === "undefined" || !studyModalOpen816()) return;
+      if (ReviewStudy.cardStartMs) { ReviewStudy.accumulateCardTime(); ReviewStudy.saveProgress(); }
+    });
 
     // ===== 차트 애니메이터 (2026-10-19 프로토타입: 2단계) =====
     // 체크리스트를 순차적으로 애니메이션으로 표현, 차트가 단계적으로 완성됨
@@ -10898,7 +10939,7 @@ body.posanim-full section { flex:1 1 auto !important; overflow-y:auto !important
             '    </div>' +
             '</div>' +
             // 하단 정보
-            '<div class="text-center mt-8 text-[11px] text-slate-600 font-bold">v815 · 로컬 파일</div>' +
+            '<div class="text-center mt-8 text-[11px] text-slate-600 font-bold">v816 · 로컬 파일</div>' +
             '</div>';
           document.body.appendChild(overlay);
         }
