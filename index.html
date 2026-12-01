@@ -477,7 +477,7 @@ body.posanim-full section { flex:1 1 auto !important; overflow-y:auto !important
         <span class="text-sm font-black text-white">복기 스터디</span>
       </button>
     </div>
-    <div class="text-center mt-8 text-[11px] text-slate-600 font-bold">v817 · 로컬 파일</div>
+    <div class="text-center mt-8 text-[11px] text-slate-600 font-bold">v818 · 로컬 파일</div>
   </div>
 </div>
 <!-- 차트 원래 위치로 복원 -->
@@ -8763,19 +8763,16 @@ body.posanim-full section { flex:1 1 auto !important; overflow-y:auto !important
         /* v782: 차트 분석(놓친 타점)도 스터디 대상 — 성공·실패 없이 이미지만 봄 (npc처럼 별도 유형) */
         var missedReviews = reviews.filter(function(r) { return r.missed; });
         if (missedReviews.length) byType["missed"] = missedReviews;
-        /* v765: npc 메뉴얼은 43장 슬라이드 + 기존 npc 복기를 합친 풀에서 오늘 날짜 기준 한 장만.
-           슬라이드가 뽑히면 크경 N장, 기존 복기가 뽑히면 npc 메뉴얼.
-           슬라이드를 못 받았으면 기존 복기 중에서만 한 장 뽑음. */
+        /* v818: npc 메뉴얼은 기존 npc 복기 전부를 매일 + 크리스 복기모음(크경 43장)에서 오늘 날짜 기준 한 장만.
+           기존 복기는 매일 전부, 슬라이드는 하루 한 장(크경 N장). 슬라이드를 못 받았으면 기존 복기만. */
         var npcExisting = byType["npc_manual"] || [];
         var npcSlideCount = (typeof npcManualSlides !== "undefined" && Object.keys(npcManualSlides).length >= NPC_MANUAL_TOTAL) ? NPC_MANUAL_TOTAL : 0;
-        var npcPoolSize = npcSlideCount + npcExisting.length;
-        var npcPick = (typeof npcPickForToday === "function") ? npcPickForToday(npcPoolSize) : -1;
-        if (npcPick >= 0 && npcPick < npcSlideCount) {
-          var npcSlide = (typeof npcManualSlideReview === "function") ? npcManualSlideReview(npcPick + 1) : null;
-          if (npcSlide) byType["npc_manual"] = [npcSlide];
-        } else if (npcPick >= npcSlideCount && npcPick < npcPoolSize) {
-          byType["npc_manual"] = [npcExisting[npcPick - npcSlideCount]];
+        var npcDaily = npcExisting.slice();
+        if (npcSlideCount > 0 && typeof npcSlideForToday === "function") {
+          var npcSlide = (typeof npcManualSlideReview === "function") ? npcManualSlideReview(npcSlideForToday()) : null;
+          if (npcSlide) npcDaily.push(npcSlide);
         }
+        if (npcDaily.length) { byType["npc_manual"] = npcDaily; } else { delete byType["npc_manual"]; }
         var typeKeys = Object.keys(byType);
         if (!typeKeys.length) {
           document.getElementById("rs2Progress").textContent = "스터디할 복기가 없어";
@@ -8963,7 +8960,7 @@ body.posanim-full section { flex:1 1 auto !important; overflow-y:auto !important
         var today = this.todayStr();
         var dates = this.loadCalendar();
         if (dates.indexOf(today) < 0) { dates.push(today); this.saveCalendar(dates); }
-        /* v767: 오늘 공부한 복기 장수 표시 (allByType 기준 — npc는 하루 1장만 뽑히므로 totalReviews는 과대계상) */
+        /* v767: 오늘 공부한 복기 장수 표시 (allByType 기준 — v818부터 npc는 복기 전부 + 슬라이드 1장이라 totalReviews와 다름) */
         var studiedCount = 0;
         var _keys = Object.keys(this.allByType || {});
         for (var _i = 0; _i < _keys.length; _i++) {
@@ -10939,7 +10936,7 @@ body.posanim-full section { flex:1 1 auto !important; overflow-y:auto !important
             '    </div>' +
             '</div>' +
             // 하단 정보
-            '<div class="text-center mt-8 text-[11px] text-slate-600 font-bold">v817 · 로컬 파일</div>' +
+            '<div class="text-center mt-8 text-[11px] text-slate-600 font-bold">v818 · 로컬 파일</div>' +
             '</div>';
           document.body.appendChild(overlay);
         }
