@@ -477,7 +477,7 @@ body.posanim-full section { flex:1 1 auto !important; overflow-y:auto !important
         <span class="text-sm font-black text-white">복기 스터디</span>
       </button>
     </div>
-    <div class="text-center mt-8 text-[11px] text-slate-600 font-bold">v819 · 로컬 파일</div>
+    <div class="text-center mt-8 text-[11px] text-slate-600 font-bold">v821 · 로컬 파일</div>
   </div>
 </div>
 <!-- 차트 원래 위치로 복원 -->
@@ -8732,6 +8732,130 @@ body.posanim-full section { flex:1 1 auto !important; overflow-y:auto !important
         if (modal) { modal.classList.add("hidden"); modal.classList.remove("flex"); }
         if (typeof MainScreen !== "undefined" && MainScreen.show) MainScreen.show();
       },
+      /* v820: 스터디 20개 고정 + 랜덤 사이클 — 퀴즈 복기를 매일 20개만, 덱(순서표)으로 뽑아 며칠 안에 전부 한 번씩 봄.
+         덱은 이번 사이클에 아직 안 본 복기 id 목록(뽑은 순서). 덱이 비면 전체를 다시 섞어 새 사이클(어제 본 건 맨 뒤로). */
+      STUDY_DAILY_COUNT: 20,
+      CYCLE_KEY: "antifomo_review_study_cycle_v1",
+      TODAY_KEY: "antifomo_review_study_today_v1",
+      loadCycle820: function() {
+        try {
+          var v = JSON.parse(localStorage.getItem(this.CYCLE_KEY) || "null");
+          if (v && Array.isArray(v.deck)) return { deck: v.deck.slice(), lastDate: v.lastDate || "", lastIds: Array.isArray(v.lastIds) ? v.lastIds.slice() : [] };
+        } catch (e) {}
+        return { deck: [], lastDate: "", lastIds: [] };
+      },
+      saveCycle820: function(c) {
+        try { localStorage.setItem(this.CYCLE_KEY, JSON.stringify({ deck: c.deck, lastDate: c.lastDate, lastIds: c.lastIds })); } catch (e) {}
+      },
+      loadTodaySel820: function() {
+        try {
+          var v = JSON.parse(localStorage.getItem(this.TODAY_KEY) || "null");
+          if (v && typeof v.date === "string" && Array.isArray(v.ids)) return { date: v.date, ids: v.ids.slice() };
+        } catch (e) {}
+        return null;
+      },
+      saveTodaySel820: function(date, ids) {
+        try { localStorage.setItem(this.TODAY_KEY, JSON.stringify({ date: date, ids: ids })); } catch (e) {}
+      },
+      /* v820: 덱 앞에서 count만큼 뽑음. 덱이 비면 새 사이클(풀에서 오늘 이미 뽑은 것 제외, 어제 본 건 맨 뒤로). */
+      drawFromDeck820: function(cyc, pool, lastIds, pickedSet, count) {
+        var out = [];
+        var byId = {};
+        pool.forEach(function(r) { byId[r.id] = r; });
+        var lastSet = {};
+        (lastIds || []).forEach(function(id) { lastSet[id] = true; });
+        while (out.length < count) {
+          if (!cyc.deck.length) {
+            var rest = pool.filter(function(r) { return !pickedSet[r.id]; }).map(function(r) { return r.id; });
+            if (!rest.length) break;
+            var notLast = rest.filter(function(id) { return !lastSet[id]; });
+            var lastPart = rest.filter(function(id) { return lastSet[id]; });
+            cyc.deck = this.shuffle(notLast).concat(this.shuffle(lastPart));
+          }
+          var id = cyc.deck.shift();
+          if (!byId[id] || pickedSet[id]) continue;
+          pickedSet[id] = true;
+          out.push(byId[id]);
+        }
+        return out;
+      },
+      /* v820: 덱에서 해당 유형의 첫 번째를 뽑음. 덱에 없으면 풀에서 가져옴(어제 본 건 마지막으로, 유형 보장 우선). 덱은 건드리지 않음. */
+      drawOfType820: function(cyc, pool, lastIds, pickedSet, typeKey) {
+        var byId = {};
+        pool.forEach(function(r) { byId[r.id] = r; });
+        for (var i = 0; i < cyc.deck.length; i++) {
+          var r = byId[cyc.deck[i]];
+          if (r && r.setupKey === typeKey && !pickedSet[r.id]) {
+            cyc.deck.splice(i, 1);
+            pickedSet[r.id] = true;
+            return r;
+          }
+        }
+        var lastSet = {};
+        (lastIds || []).forEach(function(id) { lastSet[id] = true; });
+        var fallback = null, fallbackLast = null;
+        for (var j = 0; j < pool.length; j++) {
+          if (pool[j].setupKey === typeKey && !pickedSet[pool[j].id]) {
+            if (!lastSet[pool[j].id]) { fallback = pool[j]; break; }
+            if (!fallbackLast) fallbackLast = pool[j];
+          }
+        }
+        var chosen = fallback || fallbackLast;
+        if (chosen) pickedSet[chosen.id] = true;
+        return chosen;
+      },
+      /* v820: 오늘의 퀴즈 N개 뽑기 (유형별 최소 1개 보장, 덱 사이클) */
+      selectDailyQuiz820: function(pool, todayStr) {
+        var N = Math.min(this.STUDY_DAILY_COUNT, pool.length);
+        if (!pool.length) return [];
+        var byId = {};
+        pool.forEach(function(r) { byId[r.id] = r; });
+        /* 오늘 이미 뽑은 게 있으면 그대로 (당일 재진입·이어하기 안정) */
+        var todaySel = this.loadTodaySel820();
+        if (todaySel && todaySel.date === todayStr && todaySel.ids.length) {
+          var kept = [];
+          todaySel.ids.forEach(function(id) { if (byId[id] && kept.indexOf(id) < 0) kept.push(id); });
+          if (kept.length >= N) return kept.slice(0, N).map(function(id) { return byId[id]; });
+          var cyc = this.loadCycle820();
+          var lastIds = todaySel.ids.slice();
+          var pickedSet = {};
+          kept.forEach(function(id) { pickedSet[id] = true; });
+          var extra = this.drawFromDeck820(cyc, pool, lastIds, pickedSet, N - kept.length);
+          var ids = kept.concat(extra.map(function(r) { return r.id; }));
+          this.saveTodaySel820(todayStr, ids);
+          this.saveCycle820({ deck: cyc.deck, lastDate: todayStr, lastIds: ids });
+          return ids.map(function(id) { return byId[id]; }).filter(Boolean);
+        }
+        /* 오늘 처음 뽑음 — 전날 뽑은 ids가 lastIds */
+        var lastIds = (todaySel && todaySel.ids) ? todaySel.ids.slice() : [];
+        var cyc = this.loadCycle820();
+        if (!lastIds.length && cyc.lastIds && cyc.lastIds.length) lastIds = cyc.lastIds.slice();
+        /* 덱 정리: 풀에 없는 id 제거, 새로 들어온 복기는 덱에 추가 */
+        var deckSet = {};
+        cyc.deck = cyc.deck.filter(function(id) { if (!byId[id] || deckSet[id]) return false; deckSet[id] = true; return true; });
+        var lastSet = {};
+        lastIds.forEach(function(id) { lastSet[id] = true; });
+        var missing = pool.filter(function(r) { return !deckSet[r.id] && !lastSet[r.id]; }).map(function(r) { return r.id; });
+        if (missing.length) cyc.deck = cyc.deck.concat(this.shuffle(missing));
+        var picked = [];
+        var pickedSet = {};
+        /* 1) 유형별 최소 1개 (유형은 풀 등장 순서) */
+        var typeKeys = [];
+        pool.forEach(function(r) { if (typeKeys.indexOf(r.setupKey) < 0) typeKeys.push(r.setupKey); });
+        for (var t = 0; t < typeKeys.length && picked.length < N; t++) {
+          var one = this.drawOfType820(cyc, pool, lastIds, pickedSet, typeKeys[t]);
+          if (one) picked.push(one);
+        }
+        /* 2) 나머지 덱 순서대로 */
+        if (picked.length < N) {
+          var rest = this.drawFromDeck820(cyc, pool, lastIds, pickedSet, N - picked.length);
+          picked = picked.concat(rest);
+        }
+        var ids = picked.map(function(r) { return r.id; });
+        this.saveTodaySel820(todayStr, ids);
+        this.saveCycle820({ deck: cyc.deck, lastDate: todayStr, lastIds: ids });
+        return picked;
+      },
       enterStudy: function() {
         var self = this;
         this.closeEntry();
@@ -8755,8 +8879,11 @@ body.posanim-full section { flex:1 1 auto !important; overflow-y:auto !important
         }
         /* v721: npc 메뉴얼은 성공·실패가 없어도 스터디 대상 (이미지만 봄) */
         var eligible = reviews.filter(function(r) { return !r.missed && (r.setupKey === "npc_manual" || self.resultOf(r) !== null); });
+        /* v820: 퀴즈 복기는 매일 20개만 (랜덤 사이클). npc·차트 분석은 별도(전부). */
+        var quizPool = eligible.filter(function(r) { return r.setupKey !== "npc_manual"; });
+        var quizDaily = self.selectDailyQuiz820(quizPool, self.todayStr());
         var byType = {};
-        eligible.forEach(function(r) {
+        quizDaily.forEach(function(r) {
           if (!byType[r.setupKey]) byType[r.setupKey] = [];
           byType[r.setupKey].push(r);
         });
@@ -8765,7 +8892,7 @@ body.posanim-full section { flex:1 1 auto !important; overflow-y:auto !important
         if (missedReviews.length) byType["missed"] = missedReviews;
         /* v818: npc 메뉴얼은 기존 npc 복기 전부를 매일 + 크리스 복기모음(크경 43장)에서 오늘 날짜 기준 한 장만.
            기존 복기는 매일 전부, 슬라이드는 하루 한 장(크경 N장). 슬라이드를 못 받았으면 기존 복기만. */
-        var npcExisting = byType["npc_manual"] || [];
+        var npcExisting = eligible.filter(function(r) { return r.setupKey === "npc_manual"; });
         var npcSlideCount = (typeof npcManualSlides !== "undefined" && Object.keys(npcManualSlides).length >= NPC_MANUAL_TOTAL) ? NPC_MANUAL_TOTAL : 0;
         var npcDaily = npcExisting.slice();
         if (npcSlideCount > 0 && typeof npcSlideForToday === "function") {
@@ -8781,7 +8908,9 @@ body.posanim-full section { flex:1 1 auto !important; overflow-y:auto !important
           return;
         }
         this.allByType = byType;
-        this.totalReviews = eligible.length;
+        var _tot820 = 0;
+        Object.keys(byType).forEach(function(k) { _tot820 += (byType[k] || []).length; });
+        this.totalReviews = _tot820;
         var saved = this.loadProgress();
         if (saved) { this.resumeProgress(saved); return; }
         this.begin();
@@ -10936,7 +11065,7 @@ body.posanim-full section { flex:1 1 auto !important; overflow-y:auto !important
             '    </div>' +
             '</div>' +
             // 하단 정보
-            '<div class="text-center mt-8 text-[11px] text-slate-600 font-bold">v819 · 로컬 파일</div>' +
+            '<div class="text-center mt-8 text-[11px] text-slate-600 font-bold">v821 · 로컬 파일</div>' +
             '</div>';
           document.body.appendChild(overlay);
         }
@@ -15526,8 +15655,11 @@ window.StepGuide = StepGuide;
           break;
         }
         if (bx == null) return;
-        h += '<line x1="' + bx + '" y1="' + (ly2 - 48) + '" x2="' + bx + '" y2="' + (ly2 + 38) + '" stroke="#94a3b8" stroke-width="2"/>';
-        h += '<rect x="' + (bx - 13) + '" y="' + (ly2 - 38) + '" width="26" height="76" fill="#ef4444" stroke="#7f1d1d" stroke-width="1"/>';
+        // v821: 장대음봉이 상승추세선을 완전히 돌파하도록 — 몸통 하단을 추세선 아래 35까지 내린다 (중단에서는 하단이 추세선에 겨우 12만 닿아 돌파로 안 보였음, 상단은 이미 53 아래라 그대로)
+        var trendY = (y + 20) + (bx - (x - 140)) * (-80 / 180);
+        var cBot = Math.max(ly2 + 38, trendY + 35);
+        h += '<line x1="' + bx + '" y1="' + (ly2 - 48) + '" x2="' + bx + '" y2="' + cBot + '" stroke="#94a3b8" stroke-width="2"/>';
+        h += '<rect x="' + (bx - 13) + '" y="' + (ly2 - 38) + '" width="26" height="' + (cBot - (ly2 - 38)) + '" fill="#ef4444" stroke="#7f1d1d" stroke-width="1"/>';
         h += '<text x="' + (bx + 20) + '" y="' + (ly2 - 42) + '" font-size="16">지지 돌파 장대음봉</text>';
       })();
     } else if (pt.type === "retestLong" || pt.type === "retestShort") {
@@ -15571,8 +15703,16 @@ window.StepGuide = StepGuide;
           h += '<rect x="' + (bx - 13) + '" y="' + (ly - 38) + '" width="26" height="76" fill="#22c55e" stroke="#14532d" stroke-width="1"/>';
           h += '<text x="' + (bx + 20) + '" y="' + (ly - 42) + '" font-size="16">수평 돌파 장대양봉</text>';
         } else if (pt.type === "retestShort") {
-          h += '<line x1="' + bx + '" y1="' + (ly - 48) + '" x2="' + bx + '" y2="' + (ly + 38) + '" stroke="#94a3b8" stroke-width="2"/>';
-          h += '<rect x="' + (bx - 13) + '" y="' + (ly - 38) + '" width="26" height="76" fill="#ef4444" stroke="#7f1d1d" stroke-width="1"/>';
+          // v821: 2강 프레임과 동일 — 장대음봉 하단을 상승추세선 아래 35까지 내린다 (중단에서 하단이 추세선에 겨우 12만 닿았음)
+          var gxy2 = null;
+          for (var gi3 = 0; gi3 < cfg.points.length; gi3++) if (cfg.points[gi3].type === "gang2") { gxy2 = pointXY(cfg, cfg.points[gi3]); break; }
+          var cBot2 = ly + 38;
+          if (gxy2) {
+            var trendY2 = (gxy2[1] + 20) + (bx - (gxy2[0] - 140)) * (-80 / 180);
+            cBot2 = Math.max(ly + 38, trendY2 + 35);
+          }
+          h += '<line x1="' + bx + '" y1="' + (ly - 48) + '" x2="' + bx + '" y2="' + cBot2 + '" stroke="#94a3b8" stroke-width="2"/>';
+          h += '<rect x="' + (bx - 13) + '" y="' + (ly - 38) + '" width="26" height="' + (cBot2 - (ly - 38)) + '" fill="#ef4444" stroke="#7f1d1d" stroke-width="1"/>';
           h += '<text x="' + (bx + 20) + '" y="' + (ly - 42) + '" font-size="16">지지 돌파 장대음봉</text>';
         }
       })();
