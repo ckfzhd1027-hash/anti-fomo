@@ -477,7 +477,7 @@ body.posanim-full section { flex:1 1 auto !important; overflow-y:auto !important
         <span class="text-sm font-black text-white">복기 스터디</span>
       </button>
     </div>
-    <div class="text-center mt-8 text-[11px] text-slate-600 font-bold">v832 · 로컬 파일</div>
+    <div class="text-center mt-8 text-[11px] text-slate-600 font-bold">v833 · 로컬 파일</div>
   </div>
 </div>
 <!-- 차트 원래 위치로 복원 -->
@@ -510,7 +510,6 @@ body.posanim-full section { flex:1 1 auto !important; overflow-y:auto !important
       <!-- 복기 도감 버튼 -->
       
       
-
 
 
       <!-- 플로우차트 보기 버튼 -->
@@ -634,7 +633,6 @@ body.posanim-full section { flex:1 1 auto !important; overflow-y:auto !important
   <style>
     #mainQuestionText { text-wrap: pretty; word-break: keep-all; }
   </style>
-
 
 
   <!-- ==================== 2. 중단 상부: 메인 질문 카드 ==================== -->
@@ -1463,7 +1461,7 @@ body.posanim-full section { flex:1 1 auto !important; overflow-y:auto !important
 
     <button id="waitPickBtn" onclick="toggleWaitPickBtn()" class="w-auto px-4 py-1 rounded-full border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 font-bold text-xs cursor-pointer tracking-tight mb-1">진입대기순위</button>
 
-    <!-- 분기 선택 카드 7종 -->
+    <!-- 분기 선택 카드 11종 (v833: 저점상승 돌파리테 I, 다이버 돌파롱 J, 질질질 K 추가) -->
     <div class="w-full max-w-md my-auto py-2.5 space-y-3">
       
       <!-- 카드 7 (딥틸): 마지막 봉이 가장 길 때 (1강) -->
@@ -1988,7 +1986,7 @@ body.posanim-full section { flex:1 1 auto !important; overflow-y:auto !important
 
       </button>
 
-      <!-- 카드 5 (주황색): 저항 상향 돌파 후 눌림 ➔ 돌파 롱 셋업 (유형 D) -->
+      <!-- 카드 5 (주황색): 거래량 터진 리테롱 — 저항 돌파 후 플립지점 거래량 방어 (유형 D, v833 개명) -->
       <button 
         onclick="handleBranchSelect('D')" 
         class="w-full text-left p-3 sm:p-3.5 rounded-2xl border-2 border-cyan-300 dark:border-cyan-500 bg-cyan-50 dark:bg-[#06222a] hover:border-cyan-400 transition-all btn-touch shadow-md dark:shadow-xl flex flex-col group gap-2.5 cursor-pointer"
@@ -2004,8 +2002,8 @@ body.posanim-full section { flex:1 1 auto !important; overflow-y:auto !important
               </svg>
             </div>
             <div class="flex items-center gap-1.5 min-w-0 flex-1 whitespace-nowrap overflow-hidden">
-                <span class="text-[11px] sm:text-xs font-mono font-black text-cyan-700 dark:text-cyan-300 bg-cyan-200 dark:bg-cyan-950 px-1.5 py-0.5 rounded border border-cyan-400 dark:border-cyan-600 shrink-0">리테 롱</span>
-                <p class="text-[15px] sm:text-lg font-black text-cyan-900 dark:text-cyan-200 leading-tight whitespace-normal break-keep tracking-tight">저항 상향 돌파 후 눌림 (돌파 롱)</p>
+                <span class="text-[11px] sm:text-xs font-mono font-black text-cyan-700 dark:text-cyan-300 bg-cyan-200 dark:bg-cyan-950 px-1.5 py-0.5 rounded border border-cyan-400 dark:border-cyan-600 shrink-0">거래량 터진 리테롱</span>
+                <p class="text-[15px] sm:text-lg font-black text-cyan-900 dark:text-cyan-200 leading-tight whitespace-normal break-keep tracking-tight">저항 돌파 후 플립지점 거래량 방어 (돌파 롱)</p>
             </div>
         </div>
 
@@ -2100,6 +2098,165 @@ body.posanim-full section { flex:1 1 auto !important; overflow-y:auto !important
                   </svg>
                 </div>
 
+      </button>
+
+      <!-- 카드 I (청록색): 저점상승 돌파리테 — 다이버 후 저점상승 돌파 리테 롱 (거래량 쪽으로 이동 v833) -->
+      <button
+        onclick="handleBranchSelect('I')"
+        class="w-full text-left p-3 sm:p-3.5 rounded-2xl border-2 border-teal-300 dark:border-teal-500 bg-teal-50 dark:bg-[#04120e] hover:border-teal-400 transition-all btn-touch shadow-md dark:shadow-xl flex flex-col group gap-2.5 cursor-pointer"
+      >
+        <div class="flex items-center space-x-2.5 sm:space-x-3 w-full">
+            <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-teal-200 dark:bg-teal-900 border-2 border-teal-400 flex items-center justify-center text-teal-600 dark:text-teal-200 shrink-0 group-hover:scale-105 transition-transform">
+              <svg viewBox="0 0 28 28" fill="none" class="w-6 h-6">
+                <path d="M4 21 L10 17 L16 19 L22 9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                <circle cx="10" cy="17" r="2" fill="currentColor"/>
+                <polyline points="18,9 22,5 26,9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+              </svg>
+            </div>
+            <div class="flex items-center gap-1.5 min-w-0 flex-1 ">
+                <span class="text-[11px] sm:text-xs font-mono font-black text-teal-700 dark:text-teal-300 bg-teal-200 dark:bg-teal-950 px-1.5 py-0.5 rounded border border-teal-400 dark:border-teal-600 shrink-0">저점상승 돌파리테</span>
+                <p class="text-[15px] sm:text-lg font-black text-teal-900 dark:text-teal-200 leading-tight tracking-tight">상승다이버 후 다음 파동 저점 상승 리테 롱</p>
+            </div>
+        </div>
+
+        <div class="w-full h-24 sm:h-28 bg-white dark:bg-[#04120e] rounded-xl border border-teal-200 dark:border-teal-500/50 overflow-hidden flex items-center justify-center shadow-inner relative transition-colors">
+          <svg viewBox="0 0 340 88" class="w-full h-full" preserveAspectRatio="none">
+            <line x1="0" y1="20" x2="340" y2="20" class="stroke-slate-200 dark:stroke-[#0a1f1a]" stroke-width="0.8" stroke-dasharray="2,2"/>
+            <line x1="0" y1="44" x2="340" y2="44" class="stroke-slate-200 dark:stroke-[#0a1f1a]" stroke-width="0.8" stroke-dasharray="2,2"/>
+            <line x1="0" y1="68" x2="340" y2="68" class="stroke-slate-200 dark:stroke-[#0a1f1a]" stroke-width="0.8" stroke-dasharray="2,2"/>
+            <line x1="8" y1="44" x2="332" y2="44" stroke="#facc15" stroke-width="1.3" stroke-dasharray="3,2" opacity="0.85"/>
+            <text x="330" y="40" font-size="8" fill="#a16207" font-weight="700" text-anchor="end">저항</text>
+            <polyline points="8,30 55,52 90,44 125,60 160,50 195,54 240,28 268,44 295,32 322,22" fill="none" stroke="#14b8a6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="55" cy="52" r="3" fill="#ef4444" stroke="#ffffff" stroke-width="1"/>
+            <text x="55" y="64" font-size="8" fill="#ef4444" font-weight="900" text-anchor="middle">L1</text>
+            <circle cx="125" cy="60" r="3" fill="#ef4444" stroke="#ffffff" stroke-width="1"/>
+            <text x="125" y="72" font-size="8" fill="#ef4444" font-weight="900" text-anchor="middle">L2</text>
+            <circle cx="195" cy="54" r="3" fill="#14b8a6" stroke="#ffffff" stroke-width="1"/>
+            <text x="195" y="66" font-size="8" fill="#14b8a6" font-weight="900" text-anchor="middle">HL</text>
+            <circle cx="240" cy="28" r="3.5" fill="#14b8a6" stroke="#ffffff" stroke-width="1.2"/>
+            <rect x="224" y="8" width="32" height="13" rx="3" fill="#ccfbf1" stroke="#14b8a6" stroke-width="0.8"/>
+            <text x="240" y="17.5" font-size="8" fill="#0f766e" font-weight="900" text-anchor="middle">돌파</text>
+            <circle cx="268" cy="44" r="2.2" fill="#facc15" />
+            <rect x="252" y="52" width="32" height="13" rx="3" fill="#fef9c3" stroke="#facc15" stroke-width="0.8"/>
+            <text x="268" y="61.5" font-size="8" fill="#a16207" font-weight="900" text-anchor="middle">리테</text>
+                        <rect x="8" y="65" width="8" height="13" fill="#14b8a6" opacity="0.45"/>
+            <rect x="20" y="66" width="8" height="12" fill="#14b8a6" opacity="0.45"/>
+            <rect x="32" y="67" width="8" height="11" fill="#14b8a6" opacity="0.45"/>
+            <rect x="44" y="68" width="8" height="10" fill="#14b8a6" opacity="0.45"/>
+            <rect x="56" y="69" width="8" height="9" fill="#14b8a6" opacity="0.45"/>
+            <rect x="68" y="70" width="8" height="8" fill="#14b8a6" opacity="0.45"/>
+            <rect x="80" y="71" width="8" height="7" fill="#14b8a6" opacity="0.45"/>
+            <rect x="92" y="72" width="8" height="6" fill="#14b8a6" opacity="0.45"/>
+            <rect x="104" y="73" width="8" height="5" fill="#14b8a6" opacity="0.45"/>
+            <rect x="116" y="74" width="8" height="4" fill="#14b8a6" opacity="0.45"/>
+            <rect x="128" y="74" width="8" height="4" fill="#14b8a6" opacity="0.45"/>
+            <rect x="140" y="74" width="8" height="4" fill="#14b8a6" opacity="0.45"/>
+            <rect x="152" y="74" width="8" height="4" fill="#14b8a6" opacity="0.45"/>
+            <rect x="164" y="75" width="8" height="3" fill="#14b8a6" opacity="0.45"/>
+            <rect x="176" y="75" width="8" height="3" fill="#14b8a6" opacity="0.45"/>
+<polyline points="55,78 125,72" fill="none" stroke="#38bdf8" stroke-width="1.4" stroke-dasharray="2,1.5"/>
+            <text x="90" y="84" font-size="7" fill="#38bdf8" font-weight="700" text-anchor="middle">RSI↑</text>
+            <text x="162" y="86" font-size="7" fill="#14b8a6" font-weight="700" text-anchor="middle">거래량↓</text>
+            <rect x="200" y="70" width="8" height="8" fill="#14b8a6" opacity="0.5"/>
+            <rect x="212" y="66" width="8" height="12" fill="#14b8a6" opacity="0.6"/>
+            <rect x="224" y="60" width="8" height="18" fill="#14b8a6" opacity="0.7"/>
+            <rect x="236" y="52" width="8" height="26" fill="#14b8a6" opacity="1"/>
+          </svg>
+        </div>
+
+      </button>
+
+      <!-- 카드 J (초록색): 다이버 돌파롱 — 저점상승 후 다이버 수평돌파 롱 (거래량 쪽으로 이동 v833) -->
+      <button
+        onclick="handleBranchSelect('J')"
+        class="w-full text-left p-3 sm:p-3.5 rounded-2xl border-2 border-emerald-300 dark:border-emerald-500 bg-emerald-50 dark:bg-[#151009] hover:border-emerald-400 transition-all btn-touch shadow-md dark:shadow-xl flex flex-col group gap-2.5 cursor-pointer"
+      >
+        <div class="flex items-center space-x-2.5 sm:space-x-3 w-full">
+            <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-emerald-200 dark:bg-emerald-900 border-2 border-emerald-400 flex items-center justify-center text-emerald-600 dark:text-emerald-200 shrink-0 group-hover:scale-105 transition-transform">
+              <svg viewBox="0 0 28 28" fill="none" class="w-6 h-6">
+                <path d="M4 22 L10 18 L16 14 L22 10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="10" cy="18" r="2" fill="currentColor"/>
+                <circle cx="16" cy="14" r="2" fill="currentColor"/>
+                <circle cx="22" cy="10" r="2" fill="currentColor"/>
+              </svg>
+            </div>
+            <div class="flex items-center gap-1.5 min-w-0 flex-1">
+                <span class="text-[11px] sm:text-xs font-mono font-black text-emerald-700 dark:text-emerald-300 bg-emerald-200 dark:bg-emerald-950 px-1.5 py-0.5 rounded border border-emerald-400 dark:border-emerald-600 shrink-0">다이버 돌파롱</span>
+                <p class="text-[15px] sm:text-lg font-black text-emerald-900 dark:text-emerald-200 leading-tight tracking-tight">저점상승 후 다이버 수평돌파 롱</p>
+            </div>
+        </div>
+
+        <div class="w-full h-24 sm:h-28 bg-white dark:bg-[#0d0a06] rounded-xl border border-emerald-200 dark:border-emerald-500/50 overflow-hidden flex items-center justify-center shadow-inner relative transition-colors">
+          <svg viewBox="0 0 340 88" class="w-full h-full" preserveAspectRatio="none">
+            <line x1="0" y1="24" x2="340" y2="24" class="stroke-slate-200 dark:stroke-[#1a1410]" stroke-width="0.8" stroke-dasharray="2,2"/>
+            <line x1="0" y1="56" x2="340" y2="56" class="stroke-slate-200 dark:stroke-[#1a1410]" stroke-width="0.8" stroke-dasharray="2,2"/>
+            <line x1="150" y1="30" x2="340" y2="30" stroke="#f59e0b" stroke-width="1.2" stroke-dasharray="4,2"/>
+            <path d="M 10 50 L 25 56 L 40 62 L 55 56 L 70 50 L 85 54 L 100 58 L 115 54 L 130 50 L 145 52 L 160 53 L 175 54 L 190 54 L 200 51 L 210 48" fill="none" stroke="#10b981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4,2" opacity="0.7"/>
+            <path d="M 210 48 L 250 22 L 280 32 L 310 16" fill="none" stroke="#22c55e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="280" cy="32" r="4" fill="#22c55e" stroke="#ffffff" stroke-width="1.2"/>
+            <rect x="14" y="64" width="8" height="14" fill="#10b981" opacity="0.7"/>
+            <rect x="26" y="65" width="8" height="13" fill="#10b981" opacity="0.67"/>
+            <rect x="38" y="66" width="8" height="12" fill="#10b981" opacity="0.64"/>
+            <rect x="50" y="67" width="8" height="11" fill="#10b981" opacity="0.61"/>
+            <rect x="62" y="68" width="8" height="10" fill="#10b981" opacity="0.58"/>
+            <rect x="74" y="69" width="8" height="9" fill="#10b981" opacity="0.55"/>
+            <rect x="86" y="70" width="8" height="8" fill="#10b981" opacity="0.52"/>
+            <rect x="98" y="71" width="8" height="7" fill="#10b981" opacity="0.49"/>
+            <rect x="110" y="72" width="8" height="6" fill="#10b981" opacity="0.46"/>
+            <rect x="122" y="72" width="8" height="6" fill="#10b981" opacity="0.43"/>
+            <rect x="134" y="73" width="8" height="5" fill="#10b981" opacity="0.4"/>
+            <rect x="146" y="73" width="8" height="5" fill="#10b981" opacity="0.4"/>
+            <rect x="158" y="74" width="8" height="4" fill="#10b981" opacity="0.4"/>
+            <rect x="170" y="74" width="8" height="4" fill="#10b981" opacity="0.4"/>
+            <rect x="182" y="74" width="8" height="4" fill="#10b981" opacity="0.4"/>
+            <polyline points="150,86 200,78" fill="none" stroke="#38bdf8" stroke-width="1.4" stroke-dasharray="2,1.5"/>
+            <text x="132" y="86" font-size="7" fill="#10b981" font-weight="700" font-family="Pretendard" text-anchor="middle">거래량↓</text>
+            <rect x="200" y="70" width="8" height="8" fill="#10b981" opacity="0.5"/>
+            <rect x="212" y="66" width="8" height="12" fill="#10b981" opacity="0.6"/>
+            <rect x="224" y="60" width="8" height="18" fill="#10b981" opacity="0.7"/>
+            <rect x="236" y="52" width="8" height="26" fill="#22c55e"/>
+            <text x="60" y="44" font-size="9" fill="#10b981" font-weight="700" font-family="Pretendard">저점 상승</text>
+            <text x="222" y="86" font-size="7" fill="#06b6d4" font-weight="700" font-family="Pretendard" text-anchor="middle">다이버</text>
+            <text x="250" y="14" font-size="9" fill="#22c55e" font-weight="700" font-family="Pretendard" text-anchor="middle">돌파</text>
+            <text x="280" y="46" font-size="9" fill="#f59e0b" font-weight="700" font-family="Pretendard" text-anchor="middle">리테</text>
+            <text x="335" y="26" font-size="9" fill="#f59e0b" font-weight="700" font-family="Pretendard" text-anchor="end">저항</text>
+          </svg>
+        </div>
+      </button>
+
+      <!-- 카드 K (호박색): 질질질 — 거래량 동반 질질질 양봉확인 롱 (거래량 쪽으로 이동 v833) -->
+      <button
+        onclick="handleBranchSelect('K')"
+        class="w-full text-left p-3 sm:p-3.5 rounded-2xl border-2 border-emerald-300 dark:border-emerald-500 bg-emerald-50 dark:bg-[#151009] hover:border-emerald-400 transition-all btn-touch shadow-md dark:shadow-xl flex flex-col group gap-2.5 cursor-pointer"
+      >
+        <div class="flex items-center space-x-2.5 sm:space-x-3 w-full">
+            <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-emerald-200 dark:bg-emerald-900 border-2 border-emerald-400 flex items-center justify-center text-emerald-600 dark:text-emerald-200 shrink-0 group-hover:scale-105 transition-transform">
+              <svg viewBox="0 0 28 28" fill="none" class="w-6 h-6">
+                <path d="M4 5 L9 9 L13 8 L18 14 L21 16 L24 8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                <circle cx="24" cy="8" r="2" fill="currentColor"/>
+              </svg>
+            </div>
+            <div class="flex items-center gap-1.5 min-w-0 flex-1 ">
+                <span class="text-[11px] sm:text-xs font-mono font-black text-emerald-700 dark:text-emerald-300 bg-emerald-200 dark:bg-emerald-950 px-1.5 py-0.5 rounded border border-emerald-400 dark:border-emerald-600 shrink-0">질질질</span>
+                <p class="text-[15px] sm:text-lg font-black text-emerald-900 dark:text-emerald-200 leading-tight tracking-tight">거래량 동반 질질질 양봉확인 롱</p>
+            </div>
+        </div>
+
+        <div class="w-full h-24 sm:h-28 bg-white dark:bg-[#0d0a06] rounded-xl border border-emerald-200 dark:border-emerald-500/50 overflow-hidden flex items-center justify-center shadow-inner relative transition-colors">
+          <svg viewBox="0 0 340 88" class="w-full h-full" preserveAspectRatio="none">
+            <line x1="0" y1="24" x2="340" y2="24" class="stroke-slate-200 dark:stroke-[#1a1410]" stroke-width="0.8" stroke-dasharray="2,2"/>
+            <line x1="0" y1="56" x2="340" y2="56" class="stroke-slate-200 dark:stroke-[#1a1410]" stroke-width="0.8" stroke-dasharray="2,2"/>
+            <path d="M 10 30 L 60 36 L 110 34 L 160 44 L 210 42 L 250 52" fill="none" stroke="#10b981" stroke-width="2" stroke-linecap="round" stroke-dasharray="4,2" opacity="0.7"/>
+            <path d="M 250 52 L 280 30 L 310 18" fill="none" stroke="#22c55e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="280" cy="30" r="4" fill="#22c55e" stroke="#ffffff" stroke-width="1.2"/>
+            <rect x="252" y="62" width="10" height="14" fill="#10b981" opacity="0.5"/>
+            <rect x="266" y="58" width="10" height="18" fill="#10b981" opacity="0.6"/>
+            <rect x="280" y="48" width="10" height="28" fill="#22c55e"/>
+            <rect x="294" y="40" width="10" height="36" fill="#22c55e"/>
+            <text x="60" y="26" font-size="9" fill="#10b981" font-weight="700" font-family="Pretendard">질질질</text>
+            <text x="290" y="14" font-size="9" fill="#22c55e" font-weight="700" font-family="Pretendard" text-anchor="middle">반전</text>
+          </svg>
+        </div>
       </button>
 
       <!-- 카드 6 (남색/인디고): 지지 하향 붕괴 후 되돌림 ➔ 하락 돌파 숏 셋업 (유형 F) -->
@@ -2251,7 +2408,7 @@ body.posanim-full section { flex:1 1 auto !important; overflow-y:auto !important
       </p>
     </div>
 
-    <!-- 트랙 선택 카드 4종 -->
+    <!-- 트랙 선택 카드 2종 (거래량 없는 진입: 쌍바닥, 거래량 줄은 리테롱) -->
     <div class="w-full max-w-md my-auto py-2.5 space-y-3">
 
       <!-- 카드 1 (초록색): 트랙1 롱 - 쌍바닥 즉시진입 -->
@@ -2291,170 +2448,126 @@ body.posanim-full section { flex:1 1 auto !important; overflow-y:auto !important
 
       </button>
 
+      <!-- 카드 2 (시안색): 거래량 줄은 리테롱 — 거래량 돌파 후 거래량 없는 리테스트 (2단계 X) -->
+      <button 
+        data-track="T5L"
+        onclick="handleTrackSelect('T5L')" 
+        class="w-full text-left p-3 sm:p-3.5 rounded-2xl border-2 border-cyan-300 dark:border-cyan-500 bg-cyan-50 dark:bg-[#06222a] hover:border-cyan-400 transition-all btn-touch shadow-md dark:shadow-xl flex flex-col group gap-2.5 cursor-pointer"
+      >
+        <div class="flex items-center space-x-2.5 sm:space-x-3 w-full">
+            <!-- 유형 D 맞춤 아이콘: 수평 저항 돌파 후 S/R Flip 눌림 반등 화살표 -->
+            <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-cyan-100 dark:bg-cyan-900 border-2 border-cyan-300 dark:border-cyan-400 flex items-center justify-center text-cyan-600 dark:text-cyan-200 shrink-0 group-hover:scale-105 transition-transform">
+              <svg viewBox="0 0 28 28" fill="none" class="w-6 h-6">
+                <line x1="3" y1="15" x2="25" y2="15" stroke="currentColor" stroke-width="1.8" stroke-dasharray="2.5,2" opacity="0.8"/>
+                <path d="M4 23 L11 8 L16 15 L23 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <polyline points="18.5,5 23,5 23,9.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="16" cy="15" r="2.3" fill="#facc15"/>
+              </svg>
+            </div>
+            <div class="flex items-center gap-1.5 min-w-0 flex-1 whitespace-nowrap overflow-hidden">
+                <span class="text-[11px] sm:text-xs font-mono font-black text-cyan-700 dark:text-cyan-300 bg-cyan-200 dark:bg-cyan-950 px-1.5 py-0.5 rounded border border-cyan-400 dark:border-cyan-600 shrink-0">거래량 줄은 리테롱</span>
+                <p class="text-[15px] sm:text-lg font-black text-cyan-900 dark:text-cyan-200 leading-tight whitespace-normal break-keep tracking-tight">저항 돌파 후 거래량 줄은 눌림 리테스트 롱</p>
+            </div>
+        </div>
+
+        <div class="w-full h-24 sm:h-28 bg-white dark:bg-[#04141a] rounded-xl border border-cyan-200 dark:border-cyan-500/50 overflow-hidden flex items-center justify-center shadow-inner relative transition-colors">
+                  <svg viewBox="0 0 340 88" class="w-full h-full" preserveAspectRatio="none">
+                    <!-- 좌/우 분할 기준선 (캔들 차트 / 거래량 차트) -->
+                    <line x1="168" y1="0" x2="168" y2="88" class="stroke-slate-200 dark:stroke-[#0a2e38]" stroke-width="1.2" stroke-dasharray="3,2" />
+        
+                    <!-- [좌측: 캔들 차트 (차트 제목 전용 골드 헤더 박스 - 부드러운 슬레이트 톤)] -->
+                    <rect x="4" y="4" width="56" height="15" rx="2.5" fill="#334155" fill-opacity="0.78" stroke="#facc15" stroke-width="1"/>
+                    <rect x="4" y="4" width="3.5" height="15" rx="1" fill="#facc15" />
+                    <text x="33.5" y="14.5" font-size="8.8" fill="#fef08a" font-weight="900" font-family="Pretendard" text-anchor="middle">15m 캔들</text>
+        
+                    <line x1="4" y1="42" x2="164" y2="42" stroke="#06b6d4" stroke-width="1.6" stroke-dasharray="3,2" />
+        
+                    <!-- 돌파 전 저항 아래 매물 소화 캔들 (5개) -->
+                    <line x1="12" y1="50" x2="12" y2="66" stroke="#ef4444" stroke-width="1.1" />
+                    <rect x="9.5" y="53" width="5" height="9" rx="0.6" fill="#ef4444" />
+        
+                    <line x1="23" y1="47" x2="23" y2="64" stroke="#22c55e" stroke-width="1.1" />
+                    <rect x="20.5" y="50" width="5" height="10" rx="0.6" fill="#22c55e" />
+        
+                    <line x1="34" y1="44" x2="34" y2="59" stroke="#22c55e" stroke-width="1.1" />
+                    <rect x="31.5" y="47" width="5" height="8" rx="0.6" fill="#22c55e" />
+        
+                    <line x1="45" y1="46" x2="45" y2="61" stroke="#ef4444" stroke-width="1.1" />
+                    <rect x="42.5" y="49" width="5" height="9" rx="0.6" fill="#ef4444" />
+        
+                    <line x1="56" y1="44" x2="56" y2="59" stroke="#22c55e" stroke-width="1.1" />
+                    <rect x="53.5" y="47" width="5" height="9" rx="0.6" fill="#22c55e" />
+        
+                    <!-- ★ 대량 거래량 돌파 장대 양봉 (x=72) -->
+                    <line x1="72" y1="18" x2="72" y2="56" stroke="#22c55e" stroke-width="1.8" />
+                    <rect x="68" y="22" width="8" height="30" rx="1" fill="#22c55e" stroke="#86efac" stroke-width="1" />
+        
+                    <!-- 돌파 직후 고점 양봉 (x=88) -->
+                    <line x1="88" y1="18" x2="88" y2="32" stroke="#22c55e" stroke-width="1.2" />
+                    <rect x="85.5" y="21" width="5" height="8" rx="0.6" fill="#22c55e" />
+        
+                    <!-- 거래량 급감 눌림 음봉 2개 (x=102, 116) -->
+                    <line x1="102" y1="21" x2="102" y2="36" stroke="#ef4444" stroke-width="1.2" />
+                    <rect x="99.5" y="24" width="5" height="9" rx="0.6" fill="#ef4444" />
+        
+                    <line x1="116" y1="28" x2="116" y2="42" stroke="#ef4444" stroke-width="1.2" />
+                    <rect x="113.5" y="31" width="5" height="8" rx="0.6" fill="#ef4444" />
+        
+                    <!-- S/R 지지 리테스트 양봉 & 밑꼬리 진입 타점 (x=132, 148) -->
+                    <line x1="132" y1="22" x2="132" y2="43" stroke="#22c55e" stroke-width="1.5" />
+                    <rect x="128.5" y="25" width="7" height="13" rx="0.8" fill="#22c55e" stroke="#67e8f9" stroke-width="0.9" />
+                    <circle cx="134.2" cy="42" r="2.2" fill="#facc15" />
+        
+                    <line x1="148" y1="16" x2="148" y2="31" stroke="#22c55e" stroke-width="1.4" />
+                    <rect x="145" y="19" width="6" height="9" rx="0.6" fill="#22c55e" />
+        
+                    <!-- 차트 하단: ★ 대량 거래량 돌파봉(좌측) & 눌림(중앙) & 주요 저항 ➔ 지지 전환(우측) -->
+                    <rect x="2" y="69" width="84" height="15" rx="2.5" fill="#064e3b" fill-opacity="0.92" stroke="#34d399" stroke-width="0.8" />
+                    <text x="44" y="79.5" font-size="8.8" fill="#86efac" font-weight="900" font-family="Pretendard" text-anchor="middle">★ 대량 거래량 돌파봉</text>
+                    <line x1="56" y1="69" x2="72" y2="56" stroke="#34d399" stroke-width="1.3" stroke-dasharray="2,2" />
+                    <circle cx="74.2" cy="56" r="2.2" fill="#fef08a" />
+        
+                    <rect x="86" y="51" width="28" height="15" rx="2.5" fill="#450a0a" fill-opacity="0.92" stroke="#ef4444" stroke-width="0.8" />
+                    <text x="100" y="61.5" font-size="8.8" fill="#fca5a5" font-weight="900" font-family="Pretendard" text-anchor="middle">눌림</text>
+                    <line x1="112" y1="54" x2="116" y2="42" stroke="#ef4444" stroke-width="1.2" stroke-dasharray="2,2" />
+        
+                    <rect x="88" y="69" width="78" height="15" rx="2.5" fill="#083344" fill-opacity="0.92" stroke="#06b6d4" stroke-width="0.8" />
+                    <text x="127" y="79.5" font-size="8.8" fill="#67e8f9" font-weight="900" font-family="Pretendard" text-anchor="middle">저항 ➔ 지지 전환</text>
+                    <line x1="132" y1="69" x2="132" y2="45" stroke="#06b6d4" stroke-width="1.3" stroke-dasharray="2,2" />
+        
+                    <!-- [우측: 거래량 바 차트 (차트 제목 전용 골드 헤더 박스 - 부드러운 슬레이트 톤)] -->
+                    <rect x="171" y="4" width="60" height="15" rx="2.5" fill="#334155" fill-opacity="0.78" stroke="#facc15" stroke-width="1"/>
+                    <rect x="171" y="4" width="3.5" height="15" rx="1" fill="#facc15" />
+                    <text x="202.5" y="14.5" font-size="8.8" fill="#fef08a" font-weight="900" font-family="Pretendard" text-anchor="middle">15m 거래량</text>
+        
+                    <!-- 돌파 폭발 볼륨 바 + 하단 박스 라벨 -->
+                    <rect x="184" y="22" width="10" height="44" rx="1" fill="#22c55e" stroke="#86efac" stroke-width="0.8" />
+                    <rect x="170" y="69" width="44" height="15" rx="2.5" fill="#064e3b" fill-opacity="0.92" stroke="#34d399" stroke-width="0.8"/>
+                    <text x="192" y="79.5" font-size="8.8" fill="#86efac" font-weight="900" font-family="Pretendard" text-anchor="middle">돌파 폭발</text>
+        
+                    <!-- 눌림 급감 볼륨 바 2개 + 하단 박스 라벨 -->
+                    <rect x="223" y="41" width="7" height="25" rx="0.8" fill="#ef4444" opacity="0.85" />
+                    <rect x="233" y="49" width="7" height="17" rx="0.8" fill="#ef4444" stroke="#06b6d4" stroke-width="0.7" />
+                    <rect x="216" y="69" width="44" height="15" rx="2.5" fill="#083344" fill-opacity="0.92" stroke="#06b6d4" stroke-width="0.8"/>
+                    <text x="238" y="79.5" font-size="8.8" fill="#67e8f9" font-weight="900" font-family="Pretendard" text-anchor="middle">눌림 급감</text>
+        
+                    <!-- 거래량 감소 화살표 -->
+                    <line x1="194" y1="22" x2="222" y2="39" stroke="#22d3ee" stroke-width="1.5" stroke-linecap="round" />
+        
+                    <!-- 우측 요약 콜아웃 박스 -->
+                    <rect x="242" y="22" width="95" height="36" rx="3.5" fill="#083344" fill-opacity="0.92" stroke="#06b6d4" stroke-width="1.1" />
+                    <text x="289.5" y="37" font-size="8.8" fill="#a5f3fc" font-weight="900" font-family="Pretendard" text-anchor="middle">🚀 대량돌파+눌림급감</text>
+                    <text x="289.5" y="51" font-size="8.8" fill="#67e8f9" font-weight="bold" font-family="Pretendard" text-anchor="middle">➔ 지지 리테스트 롱</text>
+                  </svg>
+                </div>
+
+      </button>
+
       
-
-      <!-- 카드 3 (청록색): 트랙2 롱 - HL 돌파대기 -->
-      <button
-        data-track="T2L"
-        onclick="handleTrackSelect('T2L')"
-        class="w-full text-left p-3 sm:p-3.5 rounded-2xl border-2 border-teal-300 dark:border-teal-500 bg-teal-50 dark:bg-[#04120e] hover:border-teal-400 transition-all btn-touch shadow-md dark:shadow-xl flex flex-col group gap-2.5 cursor-pointer"
-      >
-        <div class="flex items-center space-x-2.5 sm:space-x-3 w-full">
-            <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-teal-200 dark:bg-teal-900 border-2 border-teal-400 flex items-center justify-center text-teal-600 dark:text-teal-200 shrink-0 group-hover:scale-105 transition-transform">
-              <svg viewBox="0 0 28 28" fill="none" class="w-6 h-6">
-                <path d="M4 21 L10 17 L16 19 L22 9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-                <circle cx="10" cy="17" r="2" fill="currentColor"/>
-                <polyline points="18,9 22,5 26,9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-              </svg>
-            </div>
-            <div class="flex items-center gap-1.5 min-w-0 flex-1 ">
-                <span class="text-[11px] sm:text-xs font-mono font-black text-teal-700 dark:text-teal-300 bg-teal-200 dark:bg-teal-950 px-1.5 py-0.5 rounded border border-teal-400 dark:border-teal-600 shrink-0">저점상승 돌파리테</span>
-                <p class="text-[15px] sm:text-lg font-black text-teal-900 dark:text-teal-200 leading-tight tracking-tight">상승다이버 후 다음 파동 저점 상승 리테 롱</p>
-            </div>
-        </div>
-
-        <div class="w-full h-24 sm:h-28 bg-white dark:bg-[#04120e] rounded-xl border border-teal-200 dark:border-teal-500/50 overflow-hidden flex items-center justify-center shadow-inner relative transition-colors">
-          <svg viewBox="0 0 340 88" class="w-full h-full" preserveAspectRatio="none">
-            <line x1="0" y1="20" x2="340" y2="20" class="stroke-slate-200 dark:stroke-[#0a1f1a]" stroke-width="0.8" stroke-dasharray="2,2"/>
-            <line x1="0" y1="44" x2="340" y2="44" class="stroke-slate-200 dark:stroke-[#0a1f1a]" stroke-width="0.8" stroke-dasharray="2,2"/>
-            <line x1="0" y1="68" x2="340" y2="68" class="stroke-slate-200 dark:stroke-[#0a1f1a]" stroke-width="0.8" stroke-dasharray="2,2"/>
-            <line x1="8" y1="44" x2="332" y2="44" stroke="#facc15" stroke-width="1.3" stroke-dasharray="3,2" opacity="0.85"/>
-            <text x="330" y="40" font-size="8" fill="#a16207" font-weight="700" text-anchor="end">저항</text>
-            <polyline points="8,30 55,52 90,44 125,60 160,50 195,54 240,28 268,44 295,32 322,22" fill="none" stroke="#14b8a6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-            <circle cx="55" cy="52" r="3" fill="#ef4444" stroke="#ffffff" stroke-width="1"/>
-            <text x="55" y="64" font-size="8" fill="#ef4444" font-weight="900" text-anchor="middle">L1</text>
-            <circle cx="125" cy="60" r="3" fill="#ef4444" stroke="#ffffff" stroke-width="1"/>
-            <text x="125" y="72" font-size="8" fill="#ef4444" font-weight="900" text-anchor="middle">L2</text>
-            <circle cx="195" cy="54" r="3" fill="#14b8a6" stroke="#ffffff" stroke-width="1"/>
-            <text x="195" y="66" font-size="8" fill="#14b8a6" font-weight="900" text-anchor="middle">HL</text>
-            <circle cx="240" cy="28" r="3.5" fill="#14b8a6" stroke="#ffffff" stroke-width="1.2"/>
-            <rect x="224" y="8" width="32" height="13" rx="3" fill="#ccfbf1" stroke="#14b8a6" stroke-width="0.8"/>
-            <text x="240" y="17.5" font-size="8" fill="#0f766e" font-weight="900" text-anchor="middle">돌파</text>
-            <circle cx="268" cy="44" r="2.2" fill="#facc15" />
-            <rect x="252" y="52" width="32" height="13" rx="3" fill="#fef9c3" stroke="#facc15" stroke-width="0.8"/>
-            <text x="268" y="61.5" font-size="8" fill="#a16207" font-weight="900" text-anchor="middle">리테</text>
-                        <rect x="8" y="65" width="8" height="13" fill="#14b8a6" opacity="0.45"/>
-            <rect x="20" y="66" width="8" height="12" fill="#14b8a6" opacity="0.45"/>
-            <rect x="32" y="67" width="8" height="11" fill="#14b8a6" opacity="0.45"/>
-            <rect x="44" y="68" width="8" height="10" fill="#14b8a6" opacity="0.45"/>
-            <rect x="56" y="69" width="8" height="9" fill="#14b8a6" opacity="0.45"/>
-            <rect x="68" y="70" width="8" height="8" fill="#14b8a6" opacity="0.45"/>
-            <rect x="80" y="71" width="8" height="7" fill="#14b8a6" opacity="0.45"/>
-            <rect x="92" y="72" width="8" height="6" fill="#14b8a6" opacity="0.45"/>
-            <rect x="104" y="73" width="8" height="5" fill="#14b8a6" opacity="0.45"/>
-            <rect x="116" y="74" width="8" height="4" fill="#14b8a6" opacity="0.45"/>
-            <rect x="128" y="74" width="8" height="4" fill="#14b8a6" opacity="0.45"/>
-            <rect x="140" y="74" width="8" height="4" fill="#14b8a6" opacity="0.45"/>
-            <rect x="152" y="74" width="8" height="4" fill="#14b8a6" opacity="0.45"/>
-            <rect x="164" y="75" width="8" height="3" fill="#14b8a6" opacity="0.45"/>
-            <rect x="176" y="75" width="8" height="3" fill="#14b8a6" opacity="0.45"/>
-<polyline points="55,78 125,72" fill="none" stroke="#38bdf8" stroke-width="1.4" stroke-dasharray="2,1.5"/>
-            <text x="90" y="84" font-size="7" fill="#38bdf8" font-weight="700" text-anchor="middle">RSI↑</text>
-            <text x="162" y="86" font-size="7" fill="#14b8a6" font-weight="700" text-anchor="middle">거래량↓</text>
-            <rect x="200" y="70" width="8" height="8" fill="#14b8a6" opacity="0.5"/>
-            <rect x="212" y="66" width="8" height="12" fill="#14b8a6" opacity="0.6"/>
-            <rect x="224" y="60" width="8" height="18" fill="#14b8a6" opacity="0.7"/>
-            <rect x="236" y="52" width="8" height="26" fill="#14b8a6" opacity="1"/>
-          </svg>
-        </div>
-
-      </button>
-      <button
-        data-track="T4L"
-        onclick="handleTrackSelect('T4L')"
-        class="w-full text-left p-3 sm:p-3.5 rounded-2xl border-2 border-emerald-300 dark:border-emerald-500 bg-emerald-50 dark:bg-[#151009] hover:border-emerald-400 transition-all btn-touch shadow-md dark:shadow-xl flex flex-col group gap-2.5 cursor-pointer"
-      >
-        <div class="flex items-center space-x-2.5 sm:space-x-3 w-full">
-            <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-emerald-200 dark:bg-emerald-900 border-2 border-emerald-400 flex items-center justify-center text-emerald-600 dark:text-emerald-200 shrink-0 group-hover:scale-105 transition-transform">
-              <svg viewBox="0 0 28 28" fill="none" class="w-6 h-6">
-                <path d="M4 22 L10 18 L16 14 L22 10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-                <circle cx="10" cy="18" r="2" fill="currentColor"/>
-                <circle cx="16" cy="14" r="2" fill="currentColor"/>
-                <circle cx="22" cy="10" r="2" fill="currentColor"/>
-              </svg>
-            </div>
-            <div class="flex items-center gap-1.5 min-w-0 flex-1">
-                <span class="text-[11px] sm:text-xs font-mono font-black text-emerald-700 dark:text-emerald-300 bg-emerald-200 dark:bg-emerald-950 px-1.5 py-0.5 rounded border border-emerald-400 dark:border-emerald-600 shrink-0">다이버 돌파롱</span>
-                <p class="text-[15px] sm:text-lg font-black text-emerald-900 dark:text-emerald-200 leading-tight tracking-tight">저점상승 후 다이버 수평돌파 롱</p>
-            </div>
-        </div>
-
-        <div class="w-full h-24 sm:h-28 bg-white dark:bg-[#0d0a06] rounded-xl border border-emerald-200 dark:border-emerald-500/50 overflow-hidden flex items-center justify-center shadow-inner relative transition-colors">
-          <svg viewBox="0 0 340 88" class="w-full h-full" preserveAspectRatio="none">
-            <line x1="0" y1="24" x2="340" y2="24" class="stroke-slate-200 dark:stroke-[#1a1410]" stroke-width="0.8" stroke-dasharray="2,2"/>
-            <line x1="0" y1="56" x2="340" y2="56" class="stroke-slate-200 dark:stroke-[#1a1410]" stroke-width="0.8" stroke-dasharray="2,2"/>
-            <line x1="150" y1="30" x2="340" y2="30" stroke="#f59e0b" stroke-width="1.2" stroke-dasharray="4,2"/>
-            <path d="M 10 50 L 25 56 L 40 62 L 55 56 L 70 50 L 85 54 L 100 58 L 115 54 L 130 50 L 145 52 L 160 53 L 175 54 L 190 54 L 200 51 L 210 48" fill="none" stroke="#10b981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4,2" opacity="0.7"/>
-            <path d="M 210 48 L 250 22 L 280 32 L 310 16" fill="none" stroke="#22c55e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-            <circle cx="280" cy="32" r="4" fill="#22c55e" stroke="#ffffff" stroke-width="1.2"/>
-            <rect x="14" y="64" width="8" height="14" fill="#10b981" opacity="0.7"/>
-            <rect x="26" y="65" width="8" height="13" fill="#10b981" opacity="0.67"/>
-            <rect x="38" y="66" width="8" height="12" fill="#10b981" opacity="0.64"/>
-            <rect x="50" y="67" width="8" height="11" fill="#10b981" opacity="0.61"/>
-            <rect x="62" y="68" width="8" height="10" fill="#10b981" opacity="0.58"/>
-            <rect x="74" y="69" width="8" height="9" fill="#10b981" opacity="0.55"/>
-            <rect x="86" y="70" width="8" height="8" fill="#10b981" opacity="0.52"/>
-            <rect x="98" y="71" width="8" height="7" fill="#10b981" opacity="0.49"/>
-            <rect x="110" y="72" width="8" height="6" fill="#10b981" opacity="0.46"/>
-            <rect x="122" y="72" width="8" height="6" fill="#10b981" opacity="0.43"/>
-            <rect x="134" y="73" width="8" height="5" fill="#10b981" opacity="0.4"/>
-            <rect x="146" y="73" width="8" height="5" fill="#10b981" opacity="0.4"/>
-            <rect x="158" y="74" width="8" height="4" fill="#10b981" opacity="0.4"/>
-            <rect x="170" y="74" width="8" height="4" fill="#10b981" opacity="0.4"/>
-            <rect x="182" y="74" width="8" height="4" fill="#10b981" opacity="0.4"/>
-            <polyline points="150,86 200,78" fill="none" stroke="#38bdf8" stroke-width="1.4" stroke-dasharray="2,1.5"/>
-            <text x="132" y="86" font-size="7" fill="#10b981" font-weight="700" font-family="Pretendard" text-anchor="middle">거래량↓</text>
-            <rect x="200" y="70" width="8" height="8" fill="#10b981" opacity="0.5"/>
-            <rect x="212" y="66" width="8" height="12" fill="#10b981" opacity="0.6"/>
-            <rect x="224" y="60" width="8" height="18" fill="#10b981" opacity="0.7"/>
-            <rect x="236" y="52" width="8" height="26" fill="#22c55e"/>
-            <text x="60" y="44" font-size="9" fill="#10b981" font-weight="700" font-family="Pretendard">저점 상승</text>
-            <text x="222" y="86" font-size="7" fill="#06b6d4" font-weight="700" font-family="Pretendard" text-anchor="middle">다이버</text>
-            <text x="250" y="14" font-size="9" fill="#22c55e" font-weight="700" font-family="Pretendard" text-anchor="middle">돌파</text>
-            <text x="280" y="46" font-size="9" fill="#f59e0b" font-weight="700" font-family="Pretendard" text-anchor="middle">리테</text>
-            <text x="335" y="26" font-size="9" fill="#f59e0b" font-weight="700" font-family="Pretendard" text-anchor="end">저항</text>
-          </svg>
-        </div>
-      </button>
 
 
       
 
-      <!-- 카드 3 (호박색): 트랙3 롱 - 질질질 하락 반전 -->
-      <button
-        data-track="T3L"
-        onclick="handleTrackSelect('T3L')"
-        class="w-full text-left p-3 sm:p-3.5 rounded-2xl border-2 border-emerald-300 dark:border-emerald-500 bg-emerald-50 dark:bg-[#151009] hover:border-emerald-400 transition-all btn-touch shadow-md dark:shadow-xl flex flex-col group gap-2.5 cursor-pointer"
-      >
-        <div class="flex items-center space-x-2.5 sm:space-x-3 w-full">
-            <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-emerald-200 dark:bg-emerald-900 border-2 border-emerald-400 flex items-center justify-center text-emerald-600 dark:text-emerald-200 shrink-0 group-hover:scale-105 transition-transform">
-              <svg viewBox="0 0 28 28" fill="none" class="w-6 h-6">
-                <path d="M4 5 L9 9 L13 8 L18 14 L21 16 L24 8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-                <circle cx="24" cy="8" r="2" fill="currentColor"/>
-              </svg>
-            </div>
-            <div class="flex items-center gap-1.5 min-w-0 flex-1 ">
-                <span class="text-[11px] sm:text-xs font-mono font-black text-emerald-700 dark:text-emerald-300 bg-emerald-200 dark:bg-emerald-950 px-1.5 py-0.5 rounded border border-emerald-400 dark:border-emerald-600 shrink-0">질질질</span>
-                <p class="text-[15px] sm:text-lg font-black text-emerald-900 dark:text-emerald-200 leading-tight tracking-tight">거래량 동반 질질질 양봉확인 롱</p>
-            </div>
-        </div>
-
-        <div class="w-full h-24 sm:h-28 bg-white dark:bg-[#0d0a06] rounded-xl border border-emerald-200 dark:border-emerald-500/50 overflow-hidden flex items-center justify-center shadow-inner relative transition-colors">
-          <svg viewBox="0 0 340 88" class="w-full h-full" preserveAspectRatio="none">
-            <line x1="0" y1="24" x2="340" y2="24" class="stroke-slate-200 dark:stroke-[#1a1410]" stroke-width="0.8" stroke-dasharray="2,2"/>
-            <line x1="0" y1="56" x2="340" y2="56" class="stroke-slate-200 dark:stroke-[#1a1410]" stroke-width="0.8" stroke-dasharray="2,2"/>
-            <path d="M 10 30 L 60 36 L 110 34 L 160 44 L 210 42 L 250 52" fill="none" stroke="#10b981" stroke-width="2" stroke-linecap="round" stroke-dasharray="4,2" opacity="0.7"/>
-            <path d="M 250 52 L 280 30 L 310 18" fill="none" stroke="#22c55e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-            <circle cx="280" cy="30" r="4" fill="#22c55e" stroke="#ffffff" stroke-width="1.2"/>
-            <rect x="252" y="62" width="10" height="14" fill="#10b981" opacity="0.5"/>
-            <rect x="266" y="58" width="10" height="18" fill="#10b981" opacity="0.6"/>
-            <rect x="280" y="48" width="10" height="28" fill="#22c55e"/>
-            <rect x="294" y="40" width="10" height="36" fill="#22c55e"/>
-            <text x="60" y="26" font-size="9" fill="#10b981" font-weight="700" font-family="Pretendard">질질질</text>
-            <text x="290" y="14" font-size="9" fill="#22c55e" font-weight="700" font-family="Pretendard" text-anchor="middle">반전</text>
-          </svg>
-        </div>
-      </button>
 
     </div>
   </div>
@@ -3089,6 +3202,7 @@ body.posanim-full section { flex:1 1 auto !important; overflow-y:auto !important
         showStep3Chart: false, showStep3FastChart: false, showStep3FastDcaChart: false,
         noBtnSub: "뇌동매매 즉시 중단",
         items: [
+          { title: "직전 저점(L1) 거래량 폭발 전제 확인", desc: "쌍바닥의 첫 저점(L1)에서 거래량이 확실히 터졌었는지 확인. L1 거래량 폭발 없이 질질 내리는 건 쌍바닥이 아니라 하락 지속이라 진입 금지", botCapable: false, iconSvg: `<svg viewBox="0 0 28 28" fill="none" class="w-5 h-5 text-emerald-500 dark:text-emerald-300" stroke-linecap="round"><rect x="4" y="6" width="4" height="18" rx="1" fill="#facc15"/><rect x="11" y="15" width="4" height="9" rx="1" fill="#10b981" opacity="0.65"/><rect x="18" y="19" width="4" height="5" rx="1" fill="#10b981" opacity="0.35"/><polyline points="4,4 12,12 20,16" stroke="#facc15" stroke-width="1.8"/></svg>` },
           { title: "쌍바닥 저점 2회 형성 (L1·L2)", desc: "비슷한 가격 레벨에서 두 번의 저점이 형성되고, 두 번째 저점이 첫 번째를 크게 이탈하지 않음", botCapable: false, iconSvg: `<svg viewBox="0 0 28 28" fill="none" class="w-5 h-5 text-emerald-500 dark:text-emerald-300" stroke-linecap="round"><polyline points="3,8 9,18 14,12 19,18 25,8" stroke="#10b981" stroke-width="2.2" fill="none"/><circle cx="9" cy="18" r="2" fill="#ef4444"/><circle cx="19" cy="18" r="2" fill="#22c55e" stroke="#ffffff" stroke-width="0.8"/></svg>` },
           { title: "거래량 현저히 감소 확인", desc: "L1→L2 쌍바닥 형성 구간에서 거래량이 현저히 감소하며 매도세 약화", botCapable: true, iconSvg: `<svg viewBox="0 0 28 28" fill="none" class="w-5 h-5 text-emerald-500 dark:text-emerald-300" stroke-linecap="round"><rect x="5" y="8" width="4" height="16" rx="1" fill="#10b981"/><rect x="12" y="13" width="4" height="11" rx="1" fill="#10b981" opacity="0.65"/><rect x="19" y="18" width="4" height="6" rx="1" fill="#10b981" opacity="0.35"/><polyline points="5,6 12,11 21,16" stroke="#facc15" stroke-width="1.8"/></svg>` }
         ,
@@ -3318,9 +3432,9 @@ body.posanim-full section { flex:1 1 auto !important; overflow-y:auto !important
       // ----------------- STEP 3 TYPE D (Phase 1 추가) -----------------
       "step_3_type_d": {
         id: "step_3_type_d",
-        stepNumDisplay: "STEP 3-D (돌파 리테 롱)",
+        stepNumDisplay: "STEP 3-D (거래량 줄은 리테롱)",
         progressPercent: 85,
-        category: "리테 롱",
+        category: "거래량 줄은 리테롱",
         categoryIcon: "ph-trend-up",
         badgeStyle: "bg-cyan-500/10 dark:bg-cyan-400/15 text-cyan-700 dark:text-cyan-300 border-cyan-500/40 dark:border-cyan-400/40",
         question: "거래량이 실린 장대 양봉으로 주요 저항을 돌파한 후, 거래량이 급감하며 눌림(리테스트) 지지를 확인했는가?",
@@ -3336,6 +3450,32 @@ body.posanim-full section { flex:1 1 auto !important; overflow-y:auto !important
           { title: "거래량 터진 장대캔들 돌파마감 확인", desc: "거래량이 터진 장대 양봉이 주요 저항선을 돌파해 마감했는지 확인", botCapable: true, iconSvg: `<svg viewBox="0 0 28 28" fill="none" class="w-5 h-5 text-emerald-500 dark:text-emerald-300" stroke="currentColor" stroke-width="2"><polyline points="4,20 12,12 16,16 24,4" stroke="#10b981"/><polyline points="16,4 24,4 24,12" stroke="#10b981"/></svg>` },
           { title: "15분봉 리테스트 캔들 형성 확인", desc: "15분봉에서 리테스트(눌림목) 캔들이 형성되는지 확인", botCapable: false, iconSvg: `<svg viewBox="0 0 28 28" fill="none" class="w-5 h-5 text-emerald-500 dark:text-emerald-300" stroke="currentColor" stroke-width="2"><line x1="14" y1="4" x2="14" y2="24" stroke="#10b981" stroke-dasharray="2,2"/><circle cx="14" cy="14" r="3" fill="#10b981"/></svg>` },
           { title: "5분봉에서 돌파된 sr플립지점 근처에서 거래량 줄은 밑꼬리/장악 캔들 확인", desc: "5분봉에서 돌파된 S/R Flip 지점 근처에서 거래량이 줄은 밑꼬리 또는 장악 캔들이 나오는지 확인", botCapable: false, iconSvg: `<svg viewBox="0 0 28 28" fill="none" class="w-5 h-5 text-emerald-500 dark:text-emerald-300" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="11" width="4" height="13" rx="1" fill="#10b981"/><rect x="12" y="15" width="4" height="9" rx="1" fill="#10b981" opacity="0.7"/><rect x="19" y="19" width="4" height="5" rx="1" fill="#10b981" opacity="0.4"/><polyline points="5,9 12,13 21,17" stroke="#facc15" stroke-width="1.8"/></svg>` },
+          { title: "저항선이 지지선으로 바뀌는(S/R Flip) 리테스트 타점 진입", desc: "이전 저항선 부근까지 내려온 눌림목에서 밑꼬리를 잡고 진입", botCapable: false, iconSvg: `<svg viewBox="0 0 28 28" fill="none" class="w-5 h-5 text-emerald-500 dark:text-emerald-300" stroke="currentColor" stroke-width="2"><path d="M4 14 Q 14 4 24 14" stroke="#10b981" fill="none"/><circle cx="24" cy="14" r="2" fill="#10b981"/></svg>` },
+          { title: "손익비 1:2 이상 확보 (TP 직전 저항대)", desc: "거래량 신호가 없는 리테스트라 손익비로 보상받아야 한다. TP가 직전 저항대에 걸리고, 진입가 대비 TP 거리가 SL 거리의 2배 이상인지 확인", iconSvg: `<svg viewBox="0 0 28 28" fill="none" class="w-5 h-5 text-emerald-500 dark:text-emerald-300" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4 L14 24" stroke-width="1.5"/><path d="M6 8 L22 8" stroke-width="1.5"/><path d="M6 8 L3 16 L9 16 Z" fill="#10b981" fill-opacity="0.3" stroke-width="1.2"/><path d="M22 8 L19 16 L25 16 Z" fill="#ef4444" fill-opacity="0.3" stroke-width="1.2"/><circle cx="14" cy="4" r="1.5" fill="#fbbf24"/></svg>` }
+        ]
+      },
+
+      // ----------------- STEP 3 TYPE D-VOL (v833: 거래량 터진 리테롱) -----------------
+      "step_3_type_d_vol": {
+        id: "step_3_type_d_vol",
+        stepNumDisplay: "STEP 3-D (거래량 터진 리테롱)",
+        progressPercent: 85,
+        category: "거래량 터진 리테롱",
+        categoryIcon: "ph-trend-up",
+        badgeStyle: "bg-cyan-500/10 dark:bg-cyan-400/15 text-cyan-700 dark:text-cyan-300 border-cyan-500/40 dark:border-cyan-400/40",
+        question: "거래량이 실린 장대 양봉으로 주요 저항을 돌파한 후, 플립지점 리테스트에서 거래량이 터지며 방어하는 것을 확인했는가?",
+        rejectAction: "warning",
+        rejectReason: "플립지점에서 거래량 터진 방어 확인 없는 추격 롱은 휩쏘에 당하기 쉽습니다!",
+        nextStepId: "step_final",
+        nextTitle: "최종 진입 승인",
+        nextDesc: "스탑로스를 설정하고 진입 비중을 관리하세요.",
+        showVolumeChart: false, showBreakoutChart: false, showCandleChart: false, showStep3TypeDChart: false, showStep3TypeDVolChart: true,
+        showStep3Chart: false, showStep3FastChart: false, showStep3FastDcaChart: false,
+        noBtnSub: "뇌동매매 즉시 중단",
+        items: [
+          { title: "거래량 터진 장대캔들 돌파마감 확인", desc: "거래량이 터진 장대 양봉이 주요 저항선을 돌파해 마감했는지 확인", botCapable: true, iconSvg: `<svg viewBox="0 0 28 28" fill="none" class="w-5 h-5 text-emerald-500 dark:text-emerald-300" stroke="currentColor" stroke-width="2"><polyline points="4,20 12,12 16,16 24,4" stroke="#10b981"/><polyline points="16,4 24,4 24,12" stroke="#10b981"/></svg>` },
+          { title: "15분봉 리테스트 캔들 형성 확인", desc: "15분봉에서 리테스트(눌림목) 캔들이 형성되는지 확인", botCapable: false, iconSvg: `<svg viewBox="0 0 28 28" fill="none" class="w-5 h-5 text-emerald-500 dark:text-emerald-300" stroke="currentColor" stroke-width="2"><line x1="14" y1="4" x2="14" y2="24" stroke="#10b981" stroke-dasharray="2,2"/><circle cx="14" cy="14" r="3" fill="#10b981"/></svg>` },
+          { title: "5분봉에서 돌파된 sr플립지점 근처에서 거래량 터진 밑꼬리/장악 캔들 확인", desc: "5분봉에서 돌파된 S/R Flip 지점 근처에서 거래량이 터지면서 방어하는 밑꼬리 또는 장악 캔들이 나오는지 확인", botCapable: false, iconSvg: `<svg viewBox="0 0 28 28" fill="none" class="w-5 h-5 text-emerald-500 dark:text-emerald-300" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="11" width="4" height="13" rx="1" fill="#10b981"/><rect x="12" y="15" width="4" height="9" rx="1" fill="#10b981" opacity="0.7"/><rect x="19" y="19" width="4" height="5" rx="1" fill="#10b981" opacity="0.4"/><polyline points="5,9 12,13 21,17" stroke="#facc15" stroke-width="1.8"/></svg>` },
           { title: "저항선이 지지선으로 바뀌는(S/R Flip) 리테스트 타점 진입", desc: "이전 저항선 부근까지 내려온 눌림목에서 밑꼬리를 잡고 진입", botCapable: false, iconSvg: `<svg viewBox="0 0 28 28" fill="none" class="w-5 h-5 text-emerald-500 dark:text-emerald-300" stroke="currentColor" stroke-width="2"><path d="M4 14 Q 14 4 24 14" stroke="#10b981" fill="none"/><circle cx="24" cy="14" r="2" fill="#10b981"/></svg>` },
           { title: "손익비 1:1 이상 확보", desc: "진입가 대비 TP까지의 거리가 SL까지의 거리 이상인지 확인", iconSvg: `<svg viewBox="0 0 28 28" fill="none" class="w-5 h-5 text-emerald-500 dark:text-emerald-300" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4 L14 24" stroke-width="1.5"/><path d="M6 8 L22 8" stroke-width="1.5"/><path d="M6 8 L3 16 L9 16 Z" fill="#10b981" fill-opacity="0.3" stroke-width="1.2"/><path d="M22 8 L19 16 L25 16 Z" fill="#ef4444" fill-opacity="0.3" stroke-width="1.2"/><circle cx="14" cy="4" r="1.5" fill="#fbbf24"/></svg>` }
         ]
@@ -4802,7 +4942,8 @@ body.posanim-full section { flex:1 1 auto !important; overflow-y:auto !important
         "step_3_fast_dca_entry": "다이버 롱 · 물타기 1차",
         "step_3_fast_dca_entry2": "다이버 롱 · 물타기 2차",
         "step_3_type_e": "다이버 숏",
-        "step_3_type_d": "리테 롱",
+        "step_3_type_d": "거래량 줄은 리테롱",
+        "step_3_type_d_vol": "거래량 터진 리테롱",
         "step_3_type_f": "리테 숏",
         "step_2_alt_db": "쌍바닥",
         "step_2_alt": "다이버 후 저점상승 돌파리테 롱",
@@ -4845,6 +4986,7 @@ body.posanim-full section { flex:1 1 auto !important; overflow-y:auto !important
         {id: "step3AltExampleCard", flag: "showStep3AltChart"},
         {id: "step3AltShortExampleCard", flag: "showStep3AltShortChart"},
         {id: "step3TypeDExampleCard", flag: "showStep3TypeDChart"},
+        {id: "step3TypeDVolExampleCard", flag: "showStep3TypeDVolChart"},
         {id: "step3TypeEExampleCard", flag: "showStep3TypeEChart"},
         {id: "step3TypeELongExampleCard", flag: "showStep3TypeELongChart"},
         {id: "step3TypeFExampleCard", flag: "showStep3TypeFChart"},
@@ -5480,8 +5622,8 @@ body.posanim-full section { flex:1 1 auto !important; overflow-y:auto !important
       } catch (e) { return null; }
     }
     // v503: 진입대기순위 — 추천 유형 목록에서 고른 한 유형을 1강 바로 다음으로 (1강은 항상 맨 위). 다이버는 롱숏 둘 다 선택 가능. 순서만 바꿈. 상태는 메모리만(모달 닫기·분기 선택·장세 재선언·새로고침 시 해제).
-    var WAIT_PICK_NAMES = { B: "크트키롱", H: "크트키 숏", C: "다이버 롱", E: "다이버 숏", D: "리테 롱", F: "리테 숏" };
-    var WAIT_PICK_TITLES = { B: "장대 거래량 음봉 후 양봉 컨펌", H: "장대 거래량 양봉 후 음봉 컨펌", C: "장대 과매도 이 후 거래량 줄은 하락 진입", E: "고점 갱신 음봉 마감 → 다음봉 윗꼬리 숏", D: "저항 상향 돌파 후 눌림 (돌파 롱)", F: "지지 하향 붕괴 후 되돌림 (돌파 숏)" };
+    var WAIT_PICK_NAMES = { B: "크트키롱", H: "크트키 숏", C: "다이버 롱", E: "다이버 숏", D: "거래량 터진 리테롱", I: "저점상승 돌파리테", J: "다이버 돌파롱", K: "질질질", F: "리테 숏" };
+    var WAIT_PICK_TITLES = { B: "장대 거래량 음봉 후 양봉 컨펌", H: "장대 거래량 양봉 후 음봉 컨펌", C: "장대 과매도 이 후 거래량 줄은 하락 진입", E: "고점 갱신 음봉 마감 → 다음봉 윗꼬리 숏", D: "저항 돌파 후 플립지점 거래량 방어 (돌파 롱)", I: "상승다이버 후 다음 파동 저점 상승 리테 롱", J: "저점상승 후 다이버 수평돌파 롱", K: "거래량 동반 질질질 양봉확인 롱", F: "지지 하향 붕괴 후 되돌림 (돌파 숏)" };
     function updateWaitPickBtn() {
       try {
         const btn = document.getElementById("waitPickBtn");
@@ -5502,12 +5644,12 @@ body.posanim-full section { flex:1 1 auto !important; overflow-y:auto !important
         closeWaitListModal();
         const dir = (typeof branchRecommendation === "function") ? branchRecommendation() : null;
         let rec = [];
-        if (dir === "long") rec = ["G", "B", "C", "D"];
+        if (dir === "long") rec = ["G", "B", "C", "D", "I", "J", "K"];
         else if (dir === "short") rec = ["H", "E", "F"];
         const bCard = document.getElementById("branchCardB");
         const bBanned = !!(bCard && bCard.disabled);
         if (bBanned) rec = rec.filter(function (L) { return L !== "B"; });
-        const canon = ["G", "A", "B", "H", "C", "E", "D", "F"];
+        const canon = ["G", "A", "B", "H", "C", "E", "D", "I", "J", "K", "F"];
         const list = [];
         canon.forEach(function (L) {
           if (L === "G") return;
@@ -5557,9 +5699,9 @@ body.posanim-full section { flex:1 1 auto !important; overflow-y:auto !important
         const dir = (typeof branchRecommendation === "function") ? branchRecommendation() : null;
         const bCard = document.getElementById("branchCardB");
         const bBanned = !!(bCard && bCard.disabled);
-        const canon = ["G", "A", "B", "H", "C", "E", "D", "F"];
+        const canon = ["G", "A", "B", "H", "C", "E", "D", "I", "J", "K", "F"];
         let rec = [];
-        if (dir === "long") rec = ["G", "B", "C", "D"];
+        if (dir === "long") rec = ["G", "B", "C", "D", "I", "J", "K"];
         else if (dir === "short") rec = ["H", "E", "F"];
         if (bBanned) rec = rec.filter(function (L) { return L !== "B"; });
         const regData = (typeof Regime !== "undefined" && Regime._data) ? Regime._data() : null;
@@ -5645,8 +5787,8 @@ body.posanim-full section { flex:1 1 auto !important; overflow-y:auto !important
       }
       let bHidden = false;
       try { bHidden = typeof Regime !== "undefined" && Regime.hidesTypeB(); } catch (e) {}
-      const longNames = bHidden ? ["다이버 롱", "리테 롱", "1강"] : ["크트키", "다이버 롱", "리테 롱", "1강"];
-      const longLetters = bHidden ? ["C", "D", "G"] : ["B", "C", "D", "G"];
+      const longNames = bHidden ? ["다이버 롱", "거래량 터진 리테롱", "1강"] : ["크트키", "다이버 롱", "거래량 터진 리테롱", "1강"];
+      const longLetters = bHidden ? ["C", "D", "I", "J", "K", "G"] : ["B", "C", "D", "I", "J", "K", "G"];
       const letters = dir === "long" ? longLetters : ["E", "F"];
       const label = dir === "long" ? "롱 추천" : "숏 추천";
       const colorCls = dir === "long"
@@ -5985,7 +6127,22 @@ body.posanim-full section { flex:1 1 auto !important; overflow-y:auto !important
       } else if (branchType === 'D') {
         playBranchSound();
         window.__speedGuideFromBranch = true;
-        SpeedGuide.open("step_3_type_d", "long");
+        SpeedGuide.open("step_3_type_d_vol", "long"); // v833: 거래량 터진 리테롱
+      } else if (branchType === 'I') {
+        // v833: 저점상승 돌파리테 (거래량 쪽으로 이동)
+        playBranchSound();
+        stepHistory.push("__branch__");
+        loadStep("step_2_alt", false);
+      } else if (branchType === 'J') {
+        // v833: 다이버 돌파롱 (거래량 쪽으로 이동)
+        playBranchSound();
+        stepHistory.push("__branch__");
+        loadStep("step_2_alt_slow_box", false);
+      } else if (branchType === 'K') {
+        // v833: 질질질 (거래량 쪽으로 이동)
+        playBranchSound();
+        stepHistory.push("__branch__");
+        loadStep("step_2_alt_slow", false);
       } else if (branchType === 'F') {
         playBranchSound();
         window.__speedGuideFromBranch = true;
@@ -6037,7 +6194,7 @@ body.posanim-full section { flex:1 1 auto !important; overflow-y:auto !important
     function goRetestLongFromWarning() {
       dismissWarning();
       playBranchSound();
-      SpeedGuide.open("step_3_type_d", "long");
+      SpeedGuide.open("step_3_type_d_vol", "long");
     }
 
     // v237: 유형 A 경고에서 붕괴 리테스트 숏(step_3_type_f) 대기로 이동
@@ -6074,12 +6231,9 @@ body.posanim-full section { flex:1 1 auto !important; overflow-y:auto !important
       if (typeof stepHistory !== "undefined") stepHistory.push("__track__");
       if (trackType === 'T1L') {
         loadStep("step_2_alt_db", false);
-      } else if (trackType === 'T2L') {
-        loadStep("step_2_alt", false);
-      } else if (trackType === 'T3L') {
-        loadStep("step_2_alt_slow", false);
-      } else if (trackType === 'T4L') {
-        loadStep("step_2_alt_slow_box", false);
+      } else if (trackType === 'T5L') {
+        // v833: 거래량 줄은 리테롱 (거래량 없는 리테스트라 2단계 X 쪽)
+        loadStep("step_3_type_d", false);
       }
     }
 
@@ -6193,14 +6347,16 @@ body.posanim-full section { flex:1 1 auto !important; overflow-y:auto !important
       "step_3_fast_dca": "FAST-DCA",
       "step_3_fast_dca_entry": "FAST-DCA 1차 진입",
       "step_3_fast_dca_entry2": "FAST-DCA 2차 진입",
-      "step_3_type_d": "리테 롱",
+      "step_3_type_d": "거래량 줄은 리테롱",
       "step_3_type_e": "다이버 숏",
       "step_3_type_e_long": "유형 E-롱 (저점 상승 다이버전스 롱)",
       "step_3_alt_short": "다이버 붕괴 리테 숏",
       "step_3_type_f": "리테 숏",
       "step_3_type_g": "1강",
       "step_3_type_h": "빠른 1강 롱 진입",
-      "step_2_alt_slow": "질질질 하락 반전"
+      "step_2_alt_slow": "질질질 하락 반전",
+      "step_2_alt_slow_box": "다이버 돌파롱",
+      "step_3_type_d_vol": "거래량 터진 리테롱"
     };
 
     function stripHtmlForTicket(html) {
@@ -6612,7 +6768,8 @@ body.posanim-full section { flex:1 1 auto !important; overflow-y:auto !important
       {key: "step_3_alt", name: "다이버 후 저점상승 돌파리테"},
       {key: "step_3", name: "크트키"},
       {key: "step_3_fast", name: "다이버 롱"},
-      {key: "step_3_type_d", name: "리테 롱"},
+      {key: "step_3_type_d", name: "거래량 줄은 리테롱"},
+      {key: "step_3_type_d_vol", name: "거래량 터진 리테롱"},
       {key: "step_3_type_e", name: "다이버 숏"},
       {key: "step_3_type_f", name: "리테 숏"},
       {key: "step_3_type_g", name: "1강"},
@@ -8333,17 +8490,19 @@ body.posanim-full section { flex:1 1 auto !important; overflow-y:auto !important
     createExampleChartCard({id: "step3FastDcaEntry2ExampleCard", color: "lime", insertAfter: "step3FastDcaEntryExampleCard"});
     // 저점상승 후 다이버 돌파리테 롱 전용 예시차트 틀 (팩토리 생성, v807) — 질질질 칸(step2AltSlowExampleCard)과 분리, 빈 틀만, 이미지는 사용자가 나중에 넣음
     createExampleChartCard({id: "step2AltSlowBoxExampleCard", color: "lime", insertAfter: "step2AltSlowExampleCard"});
+    // 거래량 터진 리테롱 예시차트 틀 (팩토리 생성, v833) — 거래량 줄은 리테롱 칸과 분리, 빈 틀만
+    createExampleChartCard({id: "step3TypeDVolExampleCard", color: "cyan", insertAfter: "step3TypeDExampleCard"});
 
 
     // ===== 로드맵 스터디 모듈 (2026-10-18, 모듈 방식 원칙) =====
     const RoadmapStudy = {
-      tourData: [{"key": "step_1", "name": "1단계: 추세 확인", "question": "지금 진행되고 있는 차트의 4시간봉 이상 수평저항, 추세선, 채널, 피보나치가 작도되었고 각 타임프레임별 캔들 상태를 확인했어?", "items": [{"title": "4H 이상 수평 지지 / 저항선 (S/R Flip)", "desc": "주요 변곡 꼬리 및 지지/저항 반전 라인 확인"}, {"title": "주요 상승 / 하락 추세선 (Trendline)", "desc": "고점/저점 연결 추세선 및 이탈·반등 여부 확인"}, {"title": "평행 채널 / 박스권 상하단 레벨", "desc": "채널 하단 지지 및 상단 저항 경계선 파악"}, {"title": "피보나치 황금구간 중첩 (0.382 ~ 0.618)", "desc": "과거 매물대와 되돌림 비율 일치 여부 체크"}, {"title": "타임프레임별 캔들 상태 (4H / 1H / 15m)", "desc": "봉 마감 여부, 꼬리 길이 및 캔들 속도 관찰"}], "chartId": null}, {"key": "step_2", "name": "2단계: 거래량 폭발", "question": "현재 캔들의 거래량이 직전 캔들 평균 대비 평일 추세반전 최소충족 거래량 이상 터졌어?", "items": [{"title": "직전 캔들 평균 대비 평일 추세반전 최소충족 거래량 이상 폭발", "desc": "주변의 평이한 잔잔한 거래량 대비 월등한 거래량 발생"}, {"title": "거래량 지표 기준선 상향 돌파 확인", "desc": "위 예시 차트처럼 기준선을 뚫고 솟구친 초록색 장대 볼륨"}, {"title": "15m 기준 거래량 확인", "desc": "15분봉 기준 거래량 폭발 확인"}], "chartId": "volumeExampleCard"}, {"key": "step_2_alt", "name": "2단계 대안: 다이버", "question": "15분봉 이상 상승 다이버전스 생성 후, 저점을 올리는(HL) 파동 전환 구조가 형성되고 있는가?", "items": [{"title": "15분봉 이상 RSI 상승 다이버전스 확정", "desc": "하락 파동 끝에서 가격은 저점을 낮추는데 RSI는 저점을 올리는 상승 다이버전스 확인"}, {"title": "저점 올림(HL) 파동 전환 구조 확인", "desc": "상승 다이버전스 후 저점을 올리는(HL) 반등 파동 형성 확인"}], "chartId": "breakoutExampleCard"}, {"key": "step_2_alt_db", "name": "쌍바닥 트랙", "question": "비슷한 레벨에서 두 번의 저점(L1·L2)이 형성되고, 거래량이 현저히 감소하며 RSI 상승 다이버전스가 만들어지고 있는가?", "items": [{"title": "쌍바닥 저점 2회 형성 (L1·L2)", "desc": "비슷한 가격 레벨에서 두 번의 저점이 형성되고, 두 번째 저점이 첫 번째를 크게 이탈하지 않음"}, {"title": "거래량 현저히 감소 확인", "desc": "L1→L2 쌍바닥 형성 구간에서 거래량이 현저히 감소하며 매도세 약화"}, {"title": "15m 캔들 양봉 마감 확인", "desc": "쌍바닥 완성 후 15분봉이 양봉으로 마감되며 매수세 유입 확인"}, {"title": "다음 봉 밑꼬리 진입", "desc": "양봉 컨펌 후 다음 봉의 밑꼬리에서 진입 (추격 매수 금지)"}, {"title": "스탑로스 1차 바닥 저점", "desc": "SL은 L1 저점 하단에 설정 (전저점 이탈 시 손절)"}], "chartId": "doubleBottomExampleCard"}, {"key": "step_2_alt_slow", "name": "질질질 하락", "question": "거래량은 꾸준히 나오지만 특출난 폭발 없이 질질질 하락하다가, 15분봉 기준 대량 거래량이 터졌는가?", "items": [{"title": "질질질 하락 국면 확인", "desc": "거래량은 꾸준히 나오지만 특출나게 폭발적인 거래량 없이 질질질 하락하는 국면"}, {"title": "저항대 거래량 함정 주의", "desc": "유의미한 저항대에서 거래량이 나와도 성급 진입 금지 — 계속 질질질 내리는 함정 구간"}, {"title": "15m 대량 거래량 체크", "desc": "15분봉 기준 대량 거래량 발생 확인"}], "chartId": "step2AltSlowExampleCard"}, {"key": "step_3", "name": "3단계 정석", "question": "주요 지지선 위 1차 장대음봉 후 15분 양봉 갱신이 확인되었고, 다음 캔들 꼬리에서 스탑로스 및 1차 TP 기준이 확보되었는가?", "items": [{"title": "15분봉 RSI 과매도(30 이하) 진입 확인", "desc": "정상 구간을 이탈하여 15m RSI(14) 지표가 30선 아래로 완전히 진입했는지 확인"}, {"title": "15분 양봉 갱신 확인", "desc": "15분봉 종가 양봉 마감 및 캔들 흐름 갱신 확인"}, {"title": "다음 캔들 꼬리 진입", "desc": "추격 매수 금지, 눌림 꼬리에서 진입하여 평단가 및 스탑로스 확보"}, {"title": "이전봉 하단 아래 스탑로스 설정 및 수평저항 1차 TP", "desc": "이전 캔들 최저점 이탈 시 즉시 손절 기준 수립 및 수평저항 1차 TP(50% 반익절) 목표 설정"}], "chartId": "step3ExampleCard"}, {"key": "step_3_krtki_short", "name": "3단계 크트키 숏", "question": "주요 저항선 아래 1차 장대양봉 후 15분 음봉 장악이 확인되었고, 다음 캔들 꼬리에서 스탑로스 및 1차 TP 기준이 확보되었는가?", "items": [{"title": "15분봉 RSI 과매수(70 이상) 진입 확인", "desc": "정상 구간을 이탈하여 15m RSI(14) 지표가 70선 위로 완전히 진입했는지 확인"}, {"title": "15분 음봉 장악 확인", "desc": "15분봉 종가 음봉 마감 및 장악 음봉 컨펌 확인"}, {"title": "다음 캔들 꼬리 진입", "desc": "추격 매도 금지, 반등 꼬리에서 진입하여 평단가 및 스탑로스 확보"}, {"title": "이전봉 상단 위 스탑로스 설정 및 수평지지 1차 TP", "desc": "이전 캔들 최고점 이탈 시 즉시 손절 기준 수립 및 수평지지 1차 TP(50% 반익절) 목표 설정"}], "chartId": null}, {"key": "step_3_fast", "name": "3단계 변칙", "question": "5분봉에서 1차 음봉 대비 거래량이 줄어든 2차 음봉이며, 장대 풀음봉에서 매도가 더 이상 안 나오고 현재 캔들 저점에 스탑로스를 설정하고 손익비 1:1 이상 확보되었는가?", "items": [{"title": "5분봉 거래량 감소 다이버전스 컨펌", "desc": "1차 15분봉 내 최대 5분봉 거래량 대비 현재 2차 5분봉 거래량 현저히 감소 확인"}, {"title": "5분봉 장대 풀음봉에서 매도가 더 이상 안 나옴 & 포착 즉시 진입", "desc": "음봉 바닥에서 추가 매도가 멈추는 체결 포착 즉시 진입"}, {"title": "현재 캔들 저점에 스탑로스 설정", "desc": "진입한 캔들의 저점 아래에 스탑로스를 걸어 손절 기준 확정"}], "chartId": "step3FastExampleCard"}, {"key": "step_3_fast_dca", "name": "변칙 DCA", "question": "1차 진입 금액을 1% 로스로 계산된 비중대로 정했고, 하단 2차 지지선 매수가와 2차 지지선 이탈 시 전량 손절할 최종 SL을 설정했어?", "items": [{"title": "1차 진입 금액 확인 (1% 로스로 계산된 비중 진입)", "desc": "1% 로스로 계산된 비중으로만 진입하고 물타기용 여유 시드를 남겨둠"}, {"title": "하단 2차 지지선 매수가 특정", "desc": "차트에 2차 매수를 받을 주요 수평 지지선 레벨을 정확히 작도 완료"}, {"title": "2차 지지선 이탈 시 전량 손절 (최종 SL 데드라인)", "desc": "2차 지지선마저 깨지면 무한 물타기 없이 전량 손절할 최종 손절선 설정"}, {"title": "반등 시 평단가 탈출 및 비중 축소 계획", "desc": "평단가 도달 시 본절로 비중을 덜어내고 리스크를 관리할 계획 수립"}], "chartId": "step3FastDcaExampleCard"}, {"key": "step_3_fast_dca_entry", "name": "물타기 1차 진입", "question": "5분봉에서 1차 음봉 대비 거래량이 줄어든 2차 음봉이며, 장대 풀음봉에서 매도가 더 이상 안 나오고 1차 진입 손익비 1:1 이상 확보되었는가?", "items": [{"title": "5분봉 거래량 감소 다이버전스 컨펌", "desc": "1차 15분봉 내 최대 5분봉 거래량 대비 현재 2차 5분봉 거래량 현저히 감소 확인"}, {"title": "5분봉 장대 풀음봉에서 매도가 더 이상 안 나옴 & 포착 즉시 1차 진입", "desc": "음봉 바닥에서 추가 매도가 멈추는 체결 포착 즉시 1차 진입"}, {"title": "손익비 1:1 이상 확보", "desc": "진입가 대비 TP까지의 거리가 SL까지의 거리 이상인지 확인"}], "chartId": "step3FastDcaEntryExampleCard"}, {"key": "step_3_fast_dca_entry2", "name": "물타기 2차 진입", "question": "2차 지지선에 가격이 닿았고, 지지선 위 마감 또는 밑꼬리 반등으로 지지가 확인되었으며, 2차 진입 금액이 1% 로스로 계산된 비중인가?", "items": [{"title": "2차 지지선에 가격 도달", "desc": "가격이 게이트에서 정한 2차 지지선 매수가에 도달"}, {"title": "2차 지지선 위 마감 또는 밑꼬리 반등 확인", "desc": "5분봉으로 2차 지지선 위 마감이나 밑꼬리 달고 올라오는 반등 확인"}, {"title": "2차 진입 금액 확인 (1% 로스로 계산된 비중)", "desc": "1% 로스로 계산된 비중으로 2차 진입하고 최종 손절선 유지"}], "chartId": "step3FastDcaEntry2ExampleCard"}, {"key": "step_3_type_d", "name": "돌파 리테 롱", "question": "거래량이 실린 장대 양봉으로 주요 저항을 돌파한 후, 거래량이 급감하며 눌림(리테스트) 지지를 확인했는가?", "items": [{"title": "거래량 터진 장대캔들 돌파마감 확인", "desc": "거래량이 터진 장대 양봉이 주요 저항선을 돌파해 마감했는지 확인"}, {"title": "15분봉 리테스트 캔들 형성 확인", "desc": "15분봉에서 리테스트(눌림목) 캔들이 형성되는지 확인"}, {"title": "저항선이 지지선으로 바뀌는(S/R Flip) 리테스트 타점 진입", "desc": "이전 저항선 부근까지 내려온 눌림목에서 밑꼬리를 잡고 진입"}], "chartId": "step3TypeDExampleCard"}, {"key": "step_3_type_e", "name": "유형 E", "question": "고점을 갱신하고 15분봉 음봉 다이버전스가 마감된 뒤, 다음 봉 윗꼬리에서 숏 진입이 확보되었는가?", "items": [{"title": "고점 갱신 확인", "desc": "직전 고점을 돌파해 신고점을 만들었는지 확인."}, {"title": "15분봉 음봉 다이버전스 마감 컨펌", "desc": "신고점 자리에서 15분봉이 음봉으로 마감되며 RSI는 고점을 낮추는 하락 다이버전스 확인 (마감 전 추격 숏 금지)."}, {"title": "다음 봉 윗꼬리 숏 진입", "desc": "음봉 마감 후 다음 봉이 위로 윗꼬리를 만들 때 숏 진입 (종가 추격 매도 금지)."}, {"title": "스탑로스 신고점 위 설정", "desc": "SL은 방금 만든 신고점 위에 설정 (신고점을 다시 넘기면 즉시 손절)."}, {"title": "손익비 1:1 이상 확보", "desc": "진입가 대비 TP까지의 거리가 SL까지의 거리 이상인지 확인."}], "chartId": "step3TypeEExampleCard"}, {"key": "step_3_type_e_long", "name": "유형 E 롱", "question": "최초 1차 장대 음봉 하락 이후, 2차 하락 시도에서 거래량이 급감하며 저점을 살짝 낮추거나 못 미치는 쌍바닥(상승 다이버전스)이 발생했는가?", "items": [{"title": "전저점 유지 확인 (L2가 L1 저점을 깨지 않음)", "desc": "2차 하락이 1차 저점을 하회하지 않고 쌍바닥 완성"}, {"title": "거래량 감소 확인 (쌍바닥 형성 중 거래량 줄어듦)", "desc": "L1→L2 구간에서 거래량이 점진적으로 감소하며 매도세 약화 확인"}, {"title": "15분봉 '양봉' 마감 컨펌 (확인 매매)", "desc": "쌍바닥 완성 후 첫 15분봉 양봉 마감으로 매수세 유입 확인"}, {"title": "다음 봉 '밑꼬리' 진입 & L2 저점 하단 스탑로스(SL)", "desc": "양봉 종가 추격 매수 금지! 다음 봉 밑꼬리에서 진입, SL은 L2 저점 하단 설정"}], "chartId": "step3TypeELongExampleCard"}, {"key": "step_3_alt", "name": "3단계 대안", "question": "수평저항 돌파 후 리테스트 음봉 발생 ➔ 지지 양봉 마감 컨펌 ➔ 다음 봉 밑꼬리에서 진입 자리가 확보되었는가?", "items": [{"title": "주변 평균보다 압도적인 거래량으로 수평 돌파 컨펌", "desc": "직전 캔들들의 평균 거래량 대비 압도적인 거래량으로 수평 저항선을 돌파하는 양봉 확인"}, {"title": "수평 리테스트 음봉 확인 후 양봉 컨펌", "desc": "돌파된 수평선이 지지로 작용하는지 음봉 리테스트 확인 후, 양봉으로 전환될 때 컨펌"}, {"title": "다음 봉 '밑꼬리' 진입 & 이전 양봉 하단 스탑로스(SL)", "desc": "양봉 종가 추격 매수 금지! 다음 봉 밑꼬리에서 잡고 SL은 직전 양봉 최저점 설정"}], "chartId": "step3AltExampleCard"}, {"key": "step_3_alt_short", "name": "3단계 대안 숏", "question": "수평지지 붕괴 후 리테스트 양봉 발생 ➔ 저항 음봉 마감 컨펌 ➔ 다음 봉 윗꼬리에서 진입 자리가 확보되었는가?", "items": [{"title": "수평지지(S/R Flip) 리테스트 양봉 저항 확인", "desc": "붕괴했던 수평 기준선을 캔들 종가상 위로 회복시키지 못하고 눌림"}, {"title": "저항 반등 15분봉 '음봉' 마감 컨펌 (확인 매매)", "desc": "리테스트 양봉 다음 매도세 유입으로 몸통이 확실한 음봉 마감 확인"}, {"title": "다음 봉 '윗꼬리' 진입 & 이전 음봉 고점 스탑로스(SL)", "desc": "음봉 종가 추격 매도 금지! 다음 봉 윗꼬리에서 잡고 SL은 직전 음봉 최고점 설정"}], "chartId": "step3AltShortExampleCard"}, {"key": "step_3_type_f", "name": "붕괴 리테 숏", "question": "거래량이 실린 장대 음봉으로 주요 지지를 붕괴한 후, 거래량이 급감하며 되돌림(리테스트) 저항을 확인했는가?", "items": [{"title": "거래량 터진 장대캔들 붕괴마감 확인", "desc": "거래량이 터진 장대 음봉이 주요 지지선을 붕괴해 마감했는지 확인"}, {"title": "15분봉 리테스트 캔들 형성 확인", "desc": "15분봉에서 리테스트(되돌림) 캔들이 형성되는지 확인"}, {"title": "지지선이 저항선으로 바뀌는(S/R Flip) 리테스트 타점 진입", "desc": "이전 지지선 부근까지 올라온 되돌림에서 윗꼬리를 잡고 진입"}], "chartId": "step3TypeFExampleCard"}, {"key": "step_3_type_g", "name": "1강", "question": "하락 채널 속 채널 하단이 아닌 장기 수평 지지대(숫자 지지선)에서, 거래량 동반 초장대 하락 후 지지선 근처 실시간 흡수 — 거래량 터지는데 가격 정체, 1~5분봉 매도 감소 + 양봉 전환, 지지선 아래 찍고 수 분 내 위로 복귀 — 가 확인되었는가? (15분봉 마감까지 기다리면 자리를 놓침)", "items": [{"title": "하락 채널 속 위치 확인 — 채널 하단이 아닌 자리", "desc": "하락 채널 안이지만 가격은 채널 하단선에 닿지 않은 자리인지 확인 (채널 하단 매수가 아님)"}, {"title": "숫자적 지지선 또는 장기 수평 지지대 일치 확인", "desc": "예: 80,000불 같은 숫자 지지선 또는 장기 수평 지지대인지 확인"}, {"title": "거래량을 동반한 초장대 하락 확인", "desc": "지지선 근처까지 거래량을 실은 초장대 음봉(하락)이 도달했는지 확인"}, {"title": "지지선 근처 실시간 흡수 확인 (15분봉 마감 기다리지 않음)", "desc": "거래량은 터지는데 저점 갱신 없이 지지선 근처에서 버티고, 1~5분봉 매도 거래량 감소 + 양봉 전환, 지지선 아래 찍고 수 분 내 위로 복귀 확인. 지지선 아래 머무르며 저점 계속 갱신하면 붕괴로 보고 1강 진입 금지"}], "chartId": "step3TypeGExampleCard"}],
+      tourData: [{"key": "step_1", "name": "1단계: 추세 확인", "question": "지금 진행되고 있는 차트의 4시간봉 이상 수평저항, 추세선, 채널, 피보나치가 작도되었고 각 타임프레임별 캔들 상태를 확인했어?", "items": [{"title": "4H 이상 수평 지지 / 저항선 (S/R Flip)", "desc": "주요 변곡 꼬리 및 지지/저항 반전 라인 확인"}, {"title": "주요 상승 / 하락 추세선 (Trendline)", "desc": "고점/저점 연결 추세선 및 이탈·반등 여부 확인"}, {"title": "평행 채널 / 박스권 상하단 레벨", "desc": "채널 하단 지지 및 상단 저항 경계선 파악"}, {"title": "피보나치 황금구간 중첩 (0.382 ~ 0.618)", "desc": "과거 매물대와 되돌림 비율 일치 여부 체크"}, {"title": "타임프레임별 캔들 상태 (4H / 1H / 15m)", "desc": "봉 마감 여부, 꼬리 길이 및 캔들 속도 관찰"}], "chartId": null}, {"key": "step_2", "name": "2단계: 거래량 폭발", "question": "현재 캔들의 거래량이 직전 캔들 평균 대비 평일 추세반전 최소충족 거래량 이상 터졌어?", "items": [{"title": "직전 캔들 평균 대비 평일 추세반전 최소충족 거래량 이상 폭발", "desc": "주변의 평이한 잔잔한 거래량 대비 월등한 거래량 발생"}, {"title": "거래량 지표 기준선 상향 돌파 확인", "desc": "위 예시 차트처럼 기준선을 뚫고 솟구친 초록색 장대 볼륨"}, {"title": "15m 기준 거래량 확인", "desc": "15분봉 기준 거래량 폭발 확인"}], "chartId": "volumeExampleCard"}, {"key": "step_2_alt", "name": "2단계 대안: 다이버", "question": "15분봉 이상 상승 다이버전스 생성 후, 저점을 올리는(HL) 파동 전환 구조가 형성되고 있는가?", "items": [{"title": "15분봉 이상 RSI 상승 다이버전스 확정", "desc": "하락 파동 끝에서 가격은 저점을 낮추는데 RSI는 저점을 올리는 상승 다이버전스 확인"}, {"title": "저점 올림(HL) 파동 전환 구조 확인", "desc": "상승 다이버전스 후 저점을 올리는(HL) 반등 파동 형성 확인"}], "chartId": "breakoutExampleCard"}, {"key": "step_2_alt_db", "name": "쌍바닥 트랙", "question": "비슷한 레벨에서 두 번의 저점(L1·L2)이 형성되고, 거래량이 현저히 감소하며 RSI 상승 다이버전스가 만들어지고 있는가?", "items": [{"title": "직전 저점(L1) 거래량 폭발 전제 확인", "desc": "쌍바닥의 첫 저점(L1)에서 거래량이 확실히 터졌었는지 확인. L1 거래량 폭발 없이 질질 내리는 건 쌍바닥이 아니라 하락 지속이라 진입 금지"}, {"title": "쌍바닥 저점 2회 형성 (L1·L2)", "desc": "비슷한 가격 레벨에서 두 번의 저점이 형성되고, 두 번째 저점이 첫 번째를 크게 이탈하지 않음"}, {"title": "거래량 현저히 감소 확인", "desc": "L1→L2 쌍바닥 형성 구간에서 거래량이 현저히 감소하며 매도세 약화"}, {"title": "15m 캔들 양봉 마감 확인", "desc": "쌍바닥 완성 후 15분봉이 양봉으로 마감되며 매수세 유입 확인"}, {"title": "다음 봉 밑꼬리 진입", "desc": "양봉 컨펌 후 다음 봉의 밑꼬리에서 진입 (추격 매수 금지)"}, {"title": "스탑로스 1차 바닥 저점", "desc": "SL은 L1 저점 하단에 설정 (전저점 이탈 시 손절)"}], "chartId": "doubleBottomExampleCard"}, {"key": "step_2_alt_slow", "name": "질질질 하락", "question": "거래량은 꾸준히 나오지만 특출난 폭발 없이 질질질 하락하다가, 15분봉 기준 대량 거래량이 터졌는가?", "items": [{"title": "질질질 하락 국면 확인", "desc": "거래량은 꾸준히 나오지만 특출나게 폭발적인 거래량 없이 질질질 하락하는 국면"}, {"title": "저항대 거래량 함정 주의", "desc": "유의미한 저항대에서 거래량이 나와도 성급 진입 금지 — 계속 질질질 내리는 함정 구간"}, {"title": "15m 대량 거래량 체크", "desc": "15분봉 기준 대량 거래량 발생 확인"}], "chartId": "step2AltSlowExampleCard"}, {"key": "step_3", "name": "3단계 정석", "question": "주요 지지선 위 1차 장대음봉 후 15분 양봉 갱신이 확인되었고, 다음 캔들 꼬리에서 스탑로스 및 1차 TP 기준이 확보되었는가?", "items": [{"title": "15분봉 RSI 과매도(30 이하) 진입 확인", "desc": "정상 구간을 이탈하여 15m RSI(14) 지표가 30선 아래로 완전히 진입했는지 확인"}, {"title": "15분 양봉 갱신 확인", "desc": "15분봉 종가 양봉 마감 및 캔들 흐름 갱신 확인"}, {"title": "다음 캔들 꼬리 진입", "desc": "추격 매수 금지, 눌림 꼬리에서 진입하여 평단가 및 스탑로스 확보"}, {"title": "이전봉 하단 아래 스탑로스 설정 및 수평저항 1차 TP", "desc": "이전 캔들 최저점 이탈 시 즉시 손절 기준 수립 및 수평저항 1차 TP(50% 반익절) 목표 설정"}], "chartId": "step3ExampleCard"}, {"key": "step_3_krtki_short", "name": "3단계 크트키 숏", "question": "주요 저항선 아래 1차 장대양봉 후 15분 음봉 장악이 확인되었고, 다음 캔들 꼬리에서 스탑로스 및 1차 TP 기준이 확보되었는가?", "items": [{"title": "15분봉 RSI 과매수(70 이상) 진입 확인", "desc": "정상 구간을 이탈하여 15m RSI(14) 지표가 70선 위로 완전히 진입했는지 확인"}, {"title": "15분 음봉 장악 확인", "desc": "15분봉 종가 음봉 마감 및 장악 음봉 컨펌 확인"}, {"title": "다음 캔들 꼬리 진입", "desc": "추격 매도 금지, 반등 꼬리에서 진입하여 평단가 및 스탑로스 확보"}, {"title": "이전봉 상단 위 스탑로스 설정 및 수평지지 1차 TP", "desc": "이전 캔들 최고점 이탈 시 즉시 손절 기준 수립 및 수평지지 1차 TP(50% 반익절) 목표 설정"}], "chartId": null}, {"key": "step_3_fast", "name": "3단계 변칙", "question": "5분봉에서 1차 음봉 대비 거래량이 줄어든 2차 음봉이며, 장대 풀음봉에서 매도가 더 이상 안 나오고 현재 캔들 저점에 스탑로스를 설정하고 손익비 1:1 이상 확보되었는가?", "items": [{"title": "5분봉 거래량 감소 다이버전스 컨펌", "desc": "1차 15분봉 내 최대 5분봉 거래량 대비 현재 2차 5분봉 거래량 현저히 감소 확인"}, {"title": "5분봉 장대 풀음봉에서 매도가 더 이상 안 나옴 & 포착 즉시 진입", "desc": "음봉 바닥에서 추가 매도가 멈추는 체결 포착 즉시 진입"}, {"title": "현재 캔들 저점에 스탑로스 설정", "desc": "진입한 캔들의 저점 아래에 스탑로스를 걸어 손절 기준 확정"}], "chartId": "step3FastExampleCard"}, {"key": "step_3_fast_dca", "name": "변칙 DCA", "question": "1차 진입 금액을 1% 로스로 계산된 비중대로 정했고, 하단 2차 지지선 매수가와 2차 지지선 이탈 시 전량 손절할 최종 SL을 설정했어?", "items": [{"title": "1차 진입 금액 확인 (1% 로스로 계산된 비중 진입)", "desc": "1% 로스로 계산된 비중으로만 진입하고 물타기용 여유 시드를 남겨둠"}, {"title": "하단 2차 지지선 매수가 특정", "desc": "차트에 2차 매수를 받을 주요 수평 지지선 레벨을 정확히 작도 완료"}, {"title": "2차 지지선 이탈 시 전량 손절 (최종 SL 데드라인)", "desc": "2차 지지선마저 깨지면 무한 물타기 없이 전량 손절할 최종 손절선 설정"}, {"title": "반등 시 평단가 탈출 및 비중 축소 계획", "desc": "평단가 도달 시 본절로 비중을 덜어내고 리스크를 관리할 계획 수립"}], "chartId": "step3FastDcaExampleCard"}, {"key": "step_3_fast_dca_entry", "name": "물타기 1차 진입", "question": "5분봉에서 1차 음봉 대비 거래량이 줄어든 2차 음봉이며, 장대 풀음봉에서 매도가 더 이상 안 나오고 1차 진입 손익비 1:1 이상 확보되었는가?", "items": [{"title": "5분봉 거래량 감소 다이버전스 컨펌", "desc": "1차 15분봉 내 최대 5분봉 거래량 대비 현재 2차 5분봉 거래량 현저히 감소 확인"}, {"title": "5분봉 장대 풀음봉에서 매도가 더 이상 안 나옴 & 포착 즉시 1차 진입", "desc": "음봉 바닥에서 추가 매도가 멈추는 체결 포착 즉시 1차 진입"}, {"title": "손익비 1:1 이상 확보", "desc": "진입가 대비 TP까지의 거리가 SL까지의 거리 이상인지 확인"}], "chartId": "step3FastDcaEntryExampleCard"}, {"key": "step_3_fast_dca_entry2", "name": "물타기 2차 진입", "question": "2차 지지선에 가격이 닿았고, 지지선 위 마감 또는 밑꼬리 반등으로 지지가 확인되었으며, 2차 진입 금액이 1% 로스로 계산된 비중인가?", "items": [{"title": "2차 지지선에 가격 도달", "desc": "가격이 게이트에서 정한 2차 지지선 매수가에 도달"}, {"title": "2차 지지선 위 마감 또는 밑꼬리 반등 확인", "desc": "5분봉으로 2차 지지선 위 마감이나 밑꼬리 달고 올라오는 반등 확인"}, {"title": "2차 진입 금액 확인 (1% 로스로 계산된 비중)", "desc": "1% 로스로 계산된 비중으로 2차 진입하고 최종 손절선 유지"}], "chartId": "step3FastDcaEntry2ExampleCard"}, {"key": "step_3_type_d", "name": "거래량 줄은 리테롱", "question": "거래량이 실린 장대 양봉으로 주요 저항을 돌파한 후, 거래량이 급감하며 눌림(리테스트) 지지를 확인했는가?", "items": [{"title": "거래량 터진 장대캔들 돌파마감 확인", "desc": "거래량이 터진 장대 양봉이 주요 저항선을 돌파해 마감했는지 확인"}, {"title": "15분봉 리테스트 캔들 형성 확인", "desc": "15분봉에서 리테스트(눌림목) 캔들이 형성되는지 확인"}, {"title": "저항선이 지지선으로 바뀌는(S/R Flip) 리테스트 타점 진입", "desc": "이전 저항선 부근까지 내려온 눌림목에서 밑꼬리를 잡고 진입"}], "chartId": "step3TypeDExampleCard"}, {"key": "step_3_type_d_vol", "name": "거래량 터진 리테롱", "question": "거래량이 실린 장대 양봉으로 주요 저항을 돌파한 후, 플립지점 리테스트에서 거래량이 터지며 방어하는 것을 확인했는가?", "items": [{"title": "거래량 터진 장대캔들 돌파마감 확인", "desc": "거래량이 터진 장대 양봉이 주요 저항선을 돌파해 마감했는지 확인"}, {"title": "15분봉 리테스트 캔들 형성 확인", "desc": "15분봉에서 리테스트(눌림목) 캔들이 형성되는지 확인"}, {"title": "저항선이 지지선으로 바뀌는(S/R Flip) 리테스트 타점 진입", "desc": "이전 저항선 부근까지 내려온 눌림목에서 밑꼬리를 잡고 진입"}], "chartId": "step3TypeDVolExampleCard"}, {"key": "step_3_type_e", "name": "유형 E", "question": "고점을 갱신하고 15분봉 음봉 다이버전스가 마감된 뒤, 다음 봉 윗꼬리에서 숏 진입이 확보되었는가?", "items": [{"title": "고점 갱신 확인", "desc": "직전 고점을 돌파해 신고점을 만들었는지 확인."}, {"title": "15분봉 음봉 다이버전스 마감 컨펌", "desc": "신고점 자리에서 15분봉이 음봉으로 마감되며 RSI는 고점을 낮추는 하락 다이버전스 확인 (마감 전 추격 숏 금지)."}, {"title": "다음 봉 윗꼬리 숏 진입", "desc": "음봉 마감 후 다음 봉이 위로 윗꼬리를 만들 때 숏 진입 (종가 추격 매도 금지)."}, {"title": "스탑로스 신고점 위 설정", "desc": "SL은 방금 만든 신고점 위에 설정 (신고점을 다시 넘기면 즉시 손절)."}, {"title": "손익비 1:1 이상 확보", "desc": "진입가 대비 TP까지의 거리가 SL까지의 거리 이상인지 확인."}], "chartId": "step3TypeEExampleCard"}, {"key": "step_3_type_e_long", "name": "유형 E 롱", "question": "최초 1차 장대 음봉 하락 이후, 2차 하락 시도에서 거래량이 급감하며 저점을 살짝 낮추거나 못 미치는 쌍바닥(상승 다이버전스)이 발생했는가?", "items": [{"title": "전저점 유지 확인 (L2가 L1 저점을 깨지 않음)", "desc": "2차 하락이 1차 저점을 하회하지 않고 쌍바닥 완성"}, {"title": "거래량 감소 확인 (쌍바닥 형성 중 거래량 줄어듦)", "desc": "L1→L2 구간에서 거래량이 점진적으로 감소하며 매도세 약화 확인"}, {"title": "15분봉 '양봉' 마감 컨펌 (확인 매매)", "desc": "쌍바닥 완성 후 첫 15분봉 양봉 마감으로 매수세 유입 확인"}, {"title": "다음 봉 '밑꼬리' 진입 & L2 저점 하단 스탑로스(SL)", "desc": "양봉 종가 추격 매수 금지! 다음 봉 밑꼬리에서 진입, SL은 L2 저점 하단 설정"}], "chartId": "step3TypeELongExampleCard"}, {"key": "step_3_alt", "name": "3단계 대안", "question": "수평저항 돌파 후 리테스트 음봉 발생 ➔ 지지 양봉 마감 컨펌 ➔ 다음 봉 밑꼬리에서 진입 자리가 확보되었는가?", "items": [{"title": "주변 평균보다 압도적인 거래량으로 수평 돌파 컨펌", "desc": "직전 캔들들의 평균 거래량 대비 압도적인 거래량으로 수평 저항선을 돌파하는 양봉 확인"}, {"title": "수평 리테스트 음봉 확인 후 양봉 컨펌", "desc": "돌파된 수평선이 지지로 작용하는지 음봉 리테스트 확인 후, 양봉으로 전환될 때 컨펌"}, {"title": "다음 봉 '밑꼬리' 진입 & 이전 양봉 하단 스탑로스(SL)", "desc": "양봉 종가 추격 매수 금지! 다음 봉 밑꼬리에서 잡고 SL은 직전 양봉 최저점 설정"}], "chartId": "step3AltExampleCard"}, {"key": "step_3_alt_short", "name": "3단계 대안 숏", "question": "수평지지 붕괴 후 리테스트 양봉 발생 ➔ 저항 음봉 마감 컨펌 ➔ 다음 봉 윗꼬리에서 진입 자리가 확보되었는가?", "items": [{"title": "수평지지(S/R Flip) 리테스트 양봉 저항 확인", "desc": "붕괴했던 수평 기준선을 캔들 종가상 위로 회복시키지 못하고 눌림"}, {"title": "저항 반등 15분봉 '음봉' 마감 컨펌 (확인 매매)", "desc": "리테스트 양봉 다음 매도세 유입으로 몸통이 확실한 음봉 마감 확인"}, {"title": "다음 봉 '윗꼬리' 진입 & 이전 음봉 고점 스탑로스(SL)", "desc": "음봉 종가 추격 매도 금지! 다음 봉 윗꼬리에서 잡고 SL은 직전 음봉 최고점 설정"}], "chartId": "step3AltShortExampleCard"}, {"key": "step_3_type_f", "name": "붕괴 리테 숏", "question": "거래량이 실린 장대 음봉으로 주요 지지를 붕괴한 후, 거래량이 급감하며 되돌림(리테스트) 저항을 확인했는가?", "items": [{"title": "거래량 터진 장대캔들 붕괴마감 확인", "desc": "거래량이 터진 장대 음봉이 주요 지지선을 붕괴해 마감했는지 확인"}, {"title": "15분봉 리테스트 캔들 형성 확인", "desc": "15분봉에서 리테스트(되돌림) 캔들이 형성되는지 확인"}, {"title": "지지선이 저항선으로 바뀌는(S/R Flip) 리테스트 타점 진입", "desc": "이전 지지선 부근까지 올라온 되돌림에서 윗꼬리를 잡고 진입"}], "chartId": "step3TypeFExampleCard"}, {"key": "step_3_type_g", "name": "1강", "question": "하락 채널 속 채널 하단이 아닌 장기 수평 지지대(숫자 지지선)에서, 거래량 동반 초장대 하락 후 지지선 근처 실시간 흡수 — 거래량 터지는데 가격 정체, 1~5분봉 매도 감소 + 양봉 전환, 지지선 아래 찍고 수 분 내 위로 복귀 — 가 확인되었는가? (15분봉 마감까지 기다리면 자리를 놓침)", "items": [{"title": "하락 채널 속 위치 확인 — 채널 하단이 아닌 자리", "desc": "하락 채널 안이지만 가격은 채널 하단선에 닿지 않은 자리인지 확인 (채널 하단 매수가 아님)"}, {"title": "숫자적 지지선 또는 장기 수평 지지대 일치 확인", "desc": "예: 80,000불 같은 숫자 지지선 또는 장기 수평 지지대인지 확인"}, {"title": "거래량을 동반한 초장대 하락 확인", "desc": "지지선 근처까지 거래량을 실은 초장대 음봉(하락)이 도달했는지 확인"}, {"title": "지지선 근처 실시간 흡수 확인 (15분봉 마감 기다리지 않음)", "desc": "거래량은 터지는데 저점 갱신 없이 지지선 근처에서 버티고, 1~5분봉 매도 거래량 감소 + 양봉 전환, 지지선 아래 찍고 수 분 내 위로 복귀 확인. 지지선 아래 머무르며 저점 계속 갱신하면 붕괴로 보고 1강 진입 금지"}], "chartId": "step3TypeGExampleCard"}],
       // 코스 정의 (2026-10-18: 한 매매를 구성하는 전체 페이즈 묶음)
       courses: [
         { id: "course_basic", name: "거래량 폭발 → 양봉 컨펌 롱", desc: "평일 추세반전 최소충족 거래량 이상 폭발 후 15분 양봉 컨펌 → 다음봉 밑꼬리 진입", steps: ["step_1", "step_2", "step_3"], iconSvg: `<svg viewBox="0 0 32 32" class="w-8 h-8"><rect x="4" y="20" width="4" height="8" rx="1" fill="#10b981" opacity="0.4"/><rect x="10" y="16" width="4" height="12" rx="1" fill="#10b981" opacity="0.6"/><rect x="16" y="10" width="4" height="18" rx="1" fill="#10b981"/><rect x="22" y="4" width="4" height="24" rx="1" fill="#10b981"><animate attributeName="height" values="24;18;24" dur="1.5s" repeatCount="indefinite"/><animate attributeName="y" values="4;10;4" dur="1.5s" repeatCount="indefinite"/></rect></svg>`, color: "emerald" },
         { id: "course_fast", name: "2차음봉 다이버 롱", desc: "2차 음봉 거래량 감소 확인 → 장대 풀음봉 밑꼬리 즉시 진입", steps: ["step_1", "step_2", "step_3_fast"], iconSvg: `<svg viewBox="0 0 32 32" class="w-8 h-8"><rect x="6" y="8" width="6" height="14" rx="1" fill="#ef4444"/><rect x="18" y="14" width="6" height="8" rx="1" fill="#ef4444" opacity="0.6"/><path d="M6 26 Q12 22 18 26" stroke="#10b981" stroke-width="2" fill="none"><animate attributeName="d" values="M6 26 Q12 22 18 26;M6 26 Q12 18 18 26;M6 26 Q12 22 18 26" dur="1.5s" repeatCount="indefinite"/></path></svg>`, color: "green" },
         { id: "course_dca", name: "분할진입 물타기 롱", desc: "1차 30~50% 진입 → 2차 지지선 물타기 → 최종 SL", steps: ["step_1", "step_2", "step_3_fast_dca"], iconSvg: `<svg viewBox="0 0 32 32" class="w-8 h-8"><path d="M16 4 C16 4 10 12 10 18 A6 6 0 0 0 22 18 C22 12 16 4 16 4Z" fill="#3b82f6" opacity="0.8"><animate attributeName="opacity" values="0.8;0.4;0.8" dur="2s" repeatCount="indefinite"/></path></svg>`, color: "lime" },
-        { id: "course_d", name: "수평돌파 리테스트 롱", desc: "수평 저항 돌파 → 리테 양봉 컨펌 → 밑꼬리 진입", steps: ["step_1", "step_2", "step_3_type_d"], iconSvg: `<svg viewBox="0 0 32 32" class="w-8 h-8"><line x1="4" y1="20" x2="28" y2="20" stroke="#64748b" stroke-width="2" stroke-dasharray="3,2"/><path d="M8 20 L14 12 L18 16 L24 6" stroke="#10b981" stroke-width="2.5" fill="none"/><circle cx="14" cy="20" r="2.5" fill="#fbbf24"><animate attributeName="r" values="2.5;3.5;2.5" dur="1.5s" repeatCount="indefinite"/></circle></svg>`, color: "cyan" },
+        { id: "course_d", name: "거래량 터진 리테롱", desc: "수평 저항 돌파 → 플립지점 거래량 방어 → 밑꼬리 진입", steps: ["step_1", "step_2", "step_3_type_d_vol"], iconSvg: `<svg viewBox="0 0 32 32" class="w-8 h-8"><line x1="4" y1="20" x2="28" y2="20" stroke="#64748b" stroke-width="2" stroke-dasharray="3,2"/><path d="M8 20 L14 12 L18 16 L24 6" stroke="#10b981" stroke-width="2.5" fill="none"/><circle cx="14" cy="20" r="2.5" fill="#fbbf24"><animate attributeName="r" values="2.5;3.5;2.5" dur="1.5s" repeatCount="indefinite"/></circle></svg>`, color: "cyan" },
         { id: "course_e", name: "고점다이버 숏", desc: "신고점 + 15분봉 음봉 다이버 마감 → 다음봉 윗꼬리 숏", steps: ["step_1", "step_2", "step_3_type_e"], iconSvg: `<svg viewBox="0 0 32 32" class="w-8 h-8"><path d="M4 24 L12 10 L18 18 L26 8" stroke="#ef4444" stroke-width="2.5" fill="none"/><text x="16" y="15" text-anchor="middle" font-size="7" fill="#ef4444">⇅<animate attributeName="opacity" values="1;0.3;1" dur="1.5s" repeatCount="indefinite"/></text></svg>`, color: "red" },
         { id: "course_f", name: "수평붕괴 되돌림 숏", desc: "수평 지지 붕괴 → 되돌림 양봉 저항 확인 → 윗꼬리 숏", steps: ["step_1", "step_2", "step_3_type_f"], iconSvg: `<svg viewBox="0 0 32 32" class="w-8 h-8"><line x1="4" y1="12" x2="14" y2="12" stroke="#64748b" stroke-width="2"/><line x1="18" y1="12" x2="28" y2="12" stroke="#64748b" stroke-width="2" stroke-dasharray="2,2"/><path d="M14 12 L20 22 L26 18" stroke="#ef4444" stroke-width="2.5" fill="none"><animate attributeName="opacity" values="1;0.5;1" dur="1.5s" repeatCount="indefinite"/></path></svg>`, color: "orange" },
         { id: "course_g", name: "수평지지 흡수 롱", desc: "하락 채널 속 장기 수평지지 흡수 확인 → 매수 흡수 롱", steps: ["step_1", "step_2", "step_3_type_g"], iconSvg: `<svg viewBox="0 0 32 32" class="w-8 h-8"><line x1="4" y1="20" x2="28" y2="20" stroke="#a3e635" stroke-width="2" stroke-dasharray="3,2"/><path d="M6 26 L12 20 L16 24 L26 10" stroke="#a3e635" stroke-width="2.5" fill="none"/><circle cx="12" cy="20" r="2.5" fill="#fbbf24"/></svg>`, color: "lime" },
@@ -8643,7 +8802,7 @@ body.posanim-full section { flex:1 1 auto !important; overflow-y:auto !important
         {t: "연습을 많이 할수록 운이 좋아진다.", s: "아놀드 파머"}
       ],
       randomQuote737: function() { return this.quotes737[Math.floor(Math.random() * this.quotes737.length)]; },
-      TYPE_NAMES: { step_2_alt: "저점상승 후 다이버 돌파리테 롱", step_3: "크트키", step_3_fast: "다이버 롱", step_3_alt: "다이버 돌파 리테 롱", step_3_type_d: "리테 롱", step_3_type_f: "리테 숏", step_3_type_g: "1강", step_3_type_h: "빠른 1강 롱 진입", npc_manual: "npc 메뉴얼", missed: "차트 분석" },
+      TYPE_NAMES: { step_2_alt: "저점상승 후 다이버 돌파리테 롱", step_3: "크트키", step_3_fast: "다이버 롱", step_3_alt: "다이버 돌파 리테 롱", step_3_type_d: "거래량 줄은 리테롱", step_3_type_d_vol: "거래량 터진 리테롱", step_3_type_f: "리테 숏", step_3_type_g: "1강", step_3_type_h: "빠른 1강 롱 진입", npc_manual: "npc 메뉴얼", missed: "차트 분석" },
       CAL_KEY: "antifomo_review_study_calendar_v1",
       PROG_KEY: "antifomo_review_study_progress_v1",
       types: [], typeIdx: 0, list: [], idx: 0, phase: "guess", revealed: {}, correct: 0, totalReviews: 0, lastActual: null, lastCorrect: false, masked: true, currentSrc: "", studyTimeMs: 0, cardStartMs: 0, // v816: 1장당 평균 시간 (누적 체류 시간·현재 장 시작 시각)
@@ -11286,7 +11445,7 @@ body.posanim-full section { flex:1 1 auto !important; overflow-y:auto !important
             '    </div>' +
             '</div>' +
             // 하단 정보
-            '<div class="text-center mt-8 text-[11px] text-slate-600 font-bold">v832 · 로컬 파일</div>' +
+            '<div class="text-center mt-8 text-[11px] text-slate-600 font-bold">v833 · 로컬 파일</div>' +
             '</div>';
           document.body.appendChild(overlay);
         }
@@ -11633,7 +11792,6 @@ body.posanim-full section { flex:1 1 auto !important; overflow-y:auto !important
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", FastGang1Examples.init);
     else FastGang1Examples.init();
   </script>
-
 
 
   <script id="logic-chart-markers">
@@ -12253,7 +12411,6 @@ body.posanim-full section { flex:1 1 auto !important; overflow-y:auto !important
 <line x1="900" y1="380" x2="900" y2="380" stroke="#94a3b8" stroke-width="3.5"/><line x1="900" y1="380" x2="900" y2="432" stroke="#94a3b8" stroke-width="3.5"/><polygon points="890,412 910,412 900,430" fill="#94a3b8"/>
 
 
-
 <path d="M 320 490 L 280 490 L 280 90 L 966 90" fill="none" stroke="#94a3b8" stroke-width="3.5" stroke-dasharray="10,6"/><polygon points="962,80 962,100 980,90" fill="#ef4444"/>
 <line x1="1300" y1="748" x2="1300" y2="818" stroke="#94a3b8" stroke-width="3.5"/><polygon points="1290,812 1310,812 1300,830" fill="#94a3b8"/><line x1="1300" y1="380" x2="1300" y2="432" stroke="#94a3b8" stroke-width="3.5"/><polygon points="1290,412 1310,412 1300,430" fill="#94a3b8"/>
 <rect x="1120" y="832" width="360" height="116" rx="16" fill="#1e3a8a" stroke="#60a5fa" stroke-width="3"/>
@@ -12294,10 +12451,6 @@ body.posanim-full section { flex:1 1 auto !important; overflow-y:auto !important
 <text x="1300.0" y="1280" font-size="27" fill="#f1f5f9" font-weight="900" text-anchor="middle" font-family="Pretendard">🏁 최종 진입 승인</text>
 
 
-
-
-
-
 <path d="M 1120 1280 L 700 1280 L 700 90 L 966 90" fill="none" stroke="#94a3b8" stroke-width="3.5" stroke-dasharray="10,6"/><polygon points="962,80 962,100 980,90" fill="#34d399"/>
 
 <!-- 최종 수렴 트렁크 (원칙11: 목표가 같은 화살표 합침) -->
@@ -12316,15 +12469,10 @@ body.posanim-full section { flex:1 1 auto !important; overflow-y:auto !important
 <line x1="500" y1="380" x2="2100" y2="380" stroke="#94a3b8" stroke-width="3.5"/><line x1="500" y1="380" x2="500" y2="380" stroke="#94a3b8" stroke-width="3.5"/><line x1="500" y1="380" x2="500" y2="432" stroke="#94a3b8" stroke-width="3.5"/><polygon points="490,412 510,412 500,430" fill="#94a3b8"/>
 
 
-
-
 <line x1="900" y1="548" x2="900" y2="618" stroke="#94a3b8" stroke-width="3.5"/><polygon points="890,614 910,614 900,632" fill="#94a3b8"/>
 <line x1="1300" y1="548" x2="1300" y2="618" stroke="#94a3b8" stroke-width="3.5"/><polygon points="1290,614 1310,614 1300,632" fill="#94a3b8"/>
 <line x1="1700" y1="548" x2="1700" y2="618" stroke="#94a3b8" stroke-width="3.5"/><polygon points="1690,612 1710,612 1700,630" fill="#94a3b8"/><line x1="1700" y1="380" x2="1700" y2="432" stroke="#94a3b8" stroke-width="3.5"/><polygon points="1690,412 1710,412 1700,430" fill="#94a3b8"/>
 <line x1="2100" y1="548" x2="2100" y2="618" stroke="#94a3b8" stroke-width="3.5"/><polygon points="2090,612 2110,612 2100,630" fill="#94a3b8"/><line x1="2100" y1="380" x2="2100" y2="432" stroke="#94a3b8" stroke-width="3.5"/><polygon points="2090,412 2110,412 2100,430" fill="#94a3b8"/>
-
-
-
 
 
 <!-- T4L: 저점상승 후 다이버 돌파리테 롱 트랙 -> step_2_alt_slow_box -->
@@ -12733,8 +12881,8 @@ window.FlowSync = (function(){
         const base = div === "bottom" ? "상승 다이버" : "하락 다이버";
         return divPos ? base + " · " + POS_LABEL[divPos] + " 발생" : base + " 발생";
       }
-      const FRIC_NAMES = { step_3: "크트키", step_3_fast: "다이버 롱", step_3_fast_dca: "15M 다이버 물타기", step_3_alt: "다이버 돌파 리테 롱", step_3_type_d: "리테 롱", step_3_type_e_long: "저점 상승 다이버전스 롱", step_3_type_e: "다이버 숏", step_3_alt_short: "다이버 붕괴 리테 숏", step_3_type_f: "리테 숏", step_3_type_g: "1강", step_3_type_h: "빠른 1강 롱 진입" };
-      const FRIC_REASON = { step_3: "채널 하단 지지선 위에서 15분봉 양봉 컨펌이 나왔다", step_3_fast: "다이버전스와 거래량 컨펌으로 매도 소진이 확인됐다", step_3_fast_dca: "1차 진입 근거가 유지되고 2차 지지선에 닿았다", step_3_alt: "다이버 발생 후 돌파·리테스트에서 지지로 전환됐다", step_3_type_d: "저항 돌파 후 리테스트에서 지지로 전환됐다", step_3_type_e_long: "상승 다이버전스가 채널 하단 지지와 겹치는 자리다", step_3_type_e: "하락 다이버전스가 채널 상단 저항과 겹치는 자리다", step_3_alt_short: "다이버 발생 후 붕괴·리테스트에서 저항이 확인됐다", step_3_type_f: "주요 지지 붕괴 후 리테스트에서 저항으로 전환됐다" };
+      const FRIC_NAMES = { step_3: "크트키", step_3_fast: "다이버 롱", step_3_fast_dca: "15M 다이버 물타기", step_3_alt: "다이버 돌파 리테 롱", step_3_type_d: "거래량 줄은 리테롱", step_3_type_d_vol: "거래량 터진 리테롱", step_3_type_e_long: "저점 상승 다이버전스 롱", step_3_type_e: "다이버 숏", step_3_alt_short: "다이버 붕괴 리테 숏", step_3_type_f: "리테 숏", step_3_type_g: "1강", step_3_type_h: "빠른 1강 롱 진입" };
+      const FRIC_REASON = { step_3: "채널 하단 지지선 위에서 15분봉 양봉 컨펌이 나왔다", step_3_fast: "다이버전스와 거래량 컨펌으로 매도 소진이 확인됐다", step_3_fast_dca: "1차 진입 근거가 유지되고 2차 지지선에 닿았다", step_3_alt: "다이버 발생 후 돌파·리테스트에서 지지로 전환됐다", step_3_type_d: "저항 돌파 후 거래량 줄은 리테스트에서 지지로 전환됐다", step_3_type_d_vol: "저항 돌파 후 플립지점에서 거래량이 터지며 방어됐다", step_3_type_e_long: "상승 다이버전스가 채널 하단 지지와 겹치는 자리다", step_3_type_e: "하락 다이버전스가 채널 상단 저항과 겹치는 자리다", step_3_alt_short: "다이버 발생 후 붕괴·리테스트에서 저항이 확인됐다", step_3_type_f: "주요 지지 붕괴 후 리테스트에서 저항으로 전환됐다" };
       let data = null;
       try { data = JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) { data = null; }
       // v466: 옛 선언 자동 보정 — 안에 있는데 돌파가 붙어 있으면 모순이므로 돌파를 빼고 경위 문구도 지운다 (v465 합치기 전 선언용)
