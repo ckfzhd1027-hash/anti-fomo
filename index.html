@@ -477,7 +477,7 @@ body.posanim-full section { flex:1 1 auto !important; overflow-y:auto !important
         <span class="text-sm font-black text-white">복기 스터디</span>
       </button>
     </div>
-    <div class="text-center mt-8 text-[11px] text-slate-600 font-bold">v838 · 로컬 파일</div>
+    <div class="text-center mt-8 text-[11px] text-slate-600 font-bold">v839 · 로컬 파일</div>
   </div>
 </div>
 <!-- 차트 원래 위치로 복원 -->
@@ -9042,9 +9042,9 @@ body.posanim-full section { flex:1 1 auto !important; overflow-y:auto !important
         if (modal) { modal.classList.add("hidden"); modal.classList.remove("flex"); }
         if (typeof MainScreen !== "undefined" && MainScreen.show) MainScreen.show();
       },
-      /* v820: 스터디 20개 고정 + 랜덤 사이클 — 퀴즈 복기를 매일 20개만, 덱(순서표)으로 뽑아 며칠 안에 전부 한 번씩 봄.
+      /* v820: 스터디 21개 고정 + 랜덤 사이클 — 퀴즈 복기를 매일 21개만, 덱(순서표)으로 뽑아 며칠 안에 전부 한 번씩 봄.
          덱은 이번 사이클에 아직 안 본 복기 id 목록(뽑은 순서). 덱이 비면 전체를 다시 섞어 새 사이클(어제 본 건 맨 뒤로). */
-      STUDY_DAILY_COUNT: 20,
+      STUDY_DAILY_COUNT: 21,
       CYCLE_KEY: "antifomo_review_study_cycle_v1",
       TODAY_KEY: "antifomo_review_study_today_v1",
       loadCycle820: function() {
@@ -9189,7 +9189,7 @@ body.posanim-full section { flex:1 1 auto !important; overflow-y:auto !important
         }
         /* v721: npc 메뉴얼은 성공·실패가 없어도 스터디 대상 (이미지만 봄) */
         var eligible = reviews.filter(function(r) { return !r.missed && (r.setupKey === "npc_manual" || self.resultOf(r) !== null); });
-        /* v820: 퀴즈 복기는 매일 20개만 (랜덤 사이클). npc·차트 분석은 별도(전부). */
+        /* v820: 퀴즈 복기는 매일 21개만 (랜덤 사이클). npc·차트 분석은 별도(전부). */
         var quizPool = eligible.filter(function(r) { return r.setupKey !== "npc_manual"; });
         var quizDaily = self.selectDailyQuiz820(quizPool, self.todayStr());
         var byType = {};
@@ -11445,7 +11445,7 @@ body.posanim-full section { flex:1 1 auto !important; overflow-y:auto !important
             '    </div>' +
             '</div>' +
             // 하단 정보
-            '<div class="text-center mt-8 text-[11px] text-slate-600 font-bold">v838 · 로컬 파일</div>' +
+            '<div class="text-center mt-8 text-[11px] text-slate-600 font-bold">v839 · 로컬 파일</div>' +
             '</div>';
           document.body.appendChild(overlay);
         }
