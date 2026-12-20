@@ -477,7 +477,7 @@ body.posanim-full section { flex:1 1 auto !important; overflow-y:auto !important
         <span class="text-sm font-black text-white">복기 스터디</span>
       </button>
     </div>
-    <div class="text-center mt-8 text-[11px] text-slate-600 font-bold">v841 · 로컬 파일</div>
+    <div class="text-center mt-8 text-[11px] text-slate-600 font-bold">v842 · 로컬 파일</div>
   </div>
 </div>
 <!-- 차트 원래 위치로 복원 -->
@@ -6104,8 +6104,11 @@ body.posanim-full section { flex:1 1 auto !important; overflow-y:auto !important
         var btn = modal ? modal.querySelector('button[onclick*="handleBranchSelect(\'' + branchType + '\')"]') : null;
         if (btn && btn.classList.contains("rec-dim")) {
           var dir = (typeof branchRecommendation === "function") ? branchRecommendation() : null;
-          if (dir === "long") return "지금 장세 선언은 롱 방향 추천이야. 숏 유형이라 추천에서 빠져 어둡게 표시됐어.";
-          if (dir === "short") return "지금 장세 선언은 숏 방향 추천이야. 롱 유형이라 추천에서 빠져 어둡게 표시됐어.";
+          var isLongCard = ["B", "C", "D", "I", "J", "K"].indexOf(branchType) >= 0;
+          var isShortCard = ["H", "E", "F"].indexOf(branchType) >= 0;
+          if (dir === "long" && isShortCard) return "지금 장세 선언은 롱 방향 추천이야. 숏 유형이라 추천에서 빠져 어둡게 표시됐어.";
+          if (dir === "short" && isLongCard) return "지금 장세 선언은 숏 방향 추천이야. 롱 유형이라 추천에서 빠져 어둡게 표시됐어.";
+          if (dir === "short" && branchType === "H") return "지금 장세 선언은 숏 방향 추천인데, 추천 목록은 다이버 숏·리테 숏이야. 크트키 숏은 추천 목록에 없어서 어둡게 표시됐어.";
           return "지금 장세 선언의 추천 방향과 달라서 어둡게 표시됐어.";
         }
       } catch (e) {}
@@ -11508,7 +11511,7 @@ body.posanim-full section { flex:1 1 auto !important; overflow-y:auto !important
             '    </div>' +
             '</div>' +
             // 하단 정보
-            '<div class="text-center mt-8 text-[11px] text-slate-600 font-bold">v841 · 로컬 파일</div>' +
+            '<div class="text-center mt-8 text-[11px] text-slate-600 font-bold">v842 · 로컬 파일</div>' +
             '</div>';
           document.body.appendChild(overlay);
         }
