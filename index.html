@@ -477,7 +477,7 @@ body.posanim-full section { flex:1 1 auto !important; overflow-y:auto !important
         <span class="text-sm font-black text-white">복기 스터디</span>
       </button>
     </div>
-    <div class="text-center mt-8 text-[11px] text-slate-600 font-bold">v840 · 로컬 파일</div>
+    <div class="text-center mt-8 text-[11px] text-slate-600 font-bold">v841 · 로컬 파일</div>
   </div>
 </div>
 <!-- 차트 원래 위치로 복원 -->
@@ -5779,7 +5779,7 @@ body.posanim-full section { flex:1 1 auto !important; overflow-y:auto !important
           const m = (btn.getAttribute("onclick") || "").match(/'(\w)'/);
           const L = m ? m[1] : "";
           if (!L) return;
-          if (L !== "G") { btn.disabled = true; btn.classList.add("rec-dim"); }
+          if (L !== "G") { btn.disabled = false; btn.classList.add("rec-dim"); } // v841: 잠긴 카드도 눌리게 — 이유 팝업에서 처리
           else { btn.disabled = false; btn.classList.remove("rec-dim"); }
         });
         lightPred();
@@ -5828,7 +5828,7 @@ body.posanim-full section { flex:1 1 auto !important; overflow-y:auto !important
         const chainIncomplete = dd2 && dd2.wait === "done" && dd2.second != null && dd2.oversold != null && (dd2.second !== "yes" || dd2.oversold !== "yes");
         if (chainIncomplete) {
           const cb = modal.querySelector('button[onclick*="handleBranchSelect(\'C\')"]');
-          if (cb) { cb.disabled = true; cb.classList.add("rec-dim"); cb.classList.remove("rec-blink-long", "rec-blink-short"); cb.querySelectorAll("[data-rec-chip]").forEach(function (el) { el.remove(); }); }
+          if (cb) { cb.disabled = false; /* v841: 잠긴 카드도 눌리게 — 이유 팝업에서 처리 */ cb.classList.add("rec-dim"); cb.classList.remove("rec-blink-long", "rec-blink-short"); cb.querySelectorAll("[data-rec-chip]").forEach(function (el) { el.remove(); }); }
         }
       } catch (e) {}
     }
@@ -6087,15 +6087,78 @@ body.posanim-full section { flex:1 1 auto !important; overflow-y:auto !important
       if (loc === "support") { playBranchSound(); openFastGang1Gate(); }
       else { handleBranchSelect("A"); }
     }
+    // v841: 어둡거나 잠긴 유형 카드를 누르면 이유 팝업을 먼저 띄우고, 확인하면 그래도 진행
+    var BRANCH_CARD_NAMES = { G: "1강", A: "2강", B: "크트키롱", H: "크트키 숏", C: "다이버 롱", E: "다이버 숏", D: "거래량 터진 리테롱", I: "저점상승 돌파리테", J: "다이버 돌파롱", K: "질질질", F: "리테 숏" };
+    function branchDimReason(branchType) {
+      try {
+        var d = (typeof Regime !== "undefined" && Regime._data) ? Regime._data() : null;
+        if (d && d.wait === "waiting" && branchType !== "G")
+          return "1강 대기 중이라 1강 말고는 진입이 금지돼서 어둡게 표시됐어. 상승추세가 이탈한 뒤라, 1강이 나올 때까지 기다리는 중이야.";
+        if (branchType === "B" && typeof Regime !== "undefined" && Regime.hidesTypeB()) {
+          var r = (Regime.hideReasonB && Regime.hideReasonB()) || "장세 선언에 따라 크트키를 선택할 수 없습니다.";
+          return r + " 그래서 이 카드가 잠겨 있어.";
+        }
+        if (branchType === "C" && d && d.wait === "done" && d.second != null && d.oversold != null && (d.second !== "yes" || d.oversold !== "yes"))
+          return "1강 연쇄가 아직 안 끝났어. 두번째 장대가 줄었는지와 과매도 확인이 안 돼서 다이버 롱이 잠겨 있어.";
+        var modal = document.getElementById("branchSelectModal");
+        var btn = modal ? modal.querySelector('button[onclick*="handleBranchSelect(\'' + branchType + '\')"]') : null;
+        if (btn && btn.classList.contains("rec-dim")) {
+          var dir = (typeof branchRecommendation === "function") ? branchRecommendation() : null;
+          if (dir === "long") return "지금 장세 선언은 롱 방향 추천이야. 숏 유형이라 추천에서 빠져 어둡게 표시됐어.";
+          if (dir === "short") return "지금 장세 선언은 숏 방향 추천이야. 롱 유형이라 추천에서 빠져 어둡게 표시됐어.";
+          return "지금 장세 선언의 추천 방향과 달라서 어둡게 표시됐어.";
+        }
+      } catch (e) {}
+      return null;
+    }
+    function closeBranchDimReason() {
+      var m = document.getElementById("branchDimReasonModal");
+      if (m) m.remove();
+    }
+    function confirmBranchDimReason() {
+      var letter = window.__dimReasonLetter;
+      closeBranchDimReason();
+      if (!letter) return;
+      window.__dimReasonBypass = letter;
+      handleBranchSelect(letter);
+    }
+    function openBranchDimReason(branchType, reason) {
+      closeBranchDimReason();
+      window.__dimReasonLetter = branchType;
+      var name = BRANCH_CARD_NAMES[branchType] || branchType;
+      var h = '<div class="fixed inset-0 bg-black/70 flex items-center justify-center p-4" style="z-index:130" onclick="if(event.target===this)closeBranchDimReason()">';
+      h += '<div class="w-full max-w-sm rounded-2xl bg-white dark:bg-slate-900 border-2 border-amber-500 p-5">';
+      h += '<div class="font-black text-slate-800 dark:text-slate-100 text-base mb-2">⚠ ' + name + ' — 왜 어둡게 표시됐을까?</div>';
+      h += '<div class="text-sm font-bold text-slate-600 dark:text-slate-300 leading-relaxed mb-4">' + reason + '</div>';
+      h += '<div class="flex gap-2">';
+      h += '<button onclick="closeBranchDimReason()" class="flex-1 py-3 rounded-xl bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-black text-sm cursor-pointer">취소</button>';
+      h += '<button onclick="confirmBranchDimReason()" class="flex-1 py-3 rounded-xl bg-amber-500 text-white font-black text-sm cursor-pointer">그래도 진행</button>';
+      h += '</div></div></div>';
+      var wrap = document.createElement("div");
+      wrap.id = "branchDimReasonModal";
+      wrap.innerHTML = h;
+      document.body.appendChild(wrap);
+    }
     function handleBranchSelect(branchType) {
+      // v841: 유형 선택 화면에서 어둡거나 잠긴 카드를 직접 누르면 이유 팝업 먼저 (확인하면 우회 플래그로 재진입)
+      try {
+        var _bm = document.getElementById("branchSelectModal");
+        var _modalOpen = !!(_bm && !_bm.classList.contains("hidden"));
+        if (_modalOpen && window.__dimReasonBypass !== branchType) {
+          var _reason = branchDimReason(branchType);
+          if (_reason) { openBranchDimReason(branchType, _reason); return; }
+        }
+        if (window.__dimReasonBypass === branchType) { window.__dimReasonBypass = null; window.__dimReasonConfirmed = branchType; }
+      } catch (e) {}
       // v453: 금지된 B는 선택 불가 (버튼 disabled로 클릭 자체가 막히지만, 혹시 호출돼도 모달을 닫지 않고 무시)
       try {
-        if (branchType === "B" && typeof Regime !== "undefined" && Regime.hidesTypeB() && !window.__bypassRegimeBlock2Gang) return;
+        if (branchType === "B" && typeof Regime !== "undefined" && Regime.hidesTypeB() && !window.__bypassRegimeBlock2Gang && window.__dimReasonConfirmed !== "B") return;
       } catch (e) {}
       // v625: 1강 대기 중에는 1강(G) 외 선택 불가 (버튼 disabled와 별개로 호출 자체를 차단)
-      try { if (typeof Regime !== "undefined" && Regime._data() && Regime._data().wait === "waiting" && branchType !== "G" && !(branchType === "B" && window.__bypassRegimeBlock2Gang)) return; } catch (e) {}
+      try { if (typeof Regime !== "undefined" && Regime._data() && Regime._data().wait === "waiting" && branchType !== "G" && !(branchType === "B" && window.__bypassRegimeBlock2Gang) && window.__dimReasonConfirmed !== branchType) return; } catch (e) {}
       // v626: 1강 연쇄 미완료 시 다이버 롱(C) 선택 차단 (구 선언 미답변은 제외)
-      try { const dd3 = (typeof Regime !== "undefined" && Regime._data()) ? Regime._data() : null; if (dd3 && dd3.wait === "done" && dd3.second != null && dd3.oversold != null && (dd3.second !== "yes" || dd3.oversold !== "yes") && branchType === "C") return; } catch (e) {}
+      try { const dd3 = (typeof Regime !== "undefined" && Regime._data()) ? Regime._data() : null; if (dd3 && dd3.wait === "done" && dd3.second != null && dd3.oversold != null && (dd3.second !== "yes" || dd3.oversold !== "yes") && branchType === "C" && window.__dimReasonConfirmed !== "C") return; } catch (e) {}
+      window.__dimReasonConfirmed = null; // v841: 이유 팝업 확인은 이번 선택 1회만
       closeBranchModal();
       if (branchType === "B" && !window.__divGatePassed) {
         let kept = false;
@@ -11445,7 +11508,7 @@ body.posanim-full section { flex:1 1 auto !important; overflow-y:auto !important
             '    </div>' +
             '</div>' +
             // 하단 정보
-            '<div class="text-center mt-8 text-[11px] text-slate-600 font-bold">v840 · 로컬 파일</div>' +
+            '<div class="text-center mt-8 text-[11px] text-slate-600 font-bold">v841 · 로컬 파일</div>' +
             '</div>';
           document.body.appendChild(overlay);
         }
