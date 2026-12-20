@@ -477,7 +477,7 @@ body.posanim-full section { flex:1 1 auto !important; overflow-y:auto !important
         <span class="text-sm font-black text-white">복기 스터디</span>
       </button>
     </div>
-    <div class="text-center mt-8 text-[11px] text-slate-600 font-bold">v843 · 로컬 파일</div>
+    <div class="text-center mt-8 text-[11px] text-slate-600 font-bold">v844 · 로컬 파일</div>
   </div>
 </div>
 <!-- 차트 원래 위치로 복원 -->
@@ -9112,6 +9112,8 @@ body.posanim-full section { flex:1 1 auto !important; overflow-y:auto !important
       STUDY_DAILY_COUNT: 21,
       CYCLE_KEY: "antifomo_review_study_cycle_v1",
       TODAY_KEY: "antifomo_review_study_today_v1",
+      RECENT_FIX_DAYS: 7,
+      COUNTS_KEY: "antifomo_review_study_counts_v1",
       loadCycle820: function() {
         try {
           var v = JSON.parse(localStorage.getItem(this.CYCLE_KEY) || "null");
@@ -9131,6 +9133,23 @@ body.posanim-full section { flex:1 1 auto !important; overflow-y:auto !important
       },
       saveTodaySel820: function(date, ids) {
         try { localStorage.setItem(this.TODAY_KEY, JSON.stringify({ date: date, ids: ids })); } catch (e) {}
+      },
+      /* v844: 복기별 노출 횟수 (최근 고정으로 앞선 횟수를 나중에 맞춰 전체 균형) */
+      loadCounts844: function() {
+        try {
+          var v = JSON.parse(localStorage.getItem(this.COUNTS_KEY) || "null");
+          if (v && typeof v === "object" && !Array.isArray(v)) return v;
+        } catch (e) {}
+        return {};
+      },
+      saveCounts844: function(counts) {
+        try { localStorage.setItem(this.COUNTS_KEY, JSON.stringify(counts)); } catch (e) {}
+      },
+      bumpCounts844: function(ids) {
+        var counts = this.loadCounts844();
+        ids.forEach(function(id) { counts[id] = (counts[id] || 0) + 1; });
+        this.saveCounts844(counts);
+        return counts;
       },
       /* v820: 덱 앞에서 count만큼 뽑음. 덱이 비면 새 사이클(풀에서 오늘 이미 뽑은 것 제외, 어제 본 건 맨 뒤로). */
       drawFromDeck820: function(cyc, pool, lastIds, pickedSet, count) {
@@ -9179,7 +9198,9 @@ body.posanim-full section { flex:1 1 auto !important; overflow-y:auto !important
         if (chosen) pickedSet[chosen.id] = true;
         return chosen;
       },
-      /* v820: 오늘의 퀴즈 N개 뽑기 (유형별 최소 1개 보장, 덱 사이클) */
+      /* v820: 오늘의 퀴즈 N개 뽑기 (유형별 최소 1개 보장, 덱 사이클)
+         v844: 최근 RECENT_FIX_DAYS일 복기는 매일 고정 포함, 나머지는 노출 횟수 적은 순
+         (동률이면 덱 순서). 최근 고정으로 앞선 횟수는 고정 기간 뒤 다른 복기가 따라잡음. */
       selectDailyQuiz820: function(pool, todayStr) {
         var N = Math.min(this.STUDY_DAILY_COUNT, pool.length);
         if (!pool.length) return [];
@@ -9197,6 +9218,7 @@ body.posanim-full section { flex:1 1 auto !important; overflow-y:auto !important
           kept.forEach(function(id) { pickedSet[id] = true; });
           var extra = this.drawFromDeck820(cyc, pool, lastIds, pickedSet, N - kept.length);
           var ids = kept.concat(extra.map(function(r) { return r.id; }));
+          this.bumpCounts844(extra.map(function(r) { return r.id; }));
           this.saveTodaySel820(todayStr, ids);
           this.saveCycle820({ deck: cyc.deck, lastDate: todayStr, lastIds: ids });
           return ids.map(function(id) { return byId[id]; }).filter(Boolean);
@@ -9214,19 +9236,51 @@ body.posanim-full section { flex:1 1 auto !important; overflow-y:auto !important
         if (missing.length) cyc.deck = cyc.deck.concat(this.shuffle(missing));
         var picked = [];
         var pickedSet = {};
-        /* 1) 유형별 최소 1개 (유형은 풀 등장 순서) */
+        /* 0) 최근 복기 고정 (RECENT_FIX_DAYS일 이내, 최신순, 하루 개수까지) */
+        var todayMs = Date.parse(todayStr + "T00:00:00Z");
+        var fixMs = this.RECENT_FIX_DAYS * 86400000;
+        var recent = pool.filter(function(r) {
+          if (!r.date) return false;
+          var ms = Date.parse(r.date + "T00:00:00Z");
+          return !isNaN(ms) && !isNaN(todayMs) && (todayMs - ms) >= 0 && (todayMs - ms) < fixMs;
+        }).sort(function(a, b) { return a.date < b.date ? 1 : (a.date > b.date ? -1 : 0); });
+        for (var ri = 0; ri < recent.length && picked.length < N; ri++) {
+          picked.push(recent[ri]);
+          pickedSet[recent[ri].id] = true;
+        }
+        if (picked.length) {
+          cyc.deck = cyc.deck.filter(function(id) { return !pickedSet[id]; });
+        }
+        /* 1) 유형별 최소 1개 (최근 고정으로 이미 뽑힌 유형은 건너뜀) */
         var typeKeys = [];
         pool.forEach(function(r) { if (typeKeys.indexOf(r.setupKey) < 0) typeKeys.push(r.setupKey); });
+        var coveredTypes = {};
+        picked.forEach(function(r) { coveredTypes[r.setupKey] = true; });
         for (var t = 0; t < typeKeys.length && picked.length < N; t++) {
+          if (coveredTypes[typeKeys[t]]) continue;
           var one = this.drawOfType820(cyc, pool, lastIds, pickedSet, typeKeys[t]);
-          if (one) picked.push(one);
+          if (one) { picked.push(one); coveredTypes[one.setupKey] = true; }
         }
-        /* 2) 나머지 덱 순서대로 */
+        /* 2) 나머지는 노출 횟수 적은 순 (동률이면 덱 순서, 덱에 없으면 뒤) */
         if (picked.length < N) {
-          var rest = this.drawFromDeck820(cyc, pool, lastIds, pickedSet, N - picked.length);
+          var counts = this.loadCounts844();
+          var deckPos = {};
+          cyc.deck.forEach(function(id, idx) { deckPos[id] = idx; });
+          var cands = pool.filter(function(r) { return !pickedSet[r.id]; });
+          cands.sort(function(a, b) {
+            var ca = counts[a.id] || 0, cb = counts[b.id] || 0;
+            if (ca !== cb) return ca - cb;
+            var pa = (a.id in deckPos) ? deckPos[a.id] : 999999;
+            var pb = (b.id in deckPos) ? deckPos[b.id] : 999999;
+            return pa - pb;
+          });
+          var rest = cands.slice(0, N - picked.length);
+          rest.forEach(function(r) { pickedSet[r.id] = true; });
           picked = picked.concat(rest);
+          cyc.deck = cyc.deck.filter(function(id) { return !pickedSet[id]; });
         }
         var ids = picked.map(function(r) { return r.id; });
+        this.bumpCounts844(ids);
         this.saveTodaySel820(todayStr, ids);
         this.saveCycle820({ deck: cyc.deck, lastDate: todayStr, lastIds: ids });
         return picked;
@@ -11510,7 +11564,7 @@ body.posanim-full section { flex:1 1 auto !important; overflow-y:auto !important
             '    </div>' +
             '</div>' +
             // 하단 정보
-            '<div class="text-center mt-8 text-[11px] text-slate-600 font-bold">v843 · 로컬 파일</div>' +
+            '<div class="text-center mt-8 text-[11px] text-slate-600 font-bold">v844 · 로컬 파일</div>' +
             '</div>';
           document.body.appendChild(overlay);
         }
