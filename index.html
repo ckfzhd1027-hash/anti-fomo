@@ -477,7 +477,7 @@ body.posanim-full section { flex:1 1 auto !important; overflow-y:auto !important
         <span class="text-sm font-black text-white">복기 스터디</span>
       </button>
     </div>
-    <div class="text-center mt-8 text-[11px] text-slate-600 font-bold">v842 · 로컬 파일</div>
+    <div class="text-center mt-8 text-[11px] text-slate-600 font-bold">v843 · 로컬 파일</div>
   </div>
 </div>
 <!-- 차트 원래 위치로 복원 -->
@@ -5789,7 +5789,7 @@ body.posanim-full section { flex:1 1 auto !important; overflow-y:auto !important
       try { bHidden = typeof Regime !== "undefined" && Regime.hidesTypeB(); } catch (e) {}
       const longNames = bHidden ? ["다이버 롱", "거래량 터진 리테롱", "1강"] : ["크트키", "다이버 롱", "거래량 터진 리테롱", "1강"];
       const longLetters = bHidden ? ["C", "D", "I", "J", "K", "G"] : ["B", "C", "D", "I", "J", "K", "G"];
-      const letters = dir === "long" ? longLetters : ["E", "F"];
+      const letters = dir === "long" ? longLetters : ["H", "E", "F"]; // v843: 크트키 숏도 숏 추천 목록에 포함
       const label = dir === "long" ? "롱 추천" : "숏 추천";
       const colorCls = dir === "long"
         ? "bg-emerald-100 dark:bg-emerald-950 border-emerald-500 text-emerald-700 dark:text-emerald-200"
@@ -5797,7 +5797,7 @@ body.posanim-full section { flex:1 1 auto !important; overflow-y:auto !important
       if (banner) {
         banner.textContent = dir === "long"
           ? "▲ 롱 방향 추천: " + longNames.join(" · ")
-          : "▼ 숏 방향 추천: 다이버 숏 · 리테 숏";
+          : "▼ 숏 방향 추천: 크트키 숏 · 다이버 숏 · 리테 숏";
         banner.className = "w-full max-w-md rounded-2xl border-2 px-4 py-2.5 text-center font-black text-sm sm:text-base tracking-tight mb-1 " + colorCls;
       }
       const btns = modal.querySelectorAll('button[onclick^="handleBranchSelect"]');
@@ -6108,7 +6108,6 @@ body.posanim-full section { flex:1 1 auto !important; overflow-y:auto !important
           var isShortCard = ["H", "E", "F"].indexOf(branchType) >= 0;
           if (dir === "long" && isShortCard) return "지금 장세 선언은 롱 방향 추천이야. 숏 유형이라 추천에서 빠져 어둡게 표시됐어.";
           if (dir === "short" && isLongCard) return "지금 장세 선언은 숏 방향 추천이야. 롱 유형이라 추천에서 빠져 어둡게 표시됐어.";
-          if (dir === "short" && branchType === "H") return "지금 장세 선언은 숏 방향 추천인데, 추천 목록은 다이버 숏·리테 숏이야. 크트키 숏은 추천 목록에 없어서 어둡게 표시됐어.";
           return "지금 장세 선언의 추천 방향과 달라서 어둡게 표시됐어.";
         }
       } catch (e) {}
@@ -11511,7 +11510,7 @@ body.posanim-full section { flex:1 1 auto !important; overflow-y:auto !important
             '    </div>' +
             '</div>' +
             // 하단 정보
-            '<div class="text-center mt-8 text-[11px] text-slate-600 font-bold">v842 · 로컬 파일</div>' +
+            '<div class="text-center mt-8 text-[11px] text-slate-600 font-bold">v843 · 로컬 파일</div>' +
             '</div>';
           document.body.appendChild(overlay);
         }
