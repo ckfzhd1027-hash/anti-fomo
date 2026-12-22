@@ -477,7 +477,7 @@ body.posanim-full section { flex:1 1 auto !important; overflow-y:auto !important
         <span class="text-sm font-black text-white">복기 스터디</span>
       </button>
     </div>
-    <div class="text-center mt-8 text-[11px] text-slate-600 font-bold">v845 · 로컬 파일</div>
+    <div class="text-center mt-8 text-[11px] text-slate-600 font-bold">v846 · 로컬 파일</div>
   </div>
 </div>
 <!-- 차트 원래 위치로 복원 -->
@@ -7003,16 +7003,15 @@ body.posanim-full section { flex:1 1 auto !important; overflow-y:auto !important
       let ok = 0, fail = 0;
       reviewDatabase.forEach(function(r) { const c = reviewCounts(r); ok += c.win; fail += c.loss; });
       const total = ok + fail;
-      const missedTotal = groupReviewsByCase(reviewDatabase.filter(function(r) { return r.missed; })).length; // v583: 승률·횟수에 안 잡힘 (v825: 케이스는 1건으로 셈)
+      const missedTotal = groupReviewsByCase(reviewDatabase.filter(function(r) { return r.missed; })).length; // v583: 횟수에 안 잡힘 (v825: 케이스는 1건으로 셈)
       let h = '<div class="flex items-center justify-between mb-3 px-0.5">';
       h += '<span class="text-xs font-black text-slate-500 dark:text-slate-400">전체 ' + total + '회 · <span class="text-emerald-600 dark:text-emerald-400">성공 ' + ok + '</span> · <span class="text-red-500">실패 ' + fail + '</span>' + (missedTotal > 0 ? ' · <span class="text-amber-600 dark:text-amber-400">차트 분석 ' + missedTotal + '건</span>' : '') + '</span>';
-      if (total > 0) h += '<span class="text-xs font-black text-amber-600 dark:text-amber-400">승률 ' + Math.round(ok / total * 100) + '%</span>';
       h += '</div>';
       if (missedTotal > 0) { // v583: 차트 분석 모아보기 카드
         const latestMissed = reviewDatabase.filter(function(r) { return r.missed; }).slice(-1)[0];
         h += '<button onclick="openReviewMissed()" class="w-full mb-3 text-left rounded-xl border border-amber-300 dark:border-amber-600 bg-amber-50 dark:bg-amber-950/40 overflow-hidden cursor-pointer">';
         if (latestMissed && latestMissed.images && latestMissed.images.price) h += '<img src="' + latestMissed.images.price + '" class="w-full h-24 object-cover" alt="차트 분석 차트">';
-        h += '<div class="p-2.5"><div class="font-black text-[13px] text-amber-700 dark:text-amber-300">차트 분석 모아보기</div><div class="text-[11px] mt-0.5 text-slate-400">' + missedTotal + '건 · 승률·횟수에 안 잡힘</div></div>';
+        h += '<div class="p-2.5"><div class="font-black text-[13px] text-amber-700 dark:text-amber-300">차트 분석 모아보기</div><div class="text-[11px] mt-0.5 text-slate-400">' + missedTotal + '건 · 횟수에 안 잡힘</div></div>';
         h += '</button>';
       }
       const withData = [], empty = [];
@@ -7040,7 +7039,6 @@ body.posanim-full section { flex:1 1 auto !important; overflow-y:auto !important
         } else {
           h += '<div class="text-[11px] mt-0.5 text-slate-400">' + (okN + failN) + '회 · <span class="text-emerald-600 dark:text-emerald-400 font-bold">성공 ' + okN + '</span>';
           if (failN > 0) h += ' · <span class="text-red-500 font-bold">실패 ' + failN + '</span>';
-          if (okN + failN > 0) h += ' · <span class="text-amber-600 dark:text-amber-400 font-bold">승률 ' + Math.round(okN / (okN + failN) * 100) + '%</span>'; // v815: 유형별 승률
           if (missedN > 0) h += ' · <span class="text-amber-600 dark:text-amber-400 font-bold">차트 분석 ' + missedN + '건</span>'; // v583
           h += '</div>';
         }
@@ -7185,7 +7183,7 @@ body.posanim-full section { flex:1 1 auto !important; overflow-y:auto !important
         let h = '<div class="fixed inset-0 bg-black/70 flex items-end sm:items-center justify-center p-4" style="z-index:120" onclick="if(event.target===this)closeMissedAddPicker()">';
         h += '<div class="w-full max-w-sm rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 p-4 max-h-[80vh] overflow-y-auto">';
         h += '<div class="font-black text-slate-800 dark:text-slate-100 text-sm mb-1">차트 분석 추가</div>';
-        h += '<div class="text-[11px] text-slate-400 mb-3">유형을 고르면 이미지 선택창이 떠. 차트 분석으로 저장돼 (승률·횟수에 안 잡힘).</div>';
+        h += '<div class="text-[11px] text-slate-400 mb-3">유형을 고르면 이미지 선택창이 떠. 차트 분석으로 저장돼 (횟수에 안 잡힘).</div>';
         h += '<div class="flex flex-col gap-2">';
         REVIEW_SETUPS.forEach(function(s) {
           if (s.key === 'npc_manual') return;
@@ -7418,8 +7416,8 @@ body.posanim-full section { flex:1 1 auto !important; overflow-y:auto !important
         let h = '<div class="fixed inset-0 bg-black/70 flex items-end sm:items-center justify-center p-4" style="z-index:120" onclick="if(event.target===this)closeReviewCountModal()">';
         h += '<div class="w-full max-w-sm rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 p-4">';
         h += '<div class="font-black text-slate-800 dark:text-slate-100 text-sm mb-1">' + setupName + '</div>';
-        h += '<div id="reviewCountSub" class="text-[11px] text-slate-400 mb-3">' + (window.__reviewMissed ? '차트 분석으로 저장돼. 승률·횟수에는 안 잡혀.' : (window.__reviewEditId ? '이 복기의 성공·실패 횟수를 바꿔줘.' : '한 복기에 여러 번 진입했으면 성공·실패 횟수를 정해줘. 파일이 여러 개면 각 복기에 같은 횟수가 들어감.')) + '</div>'; // v583
-        h += '<label class="flex items-center gap-2 py-2 mb-1"><input type="checkbox" id="reviewMissedChk" onchange="reviewMissedToggle()" ' + (window.__reviewMissed ? 'checked' : '') + ' class="w-4 h-4 accent-amber-500 cursor-pointer"><span class="text-xs font-black text-amber-700 dark:text-amber-300">차트 분석</span><span class="text-[11px] text-slate-400">매매 안 함 — 승률·횟수에 안 잡힘</span></label>'; // v583
+        h += '<div id="reviewCountSub" class="text-[11px] text-slate-400 mb-3">' + (window.__reviewMissed ? '차트 분석으로 저장돼. 횟수에는 안 잡혀.' : (window.__reviewEditId ? '이 복기의 성공·실패 횟수를 바꿔줘.' : '한 복기에 여러 번 진입했으면 성공·실패 횟수를 정해줘. 파일이 여러 개면 각 복기에 같은 횟수가 들어감.')) + '</div>'; // v583
+        h += '<label class="flex items-center gap-2 py-2 mb-1"><input type="checkbox" id="reviewMissedChk" onchange="reviewMissedToggle()" ' + (window.__reviewMissed ? 'checked' : '') + ' class="w-4 h-4 accent-amber-500 cursor-pointer"><span class="text-xs font-black text-amber-700 dark:text-amber-300">차트 분석</span><span class="text-[11px] text-slate-400">매매 안 함 — 횟수에 안 잡힘</span></label>'; // v583
         if (pendingUploadFiles && pendingUploadFiles.length > 1) { // v825: 여러 장 묶기 선택
           h += '<label class="flex items-center gap-2 py-2 mb-1"><input type="checkbox" id="reviewBundleChk" onchange="reviewBundleToggle()" class="w-4 h-4 accent-amber-500 cursor-pointer"><span class="text-xs font-black text-amber-700 dark:text-amber-300">여러 장을 하나의 복기로 묶기</span><span class="text-[11px] text-slate-400">' + pendingUploadFiles.length + '장이 하나의 복기 카드로 저장돼</span></label>';
         }
@@ -7455,7 +7453,7 @@ body.posanim-full section { flex:1 1 auto !important; overflow-y:auto !important
         const rows = document.getElementById("reviewCountRows");
         if (rows) rows.style.display = window.__reviewMissed ? "none" : "";
         const sub = document.getElementById("reviewCountSub");
-        if (sub) sub.textContent = window.__reviewMissed ? "차트 분석으로 저장돼. 승률·횟수에는 안 잡혀." : (window.__reviewEditId ? "이 복기의 성공·실패 횟수를 바꿔줘." : "한 복기에 여러 번 진입했으면 성공·실패 횟수를 정해줘. 파일이 여러 개면 각 복기에 같은 횟수가 들어감.");
+        if (sub) sub.textContent = window.__reviewMissed ? "차트 분석으로 저장돼. 횟수에는 안 잡혀." : (window.__reviewEditId ? "이 복기의 성공·실패 횟수를 바꿔줘." : "한 복기에 여러 번 진입했으면 성공·실패 횟수를 정해줘. 파일이 여러 개면 각 복기에 같은 횟수가 들어감.");
         const saveBtn = document.getElementById("reviewCountSaveBtn");
         if (saveBtn) saveBtn.disabled = !window.__reviewMissed && (((window.__reviewWin || 0) + (window.__reviewLoss || 0)) === 0);
       } catch (e) {}
@@ -7468,7 +7466,7 @@ body.posanim-full section { flex:1 1 auto !important; overflow-y:auto !important
         if (sub) {
           if (window.__reviewBundle) sub.textContent = "여러 장이 하나의 복기로 저장돼. 성공·실패 횟수는 그 복기 하나에 들어감.";
           else if (window.__reviewEditId) sub.textContent = "이 복기의 성공·실패 횟수를 바꿔줘.";
-          else sub.textContent = window.__reviewMissed ? "차트 분석으로 저장돼. 승률·횟수에는 안 잡혀." : "한 복기에 여러 번 진입했으면 성공·실패 횟수를 정해줘. 파일이 여러 개면 각 복기에 같은 횟수가 들어감.";
+          else sub.textContent = window.__reviewMissed ? "차트 분석으로 저장돼. 횟수에는 안 잡혀." : "한 복기에 여러 번 진입했으면 성공·실패 횟수를 정해줘. 파일이 여러 개면 각 복기에 같은 횟수가 들어감.";
         }
       } catch (e) {}
     }
@@ -11564,7 +11562,7 @@ body.posanim-full section { flex:1 1 auto !important; overflow-y:auto !important
             '    </div>' +
             '</div>' +
             // 하단 정보
-            '<div class="text-center mt-8 text-[11px] text-slate-600 font-bold">v845 · 로컬 파일</div>' +
+            '<div class="text-center mt-8 text-[11px] text-slate-600 font-bold">v846 · 로컬 파일</div>' +
             '</div>';
           document.body.appendChild(overlay);
         }
