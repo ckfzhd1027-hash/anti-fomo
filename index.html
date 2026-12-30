@@ -480,7 +480,7 @@ body.posanim-full section { flex:1 1 auto !important; overflow-y:auto !important
         <span class="text-sm font-black text-white">복기 스터디</span>
       </button>
     </div>
-    <div class="text-center mt-8 text-[11px] text-slate-600 font-bold">v859 · 로컬 파일</div>
+    <div class="text-center mt-8 text-[11px] text-slate-600 font-bold">v860 · 로컬 파일</div>
   </div>
 </div>
 <!-- 차트 원래 위치로 복원 -->
@@ -657,7 +657,7 @@ body.posanim-full section { flex:1 1 auto !important; overflow-y:auto !important
             <div id="regimeDirText" class="text-base sm:text-lg font-black tracking-tight truncate">-</div>
           </div>
         </div>
-        <div id="regimeViz" class="flex-1 min-w-[72px] h-14 mx-0.5"></div>
+        <div id="regimeViz" class="flex-1 min-w-[150px] h-14 mx-0.5"></div>
       </div>
       <div id="regimeChipRow" class="flex flex-wrap items-center gap-1.5 px-3 pb-1.5">
         <span id="regimeDivChip" class="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[10px] sm:text-[11px] font-black border-2 regime-chip-off">다이버 없음</span>
@@ -11571,7 +11571,7 @@ body.posanim-full section { flex:1 1 auto !important; overflow-y:auto !important
             '    </div>' +
             '</div>' +
             // 하단 정보
-            '<div class="text-center mt-8 text-[11px] text-slate-600 font-bold">v859 · 로컬 파일</div>' +
+            '<div class="text-center mt-8 text-[11px] text-slate-600 font-bold">v860 · 로컬 파일</div>' +
             '</div>';
           document.body.appendChild(overlay);
         }
@@ -13432,7 +13432,7 @@ window.FlowSync = (function(){
         const dirText = document.getElementById("regimeDirText");
         const divChip = document.getElementById("regimeDivChip");
         const expRow = document.getElementById("regimeExpiredRow");
-        dirText.textContent = data.smallChan ? BIG_DIR_LABEL[data.dir] + " · 작은 채널 " + (data.smallBrk === "up" ? "상단 이탈" : (data.smallBrk === "down" ? "하단 이탈" : POS_LABEL[data.pos || "mid"])) : DIR_LABEL[data.dir];
+        dirText.innerHTML = data.smallChan ? BIG_DIR_LABEL[data.dir] + "<br>작은 채널 " + (data.smallBrk === "up" ? "상단 이탈" : (data.smallBrk === "down" ? "하단 이탈" : POS_LABEL[data.pos || "mid"])) : DIR_LABEL[data.dir]; // v860: 두 줄로 나눠 애니메이션 자리 확보
         const ic = data.dir === "up" ? "ph-trend-up" : (data.dir === "down" ? "ph-trend-down" : "ph-chart-bar");
         dirIcon.innerHTML = '<i class="ph-bold ' + ic + '"></i>';
         dirIcon.className = "flex-none w-9 h-9 rounded-xl flex items-center justify-center text-white text-lg shadow-sm " +
