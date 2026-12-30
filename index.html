@@ -480,7 +480,7 @@ body.posanim-full section { flex:1 1 auto !important; overflow-y:auto !important
         <span class="text-sm font-black text-white">복기 스터디</span>
       </button>
     </div>
-    <div class="text-center mt-8 text-[11px] text-slate-600 font-bold">v855 · 로컬 파일</div>
+    <div class="text-center mt-8 text-[11px] text-slate-600 font-bold">v856 · 로컬 파일</div>
   </div>
 </div>
 <!-- 차트 원래 위치로 복원 -->
@@ -11568,7 +11568,7 @@ body.posanim-full section { flex:1 1 auto !important; overflow-y:auto !important
             '    </div>' +
             '</div>' +
             // 하단 정보
-            '<div class="text-center mt-8 text-[11px] text-slate-600 font-bold">v855 · 로컬 파일</div>' +
+            '<div class="text-center mt-8 text-[11px] text-slate-600 font-bold">v856 · 로컬 파일</div>' +
             '</div>';
           document.body.appendChild(overlay);
         }
@@ -13127,7 +13127,10 @@ window.FlowSync = (function(){
           if (zigFrom < 100) {
             const keep = pts.filter(function (q) { return parseFloat(q.split(",")[0]) / FX < zigFrom; });
             const span = 114 - zigFrom;
-            pts = keep.concat([pt(zigFrom + span * 0.25, ey + 11), pt(zigFrom + span * 0.5, ey + 3), pt(zigFrom + span * 0.75, ey + 10), pt(114, ey)]);
+            const inDir = state.pos === "bottom" ? -1 : 1;
+            const amp = state.pos === "mid" ? 6 : 11;
+            const dip2 = state.smallSlope === "flat" ? amp : amp + 2; // v856: 하락 채널은 저점이 낮아지고 상승 채널은 고점이 높아지게
+            pts = keep.concat([pt(zigFrom + span * 0.25, ey + inDir * amp), pt(zigFrom + span * 0.5, ey + inDir * amp * 0.45), pt(zigFrom + span * 0.75, ey + inDir * dip2), pt(114, ey)]);
           }
         }
         // v850: 작은 채널은 실제 가격 끝점이 선언 위치(상단/중단/하단)에 오도록 맞춘다
