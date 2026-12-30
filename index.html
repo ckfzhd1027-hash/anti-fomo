@@ -480,7 +480,7 @@ body.posanim-full section { flex:1 1 auto !important; overflow-y:auto !important
         <span class="text-sm font-black text-white">복기 스터디</span>
       </button>
     </div>
-    <div class="text-center mt-8 text-[11px] text-slate-600 font-bold">v851 · 로컬 파일</div>
+    <div class="text-center mt-8 text-[11px] text-slate-600 font-bold">v852 · 로컬 파일</div>
   </div>
 </div>
 <!-- 차트 원래 위치로 복원 -->
@@ -11568,7 +11568,7 @@ body.posanim-full section { flex:1 1 auto !important; overflow-y:auto !important
             '    </div>' +
             '</div>' +
             // 하단 정보
-            '<div class="text-center mt-8 text-[11px] text-slate-600 font-bold">v851 · 로컬 파일</div>' +
+            '<div class="text-center mt-8 text-[11px] text-slate-600 font-bold">v852 · 로컬 파일</div>' +
             '</div>';
           document.body.appendChild(overlay);
         }
@@ -13049,7 +13049,7 @@ window.FlowSync = (function(){
           chanNums = [cx(4) - HH, cx(116) - HH, cx(4) + HH, cx(116) + HH];
           zoneNums = [cx(4) - HH / 3, cx(116) - HH / 3, cx(4) + HH / 3, cx(116) + HH / 3];
         }
-        const posOff = state.pos === "top" ? -(HH * 2 / 3) : (state.pos === "bottom" ? (HH * 2 / 3) : 0);
+        const bigPosV = state.bigPos || state.pos; const posOff = bigPosV === "top" ? -(HH * 2 / 3) : (bigPosV === "bottom" ? (HH * 2 / 3) : 0); // v852
         let smallNums = null, smallX0 = 30; // v850: 작은 채널 위치는 가격 경로 확정 뒤에 잡는다 (아래)
         let pts = [];
         if (state.event === "inside") {
@@ -13441,8 +13441,8 @@ window.FlowSync = (function(){
         }
         const vizHost = document.getElementById("regimeViz");
         if (vizHost) {
-          const st = data.viz ? { slope: data.viz.slope, event: data.viz.event, flip: data.viz.flip || null, side: data.viz.side || null, pos: data.pos || "mid", div: data.div || "none", divPos: data.divPos || null, evt: data.evt || null, volRev: data.volRev || null, smallSlope: data.smallChan ? (data.smallSlope || null) : null, divSmallRel: data.divSmallRel || null }
-                              : { slope: data.dir === "box" ? "flat" : data.dir, event: "inside", flip: null, side: null, pos: data.pos || "mid", div: data.div || "none", divPos: data.divPos || null, evt: data.evt || null, volRev: data.volRev || null, smallSlope: data.smallChan ? (data.smallSlope || null) : null, divSmallRel: data.divSmallRel || null };
+          const st = data.viz ? { slope: data.viz.slope, event: data.viz.event, flip: data.viz.flip || null, side: data.viz.side || null, pos: data.pos || "mid", bigPos: data.bigPos || data.pos || "mid", div: data.div || "none", divPos: data.divPos || null, evt: data.evt || null, volRev: data.volRev || null, smallSlope: data.smallChan ? (data.smallSlope || null) : null, divSmallRel: data.divSmallRel || null }
+                              : { slope: data.dir === "box" ? "flat" : data.dir, event: "inside", flip: null, side: null, pos: data.pos || "mid", bigPos: data.bigPos || data.pos || "mid", div: data.div || "none", divPos: data.divPos || null, evt: data.evt || null, volRev: data.volRev || null, smallSlope: data.smallChan ? (data.smallSlope || null) : null, divSmallRel: data.divSmallRel || null };
           if (data.divExhausted) { st.div = data.divExhausted; st.divPos = data.divExhaustedPos || null; st.divExhausted = true; }
           vizHost.innerHTML = vizScene(st, false, vizHost);
         }
@@ -13891,7 +13891,7 @@ window.FlowSync = (function(){
         if (vizHost) {
           let vhtml = "";
           if (r) {
-            vhtml = vizScene({ slope: r.viz.slope, event: r.viz.event, flip: r.viz.flip, side: r.viz.side, pos: r.decl.pos, div: r.decl.div || "none", divPos: r.decl.divPos || null, evt: r.evt || null, volRev: r.volRev || null, smallSlope: r.decl.smallChan ? r.decl.smallSlope : null, divSmallRel: r.decl.divSmallRel || null }, false, vizHost);
+            vhtml = vizScene({ slope: r.viz.slope, event: r.viz.event, flip: r.viz.flip, side: r.viz.side, pos: r.decl.pos, bigPos: r.decl.bigPos || r.decl.pos, div: r.decl.div || "none", divPos: r.decl.divPos || null, evt: r.evt || null, volRev: r.volRev || null, smallSlope: r.decl.smallChan ? r.decl.smallSlope : null, divSmallRel: r.decl.divSmallRel || null }, false, vizHost);
           } else {
             const fk = frontier < qs.length ? qs[frontier].key : null;
             if (fk === "chan" || fk === "slope") vhtml = vizScene({ slope: wiz.slope || "up", event: "inside", flip: null, side: null, pos: "mid" }, false, vizHost);
