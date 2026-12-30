@@ -480,7 +480,7 @@ body.posanim-full section { flex:1 1 auto !important; overflow-y:auto !important
         <span class="text-sm font-black text-white">복기 스터디</span>
       </button>
     </div>
-    <div class="text-center mt-8 text-[11px] text-slate-600 font-bold">v850 · 로컬 파일</div>
+    <div class="text-center mt-8 text-[11px] text-slate-600 font-bold">v851 · 로컬 파일</div>
   </div>
 </div>
 <!-- 차트 원래 위치로 복원 -->
@@ -11568,7 +11568,7 @@ body.posanim-full section { flex:1 1 auto !important; overflow-y:auto !important
             '    </div>' +
             '</div>' +
             // 하단 정보
-            '<div class="text-center mt-8 text-[11px] text-slate-600 font-bold">v850 · 로컬 파일</div>' +
+            '<div class="text-center mt-8 text-[11px] text-slate-600 font-bold">v851 · 로컬 파일</div>' +
             '</div>';
           document.body.appendChild(overlay);
         }
@@ -13050,7 +13050,7 @@ window.FlowSync = (function(){
           zoneNums = [cx(4) - HH / 3, cx(116) - HH / 3, cx(4) + HH / 3, cx(116) + HH / 3];
         }
         const posOff = state.pos === "top" ? -(HH * 2 / 3) : (state.pos === "bottom" ? (HH * 2 / 3) : 0);
-        let smallNums = null; // v850: 작은 채널 위치는 가격 경로 확정 뒤에 잡는다 (아래)
+        let smallNums = null, smallX0 = 30; // v850: 작은 채널 위치는 가격 경로 확정 뒤에 잡는다 (아래)
         let pts = [];
         if (state.event === "inside") {
           // 다이버 이전 가격은 파동처럼 (v378→v379): 채널 기울기(구간당 최대 5.1)를 이기는 진폭 12로 번갈아 출렁이게 (선에는 닿지 않게 HH 안쪽으로)
@@ -13084,7 +13084,7 @@ window.FlowSync = (function(){
         // 흰색 선 x 구간 안에 있던 기존 점은 빼서(역행 방지) 꺾은점을 x 순서대로 끼워 넣는다. 이전 경로는 파동 그대로 이어진다
         if (state.divPos && (state.div === "bottom" || state.div === "top")) {
           const isB3 = state.div === "bottom";
-          const gh3 = 24, gx3 = 70, GS3 = 1.3;
+          const gh3 = 24, gx3 = state.divSmallRel === "div_first" ? 26 : 70, GS3 = 1.3;
           const zo3 = state.divPos === "bottom" ? (HH * 2 / 3) : (state.divPos === "top" ? -(HH * 2 / 3) : 0);
           const gy3 = isB3 ? Math.max(2, cx(97) + zo3 - (gh3 * GS3) / 2 + 4) : Math.max(2, Math.min(64 - gh3 * GS3 - 2, cx(97) + zo3 - (gh3 * GS3) / 2));
           const wD = isB3 ? [[1, 1], [9, 9], [17, 3], [33, 13]] : [[1, 10], [9, 4], [17, 8], [33, 1]];
@@ -13102,21 +13102,6 @@ window.FlowSync = (function(){
           };
           wPts.forEach(insertByX);
           if (touchIsDiv) insertByX(pt(92, cx(92) + (state.evt === "top_touch" ? -HH : HH)));
-        }
-        // v849: 작은 채널 안 가격 경로는 작은 채널 기울기를 따른다 — 하락 채널이면 끝으로 갈수록 내려가고, 상승 채널이면 올라간다 (끝점 위치는 그대로)
-        if (state.smallSlope && state.event === "inside") {
-          const sdir = state.smallSlope === "down" ? 1 : (state.smallSlope === "up" ? -1 : 0);
-          if (sdir !== 0) {
-            pts = pts.map(function (p) {
-              const a = p.split(","); const xu = parseFloat(a[0]) / FX;
-              if (xu < 64) return p;
-              return a[0] + "," + (parseFloat(a[1]) + sdir * (xu - 64) * 0.11).toFixed(1);
-            });
-            // 끝점은 직전 고점/저점보다 작은 채널 방향으로 확실히 꺾인다
-            const la = pts[pts.length - 1].split(","), pa = pts[pts.length - 2].split(",");
-            const ly = parseFloat(la[1]), py = parseFloat(pa[1]);
-            pts[pts.length - 1] = la[0] + "," + (sdir > 0 ? Math.max(ly, py + 4) : Math.min(ly, py - 4)).toFixed(1);
-          }
         }
         // v460: 거래량 폭발 전환 훅 — 끝에서 색이 바뀌며 전환 방향으로 짧게 꺾임 (문자열은 정규화 뒤에 만듦)
         let volRevKc = null;
@@ -13140,13 +13125,14 @@ window.FlowSync = (function(){
           const smallPosOff = state.pos === "top" ? -5.3 : (state.pos === "bottom" ? 5.3 : 0);
           const centerY = lastY - smallPosOff;
           const sy = function (x) { return centerY + sk * 5 * (x - 114) / 60; };
-          smallNums = [sy(30) - 8, sy(116) - 8, sy(30) + 8, sy(116) + 8];
+          smallX0 = state.divSmallRel === "div_first" ? 68 : 30;
+          smallNums = [sy(smallX0) - 8, sy(116) - 8, sy(smallX0) + 8, sy(116) + 8];
         }
         // 다이버 글리프 숫자 (문자열은 정규화 뒤에 만듦)
         let divNums = null;
         if ((state.div === "bottom" || state.div === "top") && state.divPos) {
           const isB = state.div === "bottom";
-          const gx = 70, gh = 24, GS = 1.3;
+          const gx = state.divSmallRel === "div_first" ? 26 : 70, gh = 24, GS = 1.3;
           const cyC = cx(97);
           const zo = state.divPos === "bottom" ? (HH * 2 / 3) : (state.divPos === "top" ? -(HH * 2 / 3) : 0);
           const gy = isB ? Math.max(2, cyC + zo - (gh * GS) / 2 + 4) : Math.max(2, Math.min(64 - gh * GS - 2, cyC + zo - (gh * GS) / 2));
@@ -13191,8 +13177,8 @@ window.FlowSync = (function(){
         let smallSvg = "";
         if (smallNums) {
           const smallCls = isStatic ? "rv-small-s" : "rv-small";
-          smallSvg = '<path class="' + smallCls + '" d="M' + pt(30, smallNums[0]) + " L" + pt(116, smallNums[1]) + '"/>'
-                   + '<path class="' + smallCls + '" d="M' + pt(30, smallNums[2]) + " L" + pt(116, smallNums[3]) + '"/>';
+          smallSvg = '<path class="' + smallCls + '" d="M' + pt(smallX0, smallNums[0]) + " L" + pt(116, smallNums[1]) + '"/>'
+                   + '<path class="' + smallCls + '" d="M' + pt(smallX0, smallNums[2]) + " L" + pt(116, smallNums[3]) + '"/>';
         }
         let d = "M" + pts.join(" L");
         const price = '<path class="' + priceCls + '" pathLength="100" d="' + d + '"/>';
@@ -13455,8 +13441,8 @@ window.FlowSync = (function(){
         }
         const vizHost = document.getElementById("regimeViz");
         if (vizHost) {
-          const st = data.viz ? { slope: data.viz.slope, event: data.viz.event, flip: data.viz.flip || null, side: data.viz.side || null, pos: data.pos || "mid", div: data.div || "none", divPos: data.divPos || null, evt: data.evt || null, volRev: data.volRev || null, smallSlope: data.smallChan ? (data.smallSlope || null) : null }
-                              : { slope: data.dir === "box" ? "flat" : data.dir, event: "inside", flip: null, side: null, pos: data.pos || "mid", div: data.div || "none", divPos: data.divPos || null, evt: data.evt || null, volRev: data.volRev || null, smallSlope: data.smallChan ? (data.smallSlope || null) : null };
+          const st = data.viz ? { slope: data.viz.slope, event: data.viz.event, flip: data.viz.flip || null, side: data.viz.side || null, pos: data.pos || "mid", div: data.div || "none", divPos: data.divPos || null, evt: data.evt || null, volRev: data.volRev || null, smallSlope: data.smallChan ? (data.smallSlope || null) : null, divSmallRel: data.divSmallRel || null }
+                              : { slope: data.dir === "box" ? "flat" : data.dir, event: "inside", flip: null, side: null, pos: data.pos || "mid", div: data.div || "none", divPos: data.divPos || null, evt: data.evt || null, volRev: data.volRev || null, smallSlope: data.smallChan ? (data.smallSlope || null) : null, divSmallRel: data.divSmallRel || null };
           if (data.divExhausted) { st.div = data.divExhausted; st.divPos = data.divExhaustedPos || null; st.divExhausted = true; }
           vizHost.innerHTML = vizScene(st, false, vizHost);
         }
@@ -13500,6 +13486,10 @@ window.FlowSync = (function(){
             qs.push({ key: "smallSlope", title: "작은 채널 기울기는?", hint: "", options: [{ v: "up", t: "상승" }, { v: "down", t: "하락" }, { v: "flat", t: "수평" }] });
             if (wiz.smallSlope) {
               qs.push({ key: "smallPos", title: "작은 채널 내 현재 위치는?", hint: "선에 닿았거나 작은 채널 폭의 10% 이내면 상단·하단으로 본다.", options: [{ v: "top", t: "상단" }, { v: "mid", t: "중단" }, { v: "bottom", t: "하단" }] });
+              // v851: 다이버와 작은 채널의 위치 관계 — 다이버가 있을 때만 묻는다
+              if (wiz.smallPos && wiz.div && wiz.div !== "none") {
+                qs.push({ key: "divSmallRel", title: "다이버와 작은 채널의 위치는?", hint: "다이버가 먼저 나오고 작은 채널이 그 뒤에 그어졌는지, 같은 자리에서 겹치는지, 작은 채널이 먼저고 다이버가 그 뒤인지 고른다.", options: [{ v: "div_first", t: "다이버 먼저, 작은 채널은 그 뒤" }, { v: "overlap", t: "같은 자리에서 겹침" }, { v: "small_first", t: "작은 채널 먼저, 다이버는 그 뒤" }, { v: "none", t: "해당 없음" }] });
+              }
             }
           }
         }
@@ -13580,6 +13570,7 @@ window.FlowSync = (function(){
         const smallApplicable = wiz.chan === "yes" && wiz.slope && wiz.slope !== "flat" && wiz.loc && !(wiz.loc !== "inside" && wiz.brkBody === "yes");
         if (smallApplicable && !wiz.smallChan) return null;
         if (smallApplicable && wiz.smallChan === "yes" && (!wiz.smallSlope || !wiz.smallPos)) return null;
+        if (smallApplicable && wiz.smallChan === "yes" && wiz.div && wiz.div !== "none" && !wiz.divSmallRel) return null;
         const bigPos = pos;
         const smallChan = !!(smallApplicable && wiz.smallChan === "yes");
         const smallSlope = smallChan ? wiz.smallSlope : null;
@@ -13591,7 +13582,7 @@ window.FlowSync = (function(){
         const brk = (wiz.brkBody === "yes" && wiz.loc === "top") ? "up" : ((wiz.brkBody === "yes" && wiz.loc === "bottom") ? "down" : null);
         const evtFakeSide = evt === "top_fake" ? "top" : (evt === "bottom_fake" ? "bottom" : null);
         if (evtFakeSide) viz = { slope: viz.slope, event: "fakeout", flip: null, side: evtFakeSide, pos: pos };
-        const out = { dir: dir, div: effDiv, divPos: effDiv !== "none" ? (wiz.divPos || null) : null, pos: pos, bigPos: bigPos, smallChan: smallChan, smallSlope: smallSlope, divExhausted: null, divExhaustedPos: null };
+        const out = { dir: dir, div: effDiv, divPos: effDiv !== "none" ? (wiz.divPos || null) : null, pos: pos, bigPos: bigPos, smallChan: smallChan, smallSlope: smallSlope, divSmallRel: smallChan && effDiv !== "none" ? (wiz.divSmallRel || null) : null, divExhausted: null, divExhaustedPos: null };
         let note = "";
         // v848: 다이버 소진은 큰 채널 위치(bigPos) 기준
         if (out.div === "bottom" && bigPos === "top") { out.divExhausted = "bottom"; out.divExhaustedPos = out.divPos; out.div = "none"; note = "상승 다이버는 큰 채널 상단 도달로 소진 처리했습니다."; }
@@ -13619,6 +13610,7 @@ window.FlowSync = (function(){
         if (predDiv) path += " · 예측 다이버 " + (predDiv === "long" ? "롱" : "숏");
         if (volRev) path += " · 거래량 폭발 " + (volRev === "long" ? "상승 전환" : "하락 전환");
         if (smallChan) path += " · 작은 채널 " + (smallSlope === "up" ? "상승" : (smallSlope === "down" ? "하락" : "수평")) + " " + POS_LABEL[pos];
+        if (out.divSmallRel && out.divSmallRel !== "none") path += " · " + (out.divSmallRel === "div_first" ? "다이버 먼저" : (out.divSmallRel === "small_first" ? "작은 채널 먼저" : "다이버·작은 채널 겹침"));
         if (brk) path += " · " + (brk === "up" ? "상방 돌파" : "하방 돌파");
         if (brk && wiz.brkBody === "yes") path += " · 몸통 마감";
         // v632: 대기·두번째장대·과매도 경위 문구 폐지
@@ -13810,6 +13802,7 @@ window.FlowSync = (function(){
           pos: ["큰 위치", { top: "상단", mid: "중단", bottom: "하단" }],
           smallChan: ["작은 채널", { yes: "그어진다", no: "없음" }],
           smallSlope: ["작은 기울기", { up: "상승", down: "하락", flat: "수평" }],
+          divSmallRel: ["다이버·작은 채널 위치", { div_first: "다이버 먼저", overlap: "같은 자리 겹침", small_first: "작은 채널 먼저", none: "해당 없음" }],
           smallPos: ["작은 위치", { top: "상단", mid: "중단", bottom: "하단" }],
           brkBody: ["돌파마감", { yes: "몸통마감", no: "꼬리만" }],
           evt: ["사건", { none: "없음", top_touch: "상단 닿음", top_fake: "상단 가짜", bottom_touch: "하단 닿음", bottom_fake: "하단 가짜" }],
@@ -13898,7 +13891,7 @@ window.FlowSync = (function(){
         if (vizHost) {
           let vhtml = "";
           if (r) {
-            vhtml = vizScene({ slope: r.viz.slope, event: r.viz.event, flip: r.viz.flip, side: r.viz.side, pos: r.decl.pos, div: r.decl.div || "none", divPos: r.decl.divPos || null, evt: r.evt || null, volRev: r.volRev || null, smallSlope: r.decl.smallChan ? r.decl.smallSlope : null }, false, vizHost);
+            vhtml = vizScene({ slope: r.viz.slope, event: r.viz.event, flip: r.viz.flip, side: r.viz.side, pos: r.decl.pos, div: r.decl.div || "none", divPos: r.decl.divPos || null, evt: r.evt || null, volRev: r.volRev || null, smallSlope: r.decl.smallChan ? r.decl.smallSlope : null, divSmallRel: r.decl.divSmallRel || null }, false, vizHost);
           } else {
             const fk = frontier < qs.length ? qs[frontier].key : null;
             if (fk === "chan" || fk === "slope") vhtml = vizScene({ slope: wiz.slope || "up", event: "inside", flip: null, side: null, pos: "mid" }, false, vizHost);
@@ -13952,7 +13945,7 @@ window.FlowSync = (function(){
       function confirmDeclare() {
         const r = wizDerive();
         if (!r) return;
-        data = { dir: r.decl.dir, div: r.decl.div, divPos: r.decl.divPos || null, pos: r.decl.pos, bigPos: r.decl.bigPos || r.decl.pos, smallChan: !!r.decl.smallChan, smallSlope: r.decl.smallSlope || null, path: r.path, viz: r.viz, evt: r.evt, volRev: r.volRev || null, brk: r.brk || null, brkBody: r.brkBody || null, divExhausted: r.decl.divExhausted || null, divExhaustedPos: r.decl.divExhaustedPos || null, predDiv: r.predDiv || null, wait: r.wait || null, second: r.second || null, oversold: r.oversold || null, ts: Date.now() };
+        data = { dir: r.decl.dir, div: r.decl.div, divPos: r.decl.divPos || null, pos: r.decl.pos, bigPos: r.decl.bigPos || r.decl.pos, smallChan: !!r.decl.smallChan, smallSlope: r.decl.smallSlope || null, divSmallRel: r.decl.divSmallRel || null, path: r.path, viz: r.viz, evt: r.evt, volRev: r.volRev || null, brk: r.brk || null, brkBody: r.brkBody || null, divExhausted: r.decl.divExhausted || null, divExhaustedPos: r.decl.divExhaustedPos || null, predDiv: r.predDiv || null, wait: r.wait || null, second: r.second || null, oversold: r.oversold || null, ts: Date.now() };
         save();
         try { window.__waitPick = false; } catch (e) {} // v503: 장세 재선언 시 대기 선택 해제
         const cb = pendingCb;
