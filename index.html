@@ -480,7 +480,7 @@ body.posanim-full section { flex:1 1 auto !important; overflow-y:auto !important
         <span class="text-sm font-black text-white">복기 스터디</span>
       </button>
     </div>
-    <div class="text-center mt-8 text-[11px] text-slate-600 font-bold">v852 · 로컬 파일</div>
+    <div class="text-center mt-8 text-[11px] text-slate-600 font-bold">v853 · 로컬 파일</div>
   </div>
 </div>
 <!-- 차트 원래 위치로 복원 -->
@@ -11568,7 +11568,7 @@ body.posanim-full section { flex:1 1 auto !important; overflow-y:auto !important
             '    </div>' +
             '</div>' +
             // 하단 정보
-            '<div class="text-center mt-8 text-[11px] text-slate-600 font-bold">v852 · 로컬 파일</div>' +
+            '<div class="text-center mt-8 text-[11px] text-slate-600 font-bold">v853 · 로컬 파일</div>' +
             '</div>';
           document.body.appendChild(overlay);
         }
@@ -13117,6 +13117,13 @@ window.FlowSync = (function(){
           pts.splice(pts.length - 1, 0, pivotStr);
           pts[pts.length - 1] = kx.toFixed(1) + "," + kinkY.toFixed(1);
           volRevKc = state.volRev === "long" ? "#34d399" : "#fb7185";
+        }
+        // v853: 작은 채널 구간 가격선은 직선이 아니라 채널 안에서 출렁이며 끝점에 닿는다
+        if (state.smallSlope && pts.length >= 2) {
+          const endP = pts[pts.length - 1].split(",").map(Number);
+          const keep = pts.filter(function (q) { return parseFloat(q.split(",")[0]) < 56; });
+          const ey = endP[1];
+          pts = keep.concat([pt(62, ey + 11), pt(78, ey + 3), pt(94, ey + 10), pt(114, ey)]);
         }
         // v850: 작은 채널은 실제 가격 끝점이 선언 위치(상단/중단/하단)에 오도록 맞춘다
         if (state.smallSlope && pts.length >= 1) {
