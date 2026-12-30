@@ -480,7 +480,7 @@ body.posanim-full section { flex:1 1 auto !important; overflow-y:auto !important
         <span class="text-sm font-black text-white">복기 스터디</span>
       </button>
     </div>
-    <div class="text-center mt-8 text-[11px] text-slate-600 font-bold">v848 · 로컬 파일</div>
+    <div class="text-center mt-8 text-[11px] text-slate-600 font-bold">v849 · 로컬 파일</div>
   </div>
 </div>
 <!-- 차트 원래 위치로 복원 -->
@@ -11568,7 +11568,7 @@ body.posanim-full section { flex:1 1 auto !important; overflow-y:auto !important
             '    </div>' +
             '</div>' +
             // 하단 정보
-            '<div class="text-center mt-8 text-[11px] text-slate-600 font-bold">v848 · 로컬 파일</div>' +
+            '<div class="text-center mt-8 text-[11px] text-slate-600 font-bold">v849 · 로컬 파일</div>' +
             '</div>';
           document.body.appendChild(overlay);
         }
@@ -13109,6 +13109,21 @@ window.FlowSync = (function(){
           };
           wPts.forEach(insertByX);
           if (touchIsDiv) insertByX(pt(92, cx(92) + (state.evt === "top_touch" ? -HH : HH)));
+        }
+        // v849: 작은 채널 안 가격 경로는 작은 채널 기울기를 따른다 — 하락 채널이면 끝으로 갈수록 내려가고, 상승 채널이면 올라간다 (끝점 위치는 그대로)
+        if (state.smallSlope && state.event === "inside") {
+          const sdir = state.smallSlope === "down" ? 1 : (state.smallSlope === "up" ? -1 : 0);
+          if (sdir !== 0) {
+            pts = pts.map(function (p) {
+              const a = p.split(","); const xu = parseFloat(a[0]) / FX;
+              if (xu < 64) return p;
+              return a[0] + "," + (parseFloat(a[1]) + sdir * (xu - 64) * 0.11).toFixed(1);
+            });
+            // 끝점은 직전 고점/저점보다 작은 채널 방향으로 확실히 꺾인다
+            const la = pts[pts.length - 1].split(","), pa = pts[pts.length - 2].split(",");
+            const ly = parseFloat(la[1]), py = parseFloat(pa[1]);
+            pts[pts.length - 1] = la[0] + "," + (sdir > 0 ? Math.max(ly, py + 4) : Math.min(ly, py - 4)).toFixed(1);
+          }
         }
         // v460: 거래량 폭발 전환 훅 — 끝에서 색이 바뀌며 전환 방향으로 짧게 꺾임 (문자열은 정규화 뒤에 만듦)
         let volRevKc = null;
