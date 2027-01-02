@@ -480,7 +480,7 @@ body.posanim-full section { flex:1 1 auto !important; overflow-y:auto !important
         <span class="text-sm font-black text-white">복기 스터디</span>
       </button>
     </div>
-    <div class="text-center mt-8 text-[11px] text-slate-600 font-bold">v860 · 로컬 파일</div>
+    <div class="text-center mt-8 text-[11px] text-slate-600 font-bold">v861 · 로컬 파일</div>
   </div>
 </div>
 <!-- 차트 원래 위치로 복원 -->
@@ -11571,7 +11571,7 @@ body.posanim-full section { flex:1 1 auto !important; overflow-y:auto !important
             '    </div>' +
             '</div>' +
             // 하단 정보
-            '<div class="text-center mt-8 text-[11px] text-slate-600 font-bold">v860 · 로컬 파일</div>' +
+            '<div class="text-center mt-8 text-[11px] text-slate-600 font-bold">v861 · 로컬 파일</div>' +
             '</div>';
           document.body.appendChild(overlay);
         }
@@ -13096,7 +13096,7 @@ window.FlowSync = (function(){
             const endY3 = parseFloat(pts[pts.length - 1].split(",")[1]);
             const spOff3 = state.smallBrk === "up" ? -11 : (state.smallBrk === "down" ? 11 : (state.pos === "top" ? -5.3 : (state.pos === "bottom" ? 5.3 : 0)));
             const centerY3 = endY3 - spOff3;
-            const sy3 = centerY3 + sk3 * 5 * (90 - 114) / 60;
+            const sy3 = centerY3 + sk3 * 8 * (90 - 114) / 60;
             const dOff3 = state.divSmallPos === "top" ? -5.3 : (state.divSmallPos === "bottom" ? 5.3 : 0);
             gy3 = (sy3 + dOff3) - (isB3 ? 14.3 : 3.25);
           }
@@ -13154,7 +13154,7 @@ window.FlowSync = (function(){
           const lastY = parseFloat(pts[pts.length - 1].split(",")[1]);
           const smallPosOff = state.smallBrk === "up" ? -11 : (state.smallBrk === "down" ? 11 : (state.pos === "top" ? -5.3 : (state.pos === "bottom" ? 5.3 : 0))); // v858: 이탈이면 끝점이 작은 채널 밖
           const centerY = lastY - smallPosOff;
-          const sy = function (x) { return centerY + sk * 5 * (x - 114) / 60; };
+          const sy = function (x) { return centerY + sk * 8 * (x - 114) / 60; };
           smallX0 = state.divSmallRel === "div_first" ? 68 : 30;
           smallNums = [sy(smallX0) - 8, sy(116) - 8, sy(smallX0) + 8, sy(116) + 8];
         }
