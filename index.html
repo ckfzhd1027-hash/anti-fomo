@@ -495,7 +495,7 @@ body.posanim-full section { flex:1 1 auto !important; overflow-y:auto !important
         <span class="text-sm font-black text-white">복기 스터디</span>
       </button>
     </div>
-    <div class="text-center mt-8 text-[11px] text-slate-600 font-bold">v873</div>
+    <div class="text-center mt-8 text-[11px] text-slate-600 font-bold">v874</div>
   </div>
 </div>
 <!-- 차트 원래 위치로 복원 -->
@@ -11586,7 +11586,7 @@ body.posanim-full section { flex:1 1 auto !important; overflow-y:auto !important
             '    </div>' +
             '</div>' +
             // 하단 정보
-            '<div class="text-center mt-8 text-[11px] text-slate-600 font-bold">v873</div>' +
+            '<div class="text-center mt-8 text-[11px] text-slate-600 font-bold">v874</div>' +
             '</div>';
           document.body.appendChild(overlay);
         }
@@ -13050,7 +13050,7 @@ window.FlowSync = (function(){
         if (data.path) data.path = data.path.replace(" · 상방 돌파 후 밖에 있음", "").replace(" · 하방 돌파 후 밖에 있음", "").replace(" · 일봉 몸통 마감", "");
         save();
       }
-      /* ===== v873: 큰 채널 기울기 0.09 + 확정 채널+다이버 그림 (540x240 좌표계) =====
+      /* ===== v874: 이탈·돌파 색칠 구간 길게 + 큰 채널 기울기 0.09 + 확정 채널+다이버 그림 (540x240 좌표계) =====
          큰 채널 한쪽 2터치·반대쪽 1터치, 작은 채널 상·하단 각 2터치(끝점 포함),
          작은 채널은 큰 채널 안에 들어가게 폭·기울기·길이 조절, 끝점은 선언 위치 정확히,
          돌파/이탈은 채널 밖으로 나온 시점부터 파랑/빨강, 다이버는 상승=하단·하락=상단에서만. */
@@ -13063,10 +13063,10 @@ window.FlowSync = (function(){
         return __g;
       }
       function vizGeom872Inner(state) {
-        const W = 540, H = 240, ENDX = 505, B = 92, S = 28, BREAK_OFF = 8;
+        const W = 540, H = 240, ENDX = 505, B = 92, S = 28; let BREAK_OFF = 8;
         const BIG_SLOPE = { up: -0.09, down: 0.09, flat: 0 };
         const SMALL_SLOPE = { up: -0.37, down: 0.37, flat: 0 };
-        const BIGPOS_OFF = { top: -50, mid: 0, bottom: 50 };
+        const BIGPOS_OFF = { top: -46, mid: 0, bottom: 46 };
         const big = (state.slope === "up" || state.slope === "down" || state.slope === "flat") ? state.slope : "flat";
         const noChan = state.slope === "none";
         const bp = BIGPOS_OFF[state.bigPos || state.pos] != null ? (state.bigPos || state.pos) : "mid";
@@ -13140,53 +13140,67 @@ window.FlowSync = (function(){
           let s = SMALL_SLOPE[small], best = null;
           const offOf = function (h) { return { top: -h, mid: 0, bottom: h, brkUp: -(h + BREAK_OFF), brkDown: h + BREAK_OFF }[st]; };
           const seq0 = touchSeq(small, st);
-          const fracs0 = seq0.length === 3 ? [0.10, 0.35, 0.60] : [0.06, 0.28, 0.50, 0.72];
-          const segOk = function (h, len, ss) {
-            const off = offOf(h), rEnd = BIGPOS_OFF[bp] - off, rStart = rEnd - (ss - b) * len;
+          const fracs0 = seq0.length === 3 ? [0.10, 0.35, 0.60] : [0.00, 0.18, 0.36, 0.56];
+          const segOk = function (h, len, ss, bo) {
+            const off = (st === "brkUp" ? -(h + bo) : (st === "brkDown" ? h + bo : offOf(h))), rEnd = BIGPOS_OFF[bp] - off, rStart = rEnd - (ss - b) * len;
             if (Math.abs(rEnd) > B - h - 1 || Math.abs(rStart) > B - h - 1) return false;
             const offs = seq0.map(function (side) { return side === "top" ? -h : h; }).concat([off]);
             const xs0 = fracs0.map(function (f) { return f * len; }).concat([len]);
             for (let i = 0; i < offs.length - 1; i++) {
               const dy = (offs[i + 1] - offs[i]) + ss * (xs0[i + 1] - xs0[i]);
-              const need = (i === offs.length - 2 && (st === "brkUp" || st === "brkDown")) ? 0.85 : 0.42;
+              const need = (i === offs.length - 2 && (st === "brkUp" || st === "brkDown")) ? 0.60 : 0.42;
               if (Math.abs(dy) / (xs0[i + 1] - xs0[i]) < need) return false;
             }
             return true;
           };
           const sign0 = small === "up" ? -1 : (small === "down" ? 1 : 0);
           const mags0 = sign0 === 0 ? [0] : Array.from({ length: 23 }, function (_, i) { return (37 - i) / 100; });
-          for (const mag0 of mags0) {
-            const ss0 = sign0 * mag0;
-            for (let len = 85; len <= 175; len += 5) {
-              for (let s10 = 280; s10 >= 60; s10 -= 5) {
-                const h = s10 / 10;
-                if (!segOk(h, len, ss0)) continue;
-                const score0 = (0.37 - mag0) * 200 + (28 - h) * 2 + Math.abs(len - 130) * 0.2;
-                if (!best || score0 < best[0]) best = [score0, h, len, ss0];
+          const isBrk = (st === "brkUp" || st === "brkDown");
+          const passes = isBrk ? [[110, 13], [100, 12], [85, 11], [85, 8]] : (seq0.length === 4 ? [[110, 0], [85, 0]] : [[85, 0]]);
+          for (const pass of passes) {
+            for (const mag0 of mags0) {
+              const ss0 = sign0 * mag0;
+              for (let len = pass[0]; len <= 175; len += 5) {
+                for (let s10 = 280; s10 >= 60; s10 -= 5) {
+                  const h = s10 / 10;
+                  const bos = isBrk ? [22, 20, 18, 16, 14, 12, 10, 8, 7, 6, 5, 4] : [8];
+                  for (const bo of bos) {
+                    if (!segOk(h, len, ss0, bo)) continue;
+                    const dxSeg = (1 - fracs0[fracs0.length - 1]) * len;
+                    const coloredDx = isBrk ? bo / (2 * h + bo) * dxSeg : 99;
+                    if (isBrk && coloredDx < pass[1]) continue;
+                    const gap = seq0.length === 4 ? 0.18 * len : 0.25 * len;
+                    const score0 = (0.37 - mag0) * 200 + (28 - h) * 2 + Math.abs(len - 130) * 0.2
+                      + Math.max(0, 17 - coloredDx) * 10 + Math.max(0, 18 - gap) * 100
+                      + Math.max(0, 2 * h / (0.22 * len) - 2.6) * 30
+                      + ((state.divSmallRel === "overlap" && (state.div === "bottom" || state.div === "top"))
+                          ? Math.max(0, 9.5 - (state.div === "bottom" ? 1 : -1) * ss0 * 0.40 * len) * 25 : 0);
+                    if (!best || score0 < best[0]) best = [score0, h, len, ss0, bo];
+                  }
+                }
               }
+              if (best && mag0 === 0.37 && !isBrk) break;
             }
-            if (best && mag0 === 0.37) break;
+            if (best) break;
           }
           if (!best) throw new Error("small channel fit fail");
-          half = best[1]; length = best[2]; s = best[3];
-          // 파동 간격이 너무 좁으면 길이를 늘리는 대신 기울기를 줄인다 (최소 길이 85·최소 기울기 0.15)
-          if (length < 70 || 2 * half / (0.22 * length) > 2.6) {
-            const sign = small === "up" ? -1 : (small === "down" ? 1 : 0);
+          half = best[1]; length = best[2]; s = best[3]; BREAK_OFF = best[4] || 8;
+          // 파동 간격이 너무 좁으면 길이를 늘리는 대신 기울기를 줄인다 (돌파·이탈은 위 탐색에서 이미 조정)
+          if (!isBrk && (length < 70 || 2 * half / (0.22 * length) > 2.6)) {
+            const sign = sign0;
             let best2 = null;
             for (let len2 = 85; len2 <= 175; len2 += 5) for (let s10 = 60; s10 <= 280; s10 += 5) {
               const h2 = s10 / 10, off2 = offOf(h2), rEnd2 = BIGPOS_OFF[bp] - off2;
               if (Math.abs(rEnd2) > B - h2 - 1) continue;
               const offs = seq0.map(function (side) { return side === "top" ? -h2 : h2; }).concat([off2]);
               const xs0 = fracs0.map(function (f) { return f * len2; }).concat([len2]);
-              const mags = sign === 0 ? [0] : Array.from({ length: 23 }, function (_, i) { return (37 - i) / 100; });
-              for (const mag of mags) {
+              for (const mag of mags0) {
                 const s2 = sign * mag, rStart2 = rEnd2 - (s2 - b) * len2;
                 if (Math.abs(rStart2) > B - h2 - 1) continue;
                 let ok = true;
                 for (let i = 0; i < offs.length - 1; i++) {
                   const dy = (offs[i + 1] - offs[i]) + s2 * (xs0[i + 1] - xs0[i]);
-                  const need = (i === offs.length - 2 && (st === "brkUp" || st === "brkDown")) ? 0.85 : 0.42;
-                  if (Math.abs(dy) / (xs0[i + 1] - xs0[i]) < need) { ok = false; break; }
+                  if (Math.abs(dy) / (xs0[i + 1] - xs0[i]) < 0.42) { ok = false; break; }
                   if ((offs[i + 1] - offs[i]) !== 0 && dy * (offs[i + 1] - offs[i]) <= 0) { ok = false; break; }
                 }
                 if (!ok) continue;
@@ -13287,7 +13301,7 @@ window.FlowSync = (function(){
         return { W: W, H: H, big: big, bp: bp, small: small, st: st, noChan: noChan,
                  pts: pts, end: end, touches: touches, smallLines: smallLines,
                  half: half, length: length, slope: slope, centerEnd: centerEnd,
-                 dots: dots, rsi: rsi, cross: cross, div: div,
+                 dots: dots, rsi: rsi, cross: cross, div: div, breakOff: BREAK_OFF,
                  bigCenter: bigCenter, B: B };
       }
       if (typeof window !== "undefined") window.__vizGeom872 = vizGeom872;
