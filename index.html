@@ -495,7 +495,7 @@ body.posanim-full section { flex:1 1 auto !important; overflow-y:auto !important
         <span class="text-sm font-black text-white">복기 스터디</span>
       </button>
     </div>
-    <div class="text-center mt-8 text-[11px] text-slate-600 font-bold">v874</div>
+    <div class="text-center mt-8 text-[11px] text-slate-600 font-bold">v875</div>
   </div>
 </div>
 <!-- 차트 원래 위치로 복원 -->
@@ -670,10 +670,11 @@ body.posanim-full section { flex:1 1 auto !important; overflow-y:auto !important
           </span>
           <div class="min-w-0 leading-tight">
             <div class="text-[9px] font-black tracking-widest opacity-60">현재 장세 · 4H 기준</div>
-            <div id="regimeDirText" class="text-base sm:text-lg font-black tracking-tight truncate">-</div>
+            <div id="regimeDirText" class="text-[15px] sm:text-base font-black tracking-tight truncate whitespace-nowrap">-</div>
           </div>
         </div>
       </div>
+      <div id="regimeRecText" class="px-3 pb-1 text-[10px] sm:text-[11px] font-black tracking-tight truncate whitespace-nowrap"></div>
       <div id="regimeChipRow" class="flex flex-wrap items-center gap-1.5 px-3 pb-1.5">
         <span id="regimeDivChip" class="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[10px] sm:text-[11px] font-black border-2 regime-chip-off">다이버 없음</span>
         <span id="regimePathText" style="display:none" class="regime-chip-pos inline-flex items-center px-2 py-1 rounded-lg text-[10px] sm:text-[11px] font-black border-2 min-w-0 flex-1 truncate"></span>
@@ -11586,7 +11587,7 @@ body.posanim-full section { flex:1 1 auto !important; overflow-y:auto !important
             '    </div>' +
             '</div>' +
             // 하단 정보
-            '<div class="text-center mt-8 text-[11px] text-slate-600 font-bold">v874</div>' +
+            '<div class="text-center mt-8 text-[11px] text-slate-600 font-bold">v875</div>' +
             '</div>';
           document.body.appendChild(overlay);
         }
@@ -13498,7 +13499,19 @@ window.FlowSync = (function(){
         const dirText = document.getElementById("regimeDirText");
         const divChip = document.getElementById("regimeDivChip");
         const expRow = document.getElementById("regimeExpiredRow");
-        dirText.innerHTML = data.smallChan ? BIG_DIR_LABEL[data.dir] + "<br>작은 채널 " + (data.smallBrk === "up" ? "상단 이탈" : (data.smallBrk === "down" ? "하단 이탈" : POS_LABEL[data.pos || "mid"])) : DIR_LABEL[data.dir]; // v860: 두 줄로 나눠 애니메이션 자리 확보
+        dirText.textContent = data.smallChan ? BIG_DIR_LABEL[data.dir] + " · 작은 채널 " + (data.smallBrk === "up" ? "상단 이탈" : (data.smallBrk === "down" ? "하단 이탈" : POS_LABEL[data.pos || "mid"])) : DIR_LABEL[data.dir] + " · 채널 " + POS_LABEL[data.pos || "mid"]; // v875: 장세선언 한 줄
+        // v875: 아랫줄 추천 유형 — 유형 선택 배너와 같은 추천 로직(branchRecommendation) 사용
+        const recText = document.getElementById("regimeRecText");
+        if (recText) {
+          let recDir = null, bHidden875 = false;
+          try { recDir = (typeof branchRecommendation === "function") ? branchRecommendation() : null; } catch (e) {}
+          try { bHidden875 = typeof Regime !== "undefined" && Regime.hidesTypeB(); } catch (e) {}
+          const counter875 = (recDir === "long" && data.dir === "down") || (recDir === "short" && data.dir === "up");
+          if (recDir === "wait") { recText.textContent = "⏸ 1강 대기 중 — 1강 외 진입 금지"; recText.style.color = "#f59e0b"; }
+          else if (recDir === "long") { recText.textContent = "▲ 롱 추천: " + (bHidden875 ? ["다이버 롱", "거래량 터진 리테롱", "1강"] : ["크트키", "다이버 롱", "거래량 터진 리테롱", "1강"]).join(" · ") + (counter875 ? " · ⚠ 큰 채널 역행" : ""); recText.style.color = "#10b981"; }
+          else if (recDir === "short") { recText.textContent = "▼ 숏 추천: 크트키 숏 · 다이버 숏 · 리테 숏" + (counter875 ? " · ⚠ 큰 채널 역행" : ""); recText.style.color = "#f43f5e"; }
+          else { recText.textContent = "방향 추천 없음"; recText.style.color = "#94a3b8"; }
+        }
         const ic = data.dir === "up" ? "ph-trend-up" : (data.dir === "down" ? "ph-trend-down" : "ph-chart-bar");
         dirIcon.innerHTML = '<i class="ph-bold ' + ic + '"></i>';
         dirIcon.className = "flex-none w-9 h-9 rounded-xl flex items-center justify-center text-white text-lg shadow-sm " +
