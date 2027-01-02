@@ -495,7 +495,7 @@ body.posanim-full section { flex:1 1 auto !important; overflow-y:auto !important
         <span class="text-sm font-black text-white">복기 스터디</span>
       </button>
     </div>
-    <div class="text-center mt-8 text-[11px] text-slate-600 font-bold">v875</div>
+    <div class="text-center mt-8 text-[11px] text-slate-600 font-bold">v876</div>
   </div>
 </div>
 <!-- 차트 원래 위치로 복원 -->
@@ -674,7 +674,7 @@ body.posanim-full section { flex:1 1 auto !important; overflow-y:auto !important
           </div>
         </div>
       </div>
-      <div id="regimeRecText" class="px-3 pb-1 text-[10px] sm:text-[11px] font-black tracking-tight truncate whitespace-nowrap"></div>
+      <div id="regimeRecText" onclick="event.stopPropagation(); Regime.showRecReason()" class="px-3 pb-1 cursor-pointer text-[10px] sm:text-[11px] font-black tracking-tight truncate whitespace-nowrap"></div>
       <div id="regimeChipRow" class="flex flex-wrap items-center gap-1.5 px-3 pb-1.5">
         <span id="regimeDivChip" class="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[10px] sm:text-[11px] font-black border-2 regime-chip-off">다이버 없음</span>
         <span id="regimePathText" style="display:none" class="regime-chip-pos inline-flex items-center px-2 py-1 rounded-lg text-[10px] sm:text-[11px] font-black border-2 min-w-0 flex-1 truncate"></span>
@@ -11587,7 +11587,7 @@ body.posanim-full section { flex:1 1 auto !important; overflow-y:auto !important
             '    </div>' +
             '</div>' +
             // 하단 정보
-            '<div class="text-center mt-8 text-[11px] text-slate-600 font-bold">v875</div>' +
+            '<div class="text-center mt-8 text-[11px] text-slate-600 font-bold">v876</div>' +
             '</div>';
           document.body.appendChild(overlay);
         }
@@ -14147,6 +14147,121 @@ window.FlowSync = (function(){
         else loadStep("step_1", false);
       }
 
+
+      // v876: 추천 유형 터치 → 왜 그 추천인지 그림 팝업 (영역 색칠 + 글자는 영역 위에)
+      function recReasonSvg(st, recDir, counter) {
+        let g;
+        try { g = vizGeom872(st); } catch (e) { g = vizGeom872({ slope: "flat", pos: "mid" }); }
+        const DY = 34, bc = g.bigCenter;
+        const P = function (pt) { return pt[0].toFixed(1) + "," + (pt[1] + DY).toFixed(1); };
+        const poly = function (arr, fill) { return '<polygon points="' + arr.map(P).join(" ") + '" fill="' + fill + '"/>'; };
+        const path = function (arr) { return "M" + arr.map(P).join(" L"); };
+        const txt = function (x, y, t, fill, size, anchor) {
+          return '<text x="' + x + '" y="' + y.toFixed(1) + '" fill="' + fill + '" font-size="' + size + '" font-weight="900" text-anchor="' + (anchor || "start") + '" style="paint-order:stroke" stroke="rgba(4,20,16,0.55)" stroke-width="3">' + t + '</text>';
+        };
+        let svg = '<rect x="0" y="0" width="540" height="308" rx="14" fill="#041812"/>';
+        if (!g.noChan) {
+          const band = function (o1, o2, fill) { return poly([[20, bc(20) + o1], [520, bc(520) + o1], [520, bc(520) + o2], [20, bc(20) + o2]], fill); };
+          svg += band(-g.B, -31, "rgba(190,40,70,0.55)");
+          svg += band(-31, 31, "rgba(120,132,145,0.55)");
+          svg += band(31, g.B, "rgba(16,150,90,0.55)");
+        }
+        if (g.smallLines) {
+          const sl = g.smallLines;
+          svg += poly([sl[0], sl[1], sl[3], sl[2]], "rgba(14,116,190,0.75)");
+          if (g.st === "brkDown" || g.st === "brkUp") {
+            const down = g.st === "brkDown";
+            const a = down ? sl[2] : sl[0], b2 = down ? sl[3] : sl[1];
+            const ext = down ? 36 : -36;
+            const bx0 = Math.max(a[0], 462), by0 = a[1] + (b2[1] - a[1]) * (bx0 - a[0]) / Math.max(1, b2[0] - a[0]);
+            const by1 = b2[1] + (b2[1] - a[1]) * 15 / Math.max(1, b2[0] - a[0]);
+            svg += poly([[bx0, by0], [520, by1], [520, by1 + ext], [bx0, by0 + ext]], down ? "rgba(220,50,80,0.8)" : "rgba(56,150,248,0.8)");
+          }
+        }
+        if (!g.noChan) {
+          [-g.B, -31, 31, g.B].forEach(function (o) {
+            svg += '<path d="' + path([[20, bc(20) + o], [520, bc(520) + o]]) + '" fill="none" stroke="rgba(220,235,225,0.7)" stroke-width="1.6"/>';
+          });
+          svg += '<path d="' + path([[150, bc(150)], [520, bc(520)]]) + '" fill="none" stroke="rgba(235,242,238,0.75)" stroke-width="1.6" stroke-dasharray="7 7"/>';
+        }
+        if (g.cross) {
+          const col = g.st === "brkUp" ? "#38bdf8" : "#fb7185";
+          svg += '<path d="' + path(g.pts.concat([g.cross])) + '" fill="none" stroke="#34d399" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>';
+          svg += '<path d="' + path([g.cross, g.end]) + '" fill="none" stroke="' + col + '" stroke-width="5" stroke-linecap="round"/>';
+        } else {
+          svg += '<path d="' + path(g.pts.concat([g.end])) + '" fill="none" stroke="#34d399" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>';
+        }
+        if (g.smallLines) {
+          const sl = g.smallLines;
+          [0, 2].forEach(function (i) {
+            svg += '<path d="' + path([sl[i], sl[i + 1]]) + '" fill="none" stroke="#7dd3fc" stroke-width="2.6" stroke-dasharray="8 6"/>';
+          });
+        }
+        const endCol = g.st === "brkUp" ? "#38bdf8" : (g.st === "brkDown" ? "#fb7185" : "#34d399");
+        svg += '<circle cx="' + g.end[0].toFixed(1) + '" cy="' + (g.end[1] + DY).toFixed(1) + '" r="9" fill="none" stroke="' + endCol + '" stroke-width="4"/>';
+        if (g.dots) {
+          svg += '<path d="' + path(g.rsi) + '" fill="none" stroke="#c084fc" stroke-width="3.4" stroke-linecap="round"/>';
+          g.dots.forEach(function (d) { svg += '<circle cx="' + d[0].toFixed(1) + '" cy="' + (d[1] + DY).toFixed(1) + '" r="6" fill="#fff"/>'; });
+          g.rsi.forEach(function (d) { svg += '<circle cx="' + d[0].toFixed(1) + '" cy="' + (d[1] + DY).toFixed(1) + '" r="4.6" fill="#c084fc"/>'; });
+        }
+        if (!g.noChan) {
+          svg += txt(30, bc(30) - 58 + DY, "숏 영역", "#fecdd3", 19);
+          svg += txt(30, bc(30) + 7 + DY, "중단", "#f1f5f9", 19);
+          svg += txt(330, bc(330) + 70 + DY, "롱 영역", "#bbf7d0", 19);
+          const bigLab = data.dir === "up" ? "큰 채널 상승" : (data.dir === "down" ? "큰 채널 하락" : "횡보");
+          svg += txt(520, bc(520) - g.B + DY - 8, bigLab + (counter ? (recDir === "short" ? " · 숏은 역행" : " · 롱은 역행") : ""), "#fde68a", 17, "end");
+        }
+        if (g.smallLines) {
+          const sl = g.smallLines;
+          const mx = sl[2][0] + 42, my = sl[2][1] + (sl[3][1] - sl[2][1]) * 42 / Math.max(1, sl[3][0] - sl[2][0]) - 26;
+          svg += txt(mx, my + DY + 22, "작은 채널", "#e0f2fe", 15, "middle");
+        }
+        let reason = "";
+        if (data.smallChan && data.smallBrk === "down") reason = "소채널 하단 이탈 → 숏 영역";
+        else if (data.smallChan && data.smallBrk === "up") reason = "소채널 상단 이탈 → 롱 영역";
+        else if (data.smallChan) reason = "소채널 " + POS_LABEL[data.pos || "mid"] + (recDir === "short" ? " → 숏 영역" : (recDir === "long" ? " → 롱 영역" : ""));
+        else reason = "채널 " + POS_LABEL[data.pos || "mid"] + (recDir === "short" ? " → 숏 영역" : (recDir === "long" ? " → 롱 영역" : ""));
+        svg += txt(520, 296, reason, recDir === "long" ? "#6ee7b7" : "#fda4af", 18, "end");
+        return '<svg viewBox="0 0 540 308" style="width:100%;height:auto;display:block" aria-hidden="true">' + svg + '</svg>';
+      }
+      function showRecReason() {
+        if (!data) return;
+        let recDir = null, bHidden = false;
+        try { recDir = (typeof branchRecommendation === "function") ? branchRecommendation() : null; } catch (e) {}
+        try { bHidden = hidesTypeB(); } catch (e) {}
+        const counter = (recDir === "long" && data.dir === "down") || (recDir === "short" && data.dir === "up");
+        const title = recDir === "short" ? "왜 숏 추천인가" : (recDir === "long" ? "왜 롱 추천인가" : (recDir === "wait" ? "왜 1강 대기인가" : "방향 추천 없음"));
+        const names = recDir === "short" ? ["크트키 숏", "다이버 숏", "리테 숏"]
+          : (recDir === "long" ? (bHidden ? ["다이버 롱", "거래량 터진 리테롱", "1강"] : ["크트키", "다이버 롱", "거래량 터진 리테롱", "1강"])
+          : (recDir === "wait" ? ["1강"] : []));
+        const st = data.viz ? { slope: data.viz.slope, event: data.viz.event, flip: data.viz.flip || null, side: data.viz.side || null, pos: data.pos || "mid", bigPos: data.bigPos || data.pos || "mid", div: data.div || "none", divPos: data.divPos || null, evt: data.evt || null, volRev: data.volRev || null, smallSlope: data.smallChan ? (data.smallSlope || null) : null, divSmallRel: data.divSmallRel || null, smallBrk: data.smallBrk || null, divSmallPos: data.divSmallPos || null }
+                            : { slope: data.dir === "box" ? "flat" : data.dir, event: "inside", flip: null, side: null, pos: data.pos || "mid", bigPos: data.bigPos || data.pos || "mid", div: data.div || "none", divPos: data.divPos || null, evt: data.evt || null, volRev: data.volRev || null, smallSlope: data.smallChan ? (data.smallSlope || null) : null, divSmallRel: data.divSmallRel || null, smallBrk: data.smallBrk || null, divSmallPos: data.divSmallPos || null };
+        if (data.divExhausted) { st.div = data.divExhausted; st.divPos = data.divExhaustedPos || null; st.divExhausted = true; }
+        let m = document.getElementById("recReasonModal");
+        if (!m) {
+          m = document.createElement("div");
+          m.id = "recReasonModal";
+          m.style.cssText = "position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:rgba(2,6,12,0.72);padding:14px";
+          m.onclick = function (e) { if (e.target === m) closeRecReason(); };
+          document.body.appendChild(m);
+        }
+        const chipCol = recDir === "long" ? "background:rgba(6,60,40,0.9);border:1.5px solid #10b981;color:#a7f3d0"
+          : (recDir === "wait" ? "background:rgba(70,45,4,0.9);border:1.5px solid #f59e0b;color:#fde68a"
+          : "background:rgba(70,20,32,0.9);border:1.5px solid #f43f5e;color:#fecdd3");
+        m.innerHTML = '<div style="width:100%;max-width:460px;background:#101b24;border:2px solid #33475a;border-radius:20px;padding:16px">'
+          + '<div style="font-size:21px;font-weight:900;color:#f8fafc;margin-bottom:10px">' + title + '</div>'
+          + recReasonSvg(st, recDir, counter)
+          + '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px">'
+          + names.map(function (n) { return '<span style="' + chipCol + ';border-radius:12px;padding:7px 12px;font-size:14px;font-weight:900">' + n + '</span>'; }).join("")
+          + '<button onclick="Regime.closeRecReason()" style="margin-left:auto;background:#26384a;border:none;border-radius:12px;padding:8px 22px;font-size:14px;font-weight:900;color:#f1f5f9;cursor:pointer">닫기</button>'
+          + '</div></div>';
+        m.style.display = "flex";
+      }
+      function closeRecReason() {
+        const m = document.getElementById("recReasonModal");
+        if (m) m.style.display = "none";
+      }
+
       function askRedeclare() {
         const m = document.getElementById("regimeRedeclareModal");
         if (m) { m.classList.remove("hidden"); m.classList.add("flex"); }
@@ -14183,6 +14298,8 @@ window.FlowSync = (function(){
         requireDeclaration: requireDeclaration,
         openDeclare: openDeclare,
         askRedeclare: askRedeclare,
+        showRecReason: showRecReason,
+        closeRecReason: closeRecReason,
         doRedeclare: doRedeclare,
         cancelRedeclare: cancelRedeclare,
         closeDeclare: closeDeclare,
