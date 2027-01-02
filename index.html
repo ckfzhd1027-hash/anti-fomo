@@ -495,7 +495,7 @@ body.posanim-full section { flex:1 1 auto !important; overflow-y:auto !important
         <span class="text-sm font-black text-white">복기 스터디</span>
       </button>
     </div>
-    <div class="text-center mt-8 text-[11px] text-slate-600 font-bold">v872</div>
+    <div class="text-center mt-8 text-[11px] text-slate-600 font-bold">v873</div>
   </div>
 </div>
 <!-- 차트 원래 위치로 복원 -->
@@ -11586,7 +11586,7 @@ body.posanim-full section { flex:1 1 auto !important; overflow-y:auto !important
             '    </div>' +
             '</div>' +
             // 하단 정보
-            '<div class="text-center mt-8 text-[11px] text-slate-600 font-bold">v872</div>' +
+            '<div class="text-center mt-8 text-[11px] text-slate-600 font-bold">v873</div>' +
             '</div>';
           document.body.appendChild(overlay);
         }
@@ -13050,7 +13050,7 @@ window.FlowSync = (function(){
         if (data.path) data.path = data.path.replace(" · 상방 돌파 후 밖에 있음", "").replace(" · 하방 돌파 후 밖에 있음", "").replace(" · 일봉 몸통 마감", "");
         save();
       }
-      /* ===== v872: 확정 채널+다이버 그림 (540x240 좌표계) =====
+      /* ===== v873: 큰 채널 기울기 0.09 + 확정 채널+다이버 그림 (540x240 좌표계) =====
          큰 채널 한쪽 2터치·반대쪽 1터치, 작은 채널 상·하단 각 2터치(끝점 포함),
          작은 채널은 큰 채널 안에 들어가게 폭·기울기·길이 조절, 끝점은 선언 위치 정확히,
          돌파/이탈은 채널 밖으로 나온 시점부터 파랑/빨강, 다이버는 상승=하단·하락=상단에서만. */
@@ -13063,10 +13063,10 @@ window.FlowSync = (function(){
         return __g;
       }
       function vizGeom872Inner(state) {
-        const W = 540, H = 240, ENDX = 505, B = 95, S = 28, BREAK_OFF = 10;
-        const BIG_SLOPE = { up: -0.05, down: 0.05, flat: 0 };
+        const W = 540, H = 240, ENDX = 505, B = 92, S = 28, BREAK_OFF = 8;
+        const BIG_SLOPE = { up: -0.09, down: 0.09, flat: 0 };
         const SMALL_SLOPE = { up: -0.37, down: 0.37, flat: 0 };
-        const BIGPOS_OFF = { top: -55, mid: 0, bottom: 55 };
+        const BIGPOS_OFF = { top: -50, mid: 0, bottom: 50 };
         const big = (state.slope === "up" || state.slope === "down" || state.slope === "flat") ? state.slope : "flat";
         const noChan = state.slope === "none";
         const bp = BIGPOS_OFF[state.bigPos || state.pos] != null ? (state.bigPos || state.pos) : "mid";
@@ -13117,7 +13117,7 @@ window.FlowSync = (function(){
                 }
                 if (ok) for (let i = 0; i < segDirs.length - 1; i++) if (segDirs[i] === segDirs[i + 1]) { ok = false; break; }
                 if (!ok) continue;
-                if (pts.some(function (p) { return Math.abs(p[1] - bigCenter(p[0])) > 92; })) continue;
+                if (pts.some(function (p) { return Math.abs(p[1] - bigCenter(p[0])) > B - 3; })) continue;
                 if (pts.some(function (p) { return p[1] < 8 || p[1] > H - 8; })) continue;
                 score += Math.abs(gap / m - 40) / 40;
                 if (!best || score < best[0]) best = [score, pts];
@@ -13153,27 +13153,32 @@ window.FlowSync = (function(){
             }
             return true;
           };
-          for (let len = 40; len <= 175; len += 5) {
-            for (let s10 = 280; s10 >= 30; s10 -= 5) {
-              const h = s10 / 10;
-              if (!segOk(h, len, s)) continue;
-              const cand = [h, len];
-              if (!best || cand[0] > best[0] || (cand[0] === best[0] && Math.abs(cand[1] - 130) < Math.abs(best[1] - 130))) best = cand;
-              break;
+          const sign0 = small === "up" ? -1 : (small === "down" ? 1 : 0);
+          const mags0 = sign0 === 0 ? [0] : Array.from({ length: 23 }, function (_, i) { return (37 - i) / 100; });
+          for (const mag0 of mags0) {
+            const ss0 = sign0 * mag0;
+            for (let len = 85; len <= 175; len += 5) {
+              for (let s10 = 280; s10 >= 60; s10 -= 5) {
+                const h = s10 / 10;
+                if (!segOk(h, len, ss0)) continue;
+                const score0 = (0.37 - mag0) * 200 + (28 - h) * 2 + Math.abs(len - 130) * 0.2;
+                if (!best || score0 < best[0]) best = [score0, h, len, ss0];
+              }
             }
+            if (best && mag0 === 0.37) break;
           }
           if (!best) throw new Error("small channel fit fail");
-          half = best[0]; length = best[1];
+          half = best[1]; length = best[2]; s = best[3];
           // 파동 간격이 너무 좁으면 길이를 늘리는 대신 기울기를 줄인다 (최소 길이 85·최소 기울기 0.15)
           if (length < 70 || 2 * half / (0.22 * length) > 2.6) {
             const sign = small === "up" ? -1 : (small === "down" ? 1 : 0);
             let best2 = null;
-            for (let len2 = 70; len2 <= 175; len2 += 5) for (let s10 = 60; s10 <= 280; s10 += 5) {
+            for (let len2 = 85; len2 <= 175; len2 += 5) for (let s10 = 60; s10 <= 280; s10 += 5) {
               const h2 = s10 / 10, off2 = offOf(h2), rEnd2 = BIGPOS_OFF[bp] - off2;
               if (Math.abs(rEnd2) > B - h2 - 1) continue;
               const offs = seq0.map(function (side) { return side === "top" ? -h2 : h2; }).concat([off2]);
               const xs0 = fracs0.map(function (f) { return f * len2; }).concat([len2]);
-              const mags = sign === 0 ? [0] : Array.from({ length: 36 }, function (_, i) { return (37 - i) / 100; });
+              const mags = sign === 0 ? [0] : Array.from({ length: 23 }, function (_, i) { return (37 - i) / 100; });
               for (const mag of mags) {
                 const s2 = sign * mag, rStart2 = rEnd2 - (s2 - b) * len2;
                 if (Math.abs(rStart2) > B - h2 - 1) continue;
@@ -13225,20 +13230,21 @@ window.FlowSync = (function(){
               // 끝점이 두 번째 극값인 경우: 끝점 직전에 극값 점을 넣어 두 번째 저점/고점을 갱신한다
               // (끝점과 같은 터치 에피소드라 터치 횟수는 각 2번 유지)
               const d1 = pts[touchIdx[0]];
-              const dipY = isB ? Math.max(end[1] + 16, d1[1] + 12) : Math.min(end[1] - 16, d1[1] - 12);
+              const dipBase = centerEnd + slope * (-20) + (isB ? half + 16 : -(half + 16));
+              const dipY = isB ? Math.max(dipBase, d1[1] + 12) : Math.min(dipBase, d1[1] - 12);
               const dip = [ENDX - 20, dipY];
               pts = pts.concat([dip]);
               dots = [[d1[0], d1[1]], dip];
             } else {
               const i1 = touchIdx[0], i2 = touchIdx[1];
               // 두 번째 극값이 첫 번째를 갱신하게, 필요하면 채널선 밖으로 살짝 빼서 찍는다
-              if (isB && pts[i2][1] < pts[i1][1] + 12) {
-                pts[i2] = [pts[i2][0], Math.min(232, pts[i1][1] + 12)];
-                if (pts[i2][1] < pts[i1][1] + 12) pts[i1] = [pts[i1][0], pts[i2][1] - 12];
+              if (isB && pts[i2][1] < pts[i1][1] + 9.5) {
+                pts[i2] = [pts[i2][0], Math.min(232, pts[i1][1] + 9.5)];
+                if (pts[i2][1] < pts[i1][1] + 9.5) pts[i1] = [pts[i1][0], pts[i2][1] - 9.5];
               }
-              if (!isB && pts[i2][1] > pts[i1][1] - 12) {
-                pts[i2] = [pts[i2][0], Math.max(8, pts[i1][1] - 12)];
-                if (pts[i2][1] > pts[i1][1] - 12) pts[i1] = [pts[i1][0], pts[i2][1] + 12];
+              if (!isB && pts[i2][1] > pts[i1][1] - 9.5) {
+                pts[i2] = [pts[i2][0], Math.max(8, pts[i1][1] - 9.5)];
+                if (pts[i2][1] > pts[i1][1] - 9.5) pts[i1] = [pts[i1][0], pts[i2][1] + 9.5];
               }
               dots = [[pts[i1][0], pts[i1][1]], [pts[i2][0], pts[i2][1]]];
             }
@@ -13247,9 +13253,9 @@ window.FlowSync = (function(){
             const sgn = isB ? 1 : -1;
             const wave = [
               [20, bigCenter(20) - sgn * B],
-              [95, bigCenter(95) + sgn * 72],
+              [95, bigCenter(95) + sgn * 60],
               [155, bigCenter(155) + sgn * 10],
-              [220, bigCenter(220) + sgn * 92]
+              [220, bigCenter(220) + sgn * (B - 3)]
             ];
             dots = [wave[1], wave[3]];
             const tail = small !== "none" ? touches.map(function (t) { return [t[0], t[1]]; }) : [];
