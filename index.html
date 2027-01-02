@@ -439,6 +439,11 @@ body.posanim-full section { flex:1 1 auto !important; overflow-y:auto !important
 .rv872-divpd-s { fill:#e2e8f0; }
 .rv872-divd { fill:#a78bfa; stroke:#8b5cf6; stroke-width:2; transform-box:fill-box; transform-origin:center; animation:rvDivPulse 5s linear infinite; }
 .rv872-divd-s { fill:#a78bfa; stroke:#8b5cf6; stroke-width:2; }
+.rv872-break { fill:none; stroke-width:4.5; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:100; animation:rvBreak872 5s linear infinite; }
+@keyframes rvBreak872 { 0%, 46% { stroke-dashoffset:100; opacity:0; } 48% { opacity:1; } 55%, 88% { stroke-dashoffset:0; opacity:1; } 96%, 100% { opacity:0; stroke-dashoffset:0; } }
+.rv872-end { animation:rvEnd872 5s linear infinite; }
+@keyframes rvEnd872 { 0%, 50% { opacity:0; } 56%, 88% { opacity:1; } 96%, 100% { opacity:0; } }
+
 </style>
 </head>
 <body id="appBody" class="bg-slate-50 dark:bg-[#080b11] text-slate-900 dark:text-white flex flex-col h-full select-none transition-colors duration-300">
@@ -495,7 +500,7 @@ body.posanim-full section { flex:1 1 auto !important; overflow-y:auto !important
         <span class="text-sm font-black text-white">복기 스터디</span>
       </button>
     </div>
-    <div class="text-center mt-8 text-[11px] text-slate-600 font-bold">v878</div>
+    <div class="text-center mt-8 text-[11px] text-slate-600 font-bold">v879</div>
   </div>
 </div>
 <!-- 차트 원래 위치로 복원 -->
@@ -11587,7 +11592,7 @@ body.posanim-full section { flex:1 1 auto !important; overflow-y:auto !important
             '    </div>' +
             '</div>' +
             // 하단 정보
-            '<div class="text-center mt-8 text-[11px] text-slate-600 font-bold">v878</div>' +
+            '<div class="text-center mt-8 text-[11px] text-slate-600 font-bold">v879</div>' +
             '</div>';
           document.body.appendChild(overlay);
         }
@@ -13324,7 +13329,7 @@ window.FlowSync = (function(){
         if (g.cross) {
           const col = g.st === "brkUp" ? "#38bdf8" : "#fb7185";
           svg += '<path class="' + priceCls + '" pathLength="100" d="' + path(g.pts.concat([g.cross])) + '"/>';
-          svg += '<path fill="none" stroke="' + col + '" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" d="' + path([g.cross, g.end]) + '"/>';
+          svg += '<path class="rv872-break' + (isStatic ? '-s' : '') + '" pathLength="100" fill="none" stroke="' + col + '" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" d="' + path([g.cross, g.end]) + '"/>';
         } else {
           svg += '<path class="' + priceCls + '" pathLength="100" d="' + path(g.pts.concat([g.end])) + '"/>';
         }
@@ -13334,7 +13339,7 @@ window.FlowSync = (function(){
           svg += '<path class="rv872-small' + suf + '" d="' + path([sl[2], sl[3]]) + '"/>';
         }
         const endCol = g.st === "brkUp" ? "#38bdf8" : (g.st === "brkDown" ? "#fb7185" : "#34d399");
-        svg += '<circle fill="none" stroke="' + endCol + '" stroke-width="4" cx="' + (g.end[0] * FX).toFixed(1) + '" cy="' + g.end[1].toFixed(1) + '" r="9"/>';
+        svg += '<circle class="' + (isStatic ? '' : 'rv872-end') + '" fill="none" stroke="' + endCol + '" stroke-width="4" cx="' + (g.end[0] * FX).toFixed(1) + '" cy="' + g.end[1].toFixed(1) + '" r="9"/>';
         if (g.dots) {
           svg += '<g' + (state.divExhausted ? ' class="rv-div-exhausted"' : "") + '>';
           svg += '<path class="rv872-divm' + suf + '" pathLength="100" d="' + path(g.rsi) + '"/>';
