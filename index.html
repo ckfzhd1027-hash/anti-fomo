@@ -480,7 +480,7 @@ body.posanim-full section { flex:1 1 auto !important; overflow-y:auto !important
         <span class="text-sm font-black text-white">복기 스터디</span>
       </button>
     </div>
-    <div class="text-center mt-8 text-[11px] text-slate-600 font-bold">v861 · 로컬 파일</div>
+    <div class="text-center mt-8 text-[11px] text-slate-600 font-bold">v862 · 로컬 파일</div>
   </div>
 </div>
 <!-- 차트 원래 위치로 복원 -->
@@ -643,10 +643,10 @@ body.posanim-full section { flex:1 1 auto !important; overflow-y:auto !important
     
     <!-- 장세 게이트 배지 (v256 → v260 2단 개편) -->
     <div id="regimeBar" onclick="Regime.askRedeclare()" class="regime-bar hidden mb-1 rounded-2xl border-2 shadow-md overflow-hidden cursor-pointer">
-      <div id="regimeCandleRow" onclick="event.stopPropagation();" class="px-3 pt-1.5 pb-1 cursor-pointer">
+      <div id="regimeCandleRow" onclick="event.stopPropagation();" class="hidden px-3 pt-1.5 pb-1 cursor-pointer"> <!-- v862: 캔들박스 제거, 채널 애니메이션 크게 -->
         <div id="regimeCandleBoxes" class="flex items-stretch gap-2"></div>
       </div>
-      <div id="regimeDescRow" class="flex items-center justify-between gap-2 px-3 pt-1.5 pb-1">
+      <div id="regimeDescRow" class="flex flex-1 min-h-0 items-center justify-between gap-2 px-3 pt-2 pb-1">
         <div class="flex items-center gap-2 min-w-0">
           <span class="relative flex-none w-9 h-9">
             <span id="regimeDirIcon" class="flex-none w-9 h-9 rounded-xl flex items-center justify-center text-white text-lg shadow-sm bg-slate-500"><i class="ph-bold ph-chart-bar"></i></span>
@@ -657,7 +657,7 @@ body.posanim-full section { flex:1 1 auto !important; overflow-y:auto !important
             <div id="regimeDirText" class="text-base sm:text-lg font-black tracking-tight truncate">-</div>
           </div>
         </div>
-        <div id="regimeViz" class="flex-1 min-w-[150px] h-14 mx-0.5"></div>
+        <div id="regimeViz" class="flex-1 min-w-[150px] h-full mx-0.5"></div>
       </div>
       <div id="regimeChipRow" class="flex flex-wrap items-center gap-1.5 px-3 pb-1.5">
         <span id="regimeDivChip" class="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[10px] sm:text-[11px] font-black border-2 regime-chip-off">다이버 없음</span>
@@ -11571,7 +11571,7 @@ body.posanim-full section { flex:1 1 auto !important; overflow-y:auto !important
             '    </div>' +
             '</div>' +
             // 하단 정보
-            '<div class="text-center mt-8 text-[11px] text-slate-600 font-bold">v861 · 로컬 파일</div>' +
+            '<div class="text-center mt-8 text-[11px] text-slate-600 font-bold">v862 · 로컬 파일</div>' +
             '</div>';
           document.body.appendChild(overlay);
         }
@@ -13057,7 +13057,7 @@ window.FlowSync = (function(){
         let pts = [];
         if (state.event === "inside") {
           // 다이버 이전 가격은 파동처럼 (v378→v379): 채널 기울기(구간당 최대 5.1)를 이기는 진폭 12로 번갈아 출렁이게 (선에는 닿지 않게 HH 안쪽으로)
-          pts = [pt(4, cx(4) + 12), pt(28, cx(28) - 12), pt(52, cx(52) + 12), pt(80, cx(80) - 12), pt(114, cx(114) + posOff)];
+          pts = [pt(4, cx(4) + 20), pt(28, cx(28) - 20), pt(52, cx(52) + 20), pt(80, cx(80) - 20), pt(114, cx(114) + posOff)]; // v862: 큰 채널 상하단 터치 파동
           // 닿음 사건 (v376): "상단 닿고 밀림/하단 닿고 밀림"이면 가격선이 실제로 그 선에 닿았다가 되돌아오게
           if (state.evt === "top_touch") pts[2] = pt(52, cx(52) - HH);
           else if (state.evt === "bottom_touch") pts[2] = pt(52, cx(52) + HH);
@@ -13081,7 +13081,7 @@ window.FlowSync = (function(){
         // 닿음 지점과 다이버 구역이 같으면 (v377): 닿은 지점이 곧 다이버 걸린 고점/저점 — 52의 닿음점을 빼고 글리프 중심 x=92에서 선에 닿는 고점/저점으로
         const touchIsDiv = state.event === "inside" && ((state.evt === "top_touch" && state.divPos === "top") || (state.evt === "bottom_touch" && state.divPos === "bottom"));
         if (touchIsDiv) {
-          pts[2] = pt(52, cx(52) + 12);
+          pts[2] = pt(52, cx(52) + 20);
         }
         // 다이버 흰색 선 자체를 가격 경로가 그대로 지나가게 (v381): 흰색 선의 꺾은점 4개를 글리프와 같은 공식으로 계산하고,
         // 흰색 선 x 구간 안에 있던 기존 점은 빼서(역행 방지) 꺾은점을 x 순서대로 끼워 넣는다. 이전 경로는 파동 그대로 이어진다
@@ -13201,7 +13201,9 @@ window.FlowSync = (function(){
         // 지점 구분선만 남긴다 (v372): 상중하를 나누는 두 줄의 점선만 표시하고 구역 테두리·채움은 없앤다
         let zoneSvg = "";
         if (zoneNums) {
+          const midY0 = (zoneNums[0] + zoneNums[2]) / 2, midY1 = (zoneNums[1] + zoneNums[3]) / 2; // v862: 큰 채널 중단선
           zoneSvg = '<path class="' + (isStatic ? "rv-zone-div-s" : "rv-zone-div") + '" d="M' + pt(4, zoneNums[0]) + " L" + pt(116, zoneNums[1]) + '"/>'
+                  + '<path class="' + (isStatic ? "rv-zone-div-s" : "rv-zone-div") + '" d="M' + pt(4, midY0) + " L" + pt(116, midY1) + '"/>'
                   + '<path class="' + (isStatic ? "rv-zone-div-s" : "rv-zone-div") + '" d="M' + pt(4, zoneNums[2]) + " L" + pt(116, zoneNums[3]) + '"/>';
         }
         let smallSvg = "";
@@ -13209,6 +13211,14 @@ window.FlowSync = (function(){
           const smallCls = isStatic ? "rv-small-s" : "rv-small";
           smallSvg = '<path class="' + smallCls + '" d="M' + pt(smallX0, smallNums[0]) + " L" + pt(116, smallNums[1]) + '"/>'
                    + '<path class="' + smallCls + '" d="M' + pt(smallX0, smallNums[2]) + " L" + pt(116, smallNums[3]) + '"/>';
+        }
+        let brkArrow = "";
+        if (state.smallBrk && pts.length >= 2) { // v862: 작은 채널 이탈 방향 화살표
+          const lp2 = pts[pts.length - 1].split(",").map(Number);
+          const dirY = state.smallBrk === "up" ? -1 : 1;
+          const ay = Math.max(3, Math.min(61, lp2[1] + dirY * 7));
+          brkArrow = '<path d="M' + (lp2[0] - 5 * FX).toFixed(1) + "," + lp2[1].toFixed(1) + " L" + lp2[0].toFixed(1) + "," + ay.toFixed(1) + '" fill="none" stroke="' + (dirY < 0 ? "#34d399" : "#fb7185") + '" stroke-width="2.4" stroke-linecap="round"/>'
+                   + '<path d="M' + (lp2[0] - 3.2 * FX).toFixed(1) + "," + (ay - dirY * 3.4).toFixed(1) + " L" + lp2[0].toFixed(1) + "," + ay.toFixed(1) + " L" + (lp2[0] + 0.4 * FX).toFixed(1) + "," + (ay - dirY * 3.4).toFixed(1) + '" fill="none" stroke="' + (dirY < 0 ? "#34d399" : "#fb7185") + '" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>';
         }
         let d = "M" + pts.join(" L");
         const price = '<path class="' + priceCls + '" pathLength="100" d="' + d + '"/>';
@@ -13279,7 +13289,7 @@ window.FlowSync = (function(){
                  + '<circle class="' + dotCls + '" cx="' + (b[0] * FX).toFixed(1) + '" cy="' + b[1].toFixed(1) + '" r="' + rs(2.6) + '"/>';
           }
         }
-        return '<svg viewBox="0 0 ' + HW + ' 64" class="rv-svg" preserveAspectRatio="none" aria-hidden="true">' + zoneSvg + chan + smallSvg + price + volRevKink + fakeSvg + endDot + divSvg + "</svg>";
+        return '<svg viewBox="0 0 ' + HW + ' 64" class="rv-svg" preserveAspectRatio="none" aria-hidden="true">' + zoneSvg + chan + smallSvg + price + volRevKink + brkArrow + fakeSvg + endDot + divSvg + "</svg>";
       }
       function vizStack(scenes, altCls, host) {
         let h = '<div class="rv-stack ' + altCls + '">';
