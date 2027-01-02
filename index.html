@@ -480,7 +480,7 @@ body.posanim-full section { flex:1 1 auto !important; overflow-y:auto !important
         <span class="text-sm font-black text-white">복기 스터디</span>
       </button>
     </div>
-    <div class="text-center mt-8 text-[11px] text-slate-600 font-bold">v868 · 로컬 파일</div>
+    <div class="text-center mt-8 text-[11px] text-slate-600 font-bold">v869 · 로컬 파일</div>
   </div>
 </div>
 <!-- 차트 원래 위치로 복원 -->
@@ -11571,7 +11571,7 @@ body.posanim-full section { flex:1 1 auto !important; overflow-y:auto !important
             '    </div>' +
             '</div>' +
             // 하단 정보
-            '<div class="text-center mt-8 text-[11px] text-slate-600 font-bold">v868 · 로컬 파일</div>' +
+            '<div class="text-center mt-8 text-[11px] text-slate-600 font-bold">v869 · 로컬 파일</div>' +
             '</div>';
           document.body.appendChild(overlay);
         }
@@ -13096,7 +13096,7 @@ window.FlowSync = (function(){
             const endY3 = parseFloat(pts[pts.length - 1].split(",")[1]);
             const spOff3 = state.smallBrk === "up" ? -11 : (state.smallBrk === "down" ? 11 : (state.pos === "top" ? -5.3 : (state.pos === "bottom" ? 5.3 : 0)));
             const centerY3 = endY3 - spOff3;
-            const sy3 = centerY3 + sk3 * 9 * (90 - 114) / 60;
+            const sy3 = centerY3 + sk3 * 16 * (90 - 114) / 60;
             const dOff3 = state.divSmallPos === "top" ? -5.3 : (state.divSmallPos === "bottom" ? 5.3 : 0);
             gy3 = (sy3 + dOff3) - (isB3 ? 14.3 : 3.25);
           }
@@ -13146,7 +13146,7 @@ window.FlowSync = (function(){
             const dip2 = state.smallSlope === "flat" ? amp : amp + 2; // v856: 하락 채널은 저점이 낮아지고 상승 채널은 고점이 높아지게
             const peakOff = state.smallSlope === "down" ? -2.5 : (state.smallSlope === "up" ? 2.5 : inDir * amp * 0.45); // v857: 작은 채널 안 고점·저점이 채널 방향대로 같이 이동 (다이버 구조 방지)
             const skZ = state.smallSlope === "up" ? -1 : (state.smallSlope === "down" ? 1 : 0); // v868: 가격선 기울기를 작은 채널 기울기로
-            const baseY = function (x) { return ey + skZ * 9 * (x - 114) / 60; };
+            const baseY = function (x) { return ey + skZ * 16 * (x - 114) / 60; };
             pts = keep.concat([pt(zigFrom + span * 0.25, baseY(zigFrom + span * 0.25) + inDir * amp), pt(zigFrom + span * 0.5, baseY(zigFrom + span * 0.5) + peakOff), pt(zigFrom + span * 0.75, baseY(zigFrom + span * 0.75) + inDir * dip2), pt(114, ey)]);
           }
         }
@@ -13156,7 +13156,7 @@ window.FlowSync = (function(){
           const lastY = parseFloat(pts[pts.length - 1].split(",")[1]);
           const smallPosOff = state.smallBrk === "up" ? -11 : (state.smallBrk === "down" ? 11 : (state.pos === "top" ? -5.3 : (state.pos === "bottom" ? 5.3 : 0))); // v858: 이탈이면 끝점이 작은 채널 밖
           const centerY = lastY - smallPosOff;
-          const sy = function (x) { return centerY + sk * 9 * (x - 114) / 60; };
+          const sy = function (x) { return centerY + sk * 16 * (x - 114) / 60; };
           smallX0 = state.divSmallRel === "div_first" ? 68 : 62; // v864: 작은 채널은 최근 구간만
           smallNums = [sy(smallX0) - 8, sy(116) - 8, sy(smallX0) + 8, sy(116) + 8];
         }
