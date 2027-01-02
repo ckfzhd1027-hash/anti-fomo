@@ -424,6 +424,21 @@ body.posanim-full section { flex:1 1 auto !important; overflow-y:auto !important
 /* v848: 작은 채널 겹쳐 그리기 — 점선 하늘색, 큰 채널보다 옅게 */
 .rv-small { fill: none; stroke: #38bdf8; stroke-width: 1.1; stroke-linecap: round; stroke-dasharray: 5 4; opacity: .9; animation: rvZone 5s linear infinite; }
 .rv-small-s { fill: none; stroke: #38bdf8; stroke-width: 1.1; stroke-linecap: round; stroke-dasharray: 5 4; opacity: .9; }
+/* v872: 확정 채널+다이버 그림 (540x240 좌표계) */
+.rv872-chan { fill:none; stroke:#64748b; stroke-width:3; stroke-linecap:round; stroke-dasharray:100; animation:rvChan 5s linear infinite; }
+.rv872-chan-s { fill:none; stroke:#64748b; stroke-width:3; stroke-linecap:round; }
+.rv872-zone { fill:none; stroke:rgba(226,232,240,.45); stroke-width:2.5; stroke-dasharray:8 8; animation:rvZone 5s linear infinite; }
+.rv872-zone-s { fill:none; stroke:rgba(226,232,240,.45); stroke-width:2.5; stroke-dasharray:8 8; }
+.rv872-price { fill:none; stroke:#34d399; stroke-width:4.5; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:100; animation:rvPrice 5s linear infinite; }
+.rv872-price-s { fill:none; stroke:#34d399; stroke-width:4.5; stroke-linecap:round; stroke-linejoin:round; }
+.rv872-small { fill:none; stroke:#38bdf8; stroke-width:3; stroke-linecap:round; stroke-dasharray:14 10; opacity:.9; animation:rvZone 5s linear infinite; }
+.rv872-small-s { fill:none; stroke:#38bdf8; stroke-width:3; stroke-linecap:round; stroke-dasharray:14 10; opacity:.9; }
+.rv872-divm { fill:none; stroke:#8b5cf6; stroke-width:4; stroke-linecap:round; stroke-dasharray:100; filter:drop-shadow(0 0 3px rgba(139,92,246,.75)); animation:rvDivDraw 5s linear infinite; }
+.rv872-divm-s { fill:none; stroke:#8b5cf6; stroke-width:4; stroke-linecap:round; }
+.rv872-divpd { fill:#e2e8f0; transform-box:fill-box; transform-origin:center; animation:rvDivPulse 5s linear infinite; }
+.rv872-divpd-s { fill:#e2e8f0; }
+.rv872-divd { fill:#a78bfa; stroke:#8b5cf6; stroke-width:2; transform-box:fill-box; transform-origin:center; animation:rvDivPulse 5s linear infinite; }
+.rv872-divd-s { fill:#a78bfa; stroke:#8b5cf6; stroke-width:2; }
 </style>
 </head>
 <body id="appBody" class="bg-slate-50 dark:bg-[#080b11] text-slate-900 dark:text-white flex flex-col h-full select-none transition-colors duration-300">
@@ -480,7 +495,7 @@ body.posanim-full section { flex:1 1 auto !important; overflow-y:auto !important
         <span class="text-sm font-black text-white">복기 스터디</span>
       </button>
     </div>
-    <div class="text-center mt-8 text-[11px] text-slate-600 font-bold">v870 · 로컬 파일</div>
+    <div class="text-center mt-8 text-[11px] text-slate-600 font-bold">v872</div>
   </div>
 </div>
 <!-- 차트 원래 위치로 복원 -->
@@ -11571,7 +11586,7 @@ body.posanim-full section { flex:1 1 auto !important; overflow-y:auto !important
             '    </div>' +
             '</div>' +
             // 하단 정보
-            '<div class="text-center mt-8 text-[11px] text-slate-600 font-bold">v870 · 로컬 파일</div>' +
+            '<div class="text-center mt-8 text-[11px] text-slate-600 font-bold">v872</div>' +
             '</div>';
           document.body.appendChild(overlay);
         }
@@ -13035,261 +13050,282 @@ window.FlowSync = (function(){
         if (data.path) data.path = data.path.replace(" · 상방 돌파 후 밖에 있음", "").replace(" · 하방 돌파 후 밖에 있음", "").replace(" · 일봉 몸통 마감", "");
         save();
       }
-      /* ===== 장세 미니 애니메이션 렌더러 (v283) ===== */
-      function vizScene(state, isStatic, host) {
-        const CY = 32, HH = 22, AMP = 9;
-        // 표시 영역의 실제 가로세로 비율에 맞춰 좌표계를 다시 잡는다 (v356) — 억지 늘이기로 인한 선 두께·기울기·점 모양 왜곡 방지
-        const HW = (host && host.clientWidth > 0 && host.clientHeight > 0) ? Math.max(110, Math.min(320, Math.round(64 * host.clientWidth / host.clientHeight))) : 120;
-        const FX = HW / 120;
-        const k = state.slope === "up" ? -1 : (state.slope === "down" ? 1 : 0);
-        function cx(x) { return CY + k * AMP * (x - 60) / 60; }
-        function pt(x, y) { return (x * FX).toFixed(1) + "," + y.toFixed(1); }
-        const chanCls = (isStatic ? "rv-chan-s" : "rv-chan") + (state.event === "fakeout" ? " rv-chan-fake" : "");
-        const priceCls = (isStatic ? "rv-price-s" : "rv-price") + (state.slope === "up" ? " rv-up" : (state.slope === "down" ? " rv-dn" : ""));
-        // v464: 채널선·구역선은 숫자만 먼저 잡고 문자열은 정규화 뒤에 만든다 (짤림 방지)
-        let chanNums = null, zoneNums = null;
-        if (state.slope !== "none") {
-          chanNums = [cx(4) - HH, cx(116) - HH, cx(4) + HH, cx(116) + HH];
-          zoneNums = [cx(4) - HH / 3, cx(116) - HH / 3, cx(4) + HH / 3, cx(116) + HH / 3];
+      /* ===== v872: 확정 채널+다이버 그림 (540x240 좌표계) =====
+         큰 채널 한쪽 2터치·반대쪽 1터치, 작은 채널 상·하단 각 2터치(끝점 포함),
+         작은 채널은 큰 채널 안에 들어가게 폭·기울기·길이 조절, 끝점은 선언 위치 정확히,
+         돌파/이탈은 채널 밖으로 나온 시점부터 파랑/빨강, 다이버는 상승=하단·하락=상단에서만. */
+      const __vizGeomCache872 = {};
+      function vizGeom872(state) {
+        const __ck = [state.slope, state.bigPos || state.pos, state.pos, state.smallSlope, state.smallBrk, state.div, state.divSmallRel].join("|");
+        if (__vizGeomCache872[__ck]) return __vizGeomCache872[__ck];
+        const __g = vizGeom872Inner(state);
+        __vizGeomCache872[__ck] = __g;
+        return __g;
+      }
+      function vizGeom872Inner(state) {
+        const W = 540, H = 240, ENDX = 505, B = 95, S = 28, BREAK_OFF = 10;
+        const BIG_SLOPE = { up: -0.05, down: 0.05, flat: 0 };
+        const SMALL_SLOPE = { up: -0.37, down: 0.37, flat: 0 };
+        const BIGPOS_OFF = { top: -55, mid: 0, bottom: 55 };
+        const big = (state.slope === "up" || state.slope === "down" || state.slope === "flat") ? state.slope : "flat";
+        const noChan = state.slope === "none";
+        const bp = BIGPOS_OFF[state.bigPos || state.pos] != null ? (state.bigPos || state.pos) : "mid";
+        const small = state.smallSlope && SMALL_SLOPE[state.smallSlope] != null ? state.smallSlope : "none";
+        let st = "mid";
+        if (small !== "none") {
+          if (state.smallBrk === "up") st = "brkUp";
+          else if (state.smallBrk === "down") st = "brkDown";
+          else st = (state.pos === "top" || state.pos === "bottom" || state.pos === "mid") ? state.pos : "mid";
         }
-        const bigPosV = state.bigPos || state.pos; const posOff = bigPosV === "top" ? -(HH * 2 / 3) : (bigPosV === "bottom" ? (HH * 2 / 3) : 0); // v852
-        let smallNums = null, smallX0 = 30; // v850: 작은 채널 위치는 가격 경로 확정 뒤에 잡는다 (아래)
-        let pts = [];
-        if (state.event === "inside") {
-          // 다이버 이전 가격은 파동처럼 (v378→v379): 채널 기울기(구간당 최대 5.1)를 이기는 진폭 12로 번갈아 출렁이게 (선에는 닿지 않게 HH 안쪽으로)
-          pts = [pt(4, cx(4) + 20), pt(28, cx(28) - 20), pt(52, cx(52) + 20), pt(80, cx(80) - 20), pt(114, cx(114) + posOff)]; // v862: 큰 채널 상하단 터치 파동
-          // 닿음 사건 (v376): "상단 닿고 밀림/하단 닿고 밀림"이면 가격선이 실제로 그 선에 닿았다가 되돌아오게
-          if (state.evt === "top_touch") pts[2] = pt(52, cx(52) - HH);
-          else if (state.evt === "bottom_touch") pts[2] = pt(52, cx(52) + HH);
-        } else if (state.event === "with") {
-          const sd = state.slope === "up" ? -1 : 1;
-          pts = [pt(4, cx(4) - 2 * sd), pt(30, cx(30) + 5 * sd), pt(56, cx(56) - 4 * sd), pt(78, cx(78) + sd * (HH + 2)), pt(114, cx(114) + sd * (HH + 9))];
-        } else if (state.event === "against") {
-          const sd = state.side === "top" ? -1 : 1;
-          if (state.flip === "confirmed") {
-            pts = [pt(4, cx(4) + 4 * sd), pt(34, cx(34) - 2 * sd), pt(58, cx(58) + sd * (HH + 6)), pt(80, cx(80) + sd * (HH - 1)), pt(114, cx(114) + sd * (HH + 5))];
-          } else {
-            pts = [pt(4, cx(4) + 4 * sd), pt(34, cx(34) - 3 * sd), pt(62, cx(62) + 2 * sd), pt(114, cx(114) + sd * (HH + 6))];
-          }
-        } else if (state.event === "fakeout") {
-          const sd = state.side === "top" ? -1 : 1;
-          const endOff = state.pos ? posOff : sd * (HH - 2);
-          pts = [pt(4, cx(4) + 3 * sd), pt(28, cx(28) - 2 * sd), pt(54, cx(54) + sd * (HH + 7)), pt(76, cx(76) + sd * (HH - 3)), pt(114, cx(114) + endOff)];
-        } else {
-          pts = [pt(4, CY + 3), pt(30, CY - 4), pt(56, CY + 4), pt(82, CY - 3), pt(114, CY + posOff)];
+        const b = BIG_SLOPE[big];
+        const bigCenter = function (x) { return 120 + b * (x - 270); };
+        const end = [ENDX, bigCenter(ENDX) + BIGPOS_OFF[bp]];
+        function touchSeq(sm, s) {
+          if (s === "top") return ["bottom", "top", "bottom"];
+          if (s === "bottom") return ["top", "bottom", "top"];
+          if (s === "brkUp") return ["top", "bottom", "top", "bottom"];
+          if (s === "brkDown") return ["bottom", "top", "bottom", "top"];
+          return (sm === "up" || sm === "flat") ? ["top", "bottom", "top", "bottom"] : ["bottom", "top", "bottom", "top"];
         }
-        // 닿음 지점과 다이버 구역이 같으면 (v377): 닿은 지점이 곧 다이버 걸린 고점/저점 — 52의 닿음점을 빼고 글리프 중심 x=92에서 선에 닿는 고점/저점으로
-        const touchIsDiv = state.event === "inside" && ((state.evt === "top_touch" && state.divPos === "top") || (state.evt === "bottom_touch" && state.divPos === "bottom"));
-        if (touchIsDiv) {
-          pts[2] = pt(52, cx(52) + 20);
-        }
-        // 다이버 흰색 선 자체를 가격 경로가 그대로 지나가게 (v381): 흰색 선의 꺾은점 4개를 글리프와 같은 공식으로 계산하고,
-        // 흰색 선 x 구간 안에 있던 기존 점은 빼서(역행 방지) 꺾은점을 x 순서대로 끼워 넣는다. 이전 경로는 파동 그대로 이어진다
-        if (state.divPos && (state.div === "bottom" || state.div === "top")) {
-          const isB3 = state.div === "bottom";
-          const gh3 = 24, gx3 = state.divSmallRel === "div_first" ? 26 : 70, GS3 = 1.3;
-          const zo3 = state.divPos === "bottom" ? (HH * 2 / 3) : (state.divPos === "top" ? -(HH * 2 / 3) : 0);
-          let gy3 = isB3 ? Math.max(2, cx(97) + zo3 - (gh3 * GS3) / 2 + 4) : Math.max(2, Math.min(64 - gh3 * GS3 - 2, cx(97) + zo3 - (gh3 * GS3) / 2));
-          // v859: 겹침이면 다이버 흰 점이 작은 채널 선언 위치(상단·중단·하단)에 오게
-          if (state.divSmallRel === "overlap" && state.divSmallPos && state.smallSlope && pts.length >= 1) {
-            const sk3 = state.smallSlope === "up" ? -1 : (state.smallSlope === "down" ? 1 : 0);
-            const endY3 = parseFloat(pts[pts.length - 1].split(",")[1]);
-            const spOff3 = state.smallBrk === "up" ? -11 : (state.smallBrk === "down" ? 11 : (state.pos === "top" ? -5.3 : (state.pos === "bottom" ? 5.3 : 0)));
-            const centerY3 = endY3 - spOff3;
-            const sy3 = centerY3 + sk3 * 28 * (90 - 114) / 60;
-            const dOff3 = state.divSmallPos === "top" ? -5.3 : (state.divSmallPos === "bottom" ? 5.3 : 0);
-            gy3 = (sy3 + dOff3) - (isB3 ? 14.3 : 3.25);
-          }
-          state.__divGy = gy3;
-          const wD = isB3 ? [[1, 1], [9, 9], [17, 3], [33, 13]] : [[1, 10], [9, 4], [17, 8], [33, 1]];
-          const wPts = wD.map(function (w) { return pt(gx3 + w[0] * GS3 / FX, gy3 + w[1] * GS3); });
-          const wX0 = parseFloat(wPts[0].split(",")[0]) / FX, wX1 = parseFloat(wPts[wPts.length - 1].split(",")[0]) / FX;
-          for (let i = pts.length - 2; i >= 0; i--) {
-            const xu = parseFloat(pts[i].split(",")[0]) / FX;
-            if (xu >= wX0 && xu <= wX1) pts.splice(i, 1);
-          }
-          const insertByX = function (pstr) {
-            const dx = parseFloat(pstr.split(",")[0]) / FX;
-            let idx = pts.length - 1;
-            while (idx > 0 && parseFloat(pts[idx - 1].split(",")[0]) / FX > dx) idx--;
-            pts.splice(idx, 0, pstr);
-          };
-          wPts.forEach(insertByX);
-          if (touchIsDiv) insertByX(pt(92, cx(92) + (state.evt === "top_touch" ? -HH : HH)));
-        }
-        // v460: 거래량 폭발 전환 훅 — 끝에서 색이 바뀌며 전환 방향으로 짧게 꺾임 (문자열은 정규화 뒤에 만듦)
-        let volRevKc = null;
-        if ((state.volRev === "long" || state.volRev === "short") && pts.length >= 2) {
-          const last = pts[pts.length - 1].split(",");
-          const prev = pts[pts.length - 2].split(",");
-          const kx = parseFloat(last[0]), ky = parseFloat(last[1]);
-          const px = parseFloat(prev[0]);
-          const kinkY = state.volRev === "long" ? ky - 7 : ky + 7; // v475: 클램프 제거 — 끝점이 이미 경계 밖이면 클램프가 훅 방향을 뒤집었음 (상향 돌파+상승 전환에서 아래로 꺾임). 경계는 v464 정규화가 방향 유지하며 보장함.
-          let pivotX = kx - 6 * FX;
-          if (pivotX <= px) pivotX = (px + kx) / 2;
-          const pivotStr = pivotX.toFixed(1) + "," + ky.toFixed(1);
-          pts.splice(pts.length - 1, 0, pivotStr);
-          pts[pts.length - 1] = kx.toFixed(1) + "," + kinkY.toFixed(1);
-          volRevKc = state.volRev === "long" ? "#34d399" : "#fb7185";
-        }
-        // v853: 작은 채널 구간 가격선은 직선이 아니라 채널 안에서 출렁이며 끝점에 닿는다
-        if (state.smallSlope && pts.length >= 2) {
-          const endP = pts[pts.length - 1].split(",").map(Number);
-          const ey = endP[1];
-          // v855: 다이버 흰 점은 지우지 않는다 — 출렁임은 다이버 두 번째 점 뒤에서만, x는 FX 배율 적용값이라 나눠서 비교
-          const zigFrom = state.divPos ? (state.divSmallRel === "div_first" ? 72 : 116) : 56;
-          if (zigFrom < 100) {
-            const keep = pts.filter(function (q) { return parseFloat(q.split(",")[0]) / FX < zigFrom; });
-            const span = 114 - zigFrom;
-            const inDir = state.pos === "bottom" ? -1 : 1;
-            const amp = state.pos === "mid" ? 3.5 : 4.5; // v870: 출렁임은 작은 채널 안에서만, 이탈은 끝에서 한 번만
-            const dip2 = state.smallSlope === "flat" ? amp : amp + 1; // v856: 하락 채널은 저점이 낮아지고 상승 채널은 고점이 높아지게
-            const peakOff = state.smallSlope === "down" ? -2.5 : (state.smallSlope === "up" ? 2.5 : inDir * amp * 0.45); // v857: 작은 채널 안 고점·저점이 채널 방향대로 같이 이동 (다이버 구조 방지)
-            const skZ = state.smallSlope === "up" ? -1 : (state.smallSlope === "down" ? 1 : 0); // v868: 가격선 기울기를 작은 채널 기울기로
-            const baseY = function (x) { return ey + skZ * 28 * (x - 114) / 60; };
-            pts = keep.concat([pt(zigFrom + span * 0.25, baseY(zigFrom + span * 0.25) + inDir * amp), pt(zigFrom + span * 0.5, baseY(zigFrom + span * 0.5) + peakOff), pt(zigFrom + span * 0.75, baseY(zigFrom + span * 0.75) + inDir * dip2), pt(114, ey)]);
-          }
-        }
-        // v850: 작은 채널은 실제 가격 끝점이 선언 위치(상단/중단/하단)에 오도록 맞춘다
-        if (state.smallSlope && pts.length >= 1) {
-          const sk = state.smallSlope === "up" ? -1 : (state.smallSlope === "down" ? 1 : 0);
-          const lastY = parseFloat(pts[pts.length - 1].split(",")[1]);
-          const smallPosOff = state.smallBrk === "up" ? -11 : (state.smallBrk === "down" ? 11 : (state.pos === "top" ? -5.3 : (state.pos === "bottom" ? 5.3 : 0))); // v858: 이탈이면 끝점이 작은 채널 밖
-          const centerY = lastY - smallPosOff;
-          const sy = function (x) { return centerY + sk * 28 * (x - 114) / 60; };
-          smallX0 = state.divSmallRel === "div_first" ? 68 : 62; // v864: 작은 채널은 최근 구간만
-          smallNums = [sy(smallX0) - 8, sy(116) - 8, sy(smallX0) + 8, sy(116) + 8];
-        }
-        // 다이버 글리프 숫자 (문자열은 정규화 뒤에 만듦)
-        let divNums = null;
-        if ((state.div === "bottom" || state.div === "top") && state.divPos) {
-          const isB = state.div === "bottom";
-          const gx = state.divSmallRel === "div_first" ? 26 : 70, gh = 24, GS = 1.3;
-          const cyC = cx(97);
-          const zo = state.divPos === "bottom" ? (HH * 2 / 3) : (state.divPos === "top" ? -(HH * 2 / 3) : 0);
-          const gy = (state.__divGy != null) ? state.__divGy : (isB ? Math.max(2, cyC + zo - (gh * GS) / 2 + 4) : Math.max(2, Math.min(64 - gh * GS - 2, cyC + zo - (gh * GS) / 2)));
-          // 가격·RSI를 위아래 밴드로 분리하고 RSI 극값 차이를 확실히 벌린다 (v350): 상승 다이버는 RSI 첫 저점이 두 번째보다 확실히 아래, 하락 다이버는 RSI 첫 고점이 두 번째보다 확실히 위
-          const pD = isB ? "M1,1 L9,9 L17,3 L33,13" : "M1,10 L9,4 L17,8 L33,1";
-          const iD = isB ? "M9,22 L33,17" : "M9,17 L33,22";
-          const d1 = isB ? [9, 9] : [9, 4], d2 = isB ? [33, 13] : [33, 1];
-          const e1 = isB ? [9, 22] : [9, 17], e2 = isB ? [33, 17] : [33, 22];
-          divNums = { gx: gx, gy: gy, GS: GS, pD: pD, iD: iD, d1: d1, d2: d2, e1: e1, e2: e2 };
-        }
-        // ---- v464 정규화: 그려지는 모든 외곽이 [0.5, 63.5] 안에 들도록 압축 (필요할 때만; 아니면 항등) ----
-        // 외곽 = 중심선 ± 선 두께/점 반경 (채널·구역 ±1.3, 가격·마커 ±3.9(가장 큰 점 반경), 글리프 [gy-1.4*GS, gy+23.7*GS])
-        let oMin = Infinity, oMax = -Infinity;
-        const eat = function (y, r) { if (y - r < oMin) oMin = y - r; if (y + r > oMax) oMax = y + r; };
-        if (chanNums) chanNums.forEach(function (y) { eat(y, 1.3); });
-        if (smallNums) smallNums.forEach(function (y) { eat(y, 1.3); });
-        if (zoneNums) zoneNums.forEach(function (y) { eat(y, 1.3); });
-        pts.forEach(function (p) { eat(parseFloat(p.split(",")[1]), 3.9); });
-        if (divNums) { eat(divNums.gy - 1.4 * divNums.GS, 0); eat(divNums.gy + 23.7 * divNums.GS, 0); }
-        let sc = 1, sh = 0;
-        if (oMin < 0.5 || oMax > 63.5) { sc = 63 / (oMax - oMin); sh = 0.5 - oMin * sc; }
-        const Y = function (y) { return y * sc + sh; };
-        const rs = function (r) { return sc === 1 ? String(r) : (r * sc).toFixed(2); };
-        pts = pts.map(function (p) { const a = p.split(","); return a[0] + "," + Y(parseFloat(a[1])).toFixed(1); });
-        if (chanNums) chanNums = chanNums.map(Y);
-        if (smallNums) smallNums = smallNums.map(Y);
-        if (zoneNums) zoneNums = zoneNums.map(Y);
-        let divGy = null, divGSstr = null;
-        if (divNums) { divGy = Y(divNums.gy); divGSstr = divNums.GS.toFixed(3) + "," + (divNums.GS * sc).toFixed(3); } // v855: x 배율은 가격선과 같게 유지해 흰 점이 가격선 위에 오게
-        // ---- 문자열 생성 (매핑된 값으로) ----
-        let chan = "";
-        if (chanNums) {
-          chan = '<path class="' + chanCls + '" pathLength="100" d="M' + pt(4, chanNums[0]) + " L" + pt(116, chanNums[1]) + '"/>'
-               + '<path class="' + chanCls + '" pathLength="100" d="M' + pt(4, chanNums[2]) + " L" + pt(116, chanNums[3]) + '"/>';
-        }
-        // 지점 구분선만 남긴다 (v372): 상중하를 나누는 두 줄의 점선만 표시하고 구역 테두리·채움은 없앤다
-        let zoneSvg = "";
-        if (zoneNums) {
-          const midY0 = (zoneNums[0] + zoneNums[2]) / 2, midY1 = (zoneNums[1] + zoneNums[3]) / 2; // v865: 큰 채널 중단선 하나만
-          zoneSvg = '<path class="' + (isStatic ? "rv-zone-div-s" : "rv-zone-div") + '" d="M' + pt(4, midY0) + " L" + pt(116, midY1) + '"/>';
-        }
-        let smallSvg = "";
-        if (smallNums) {
-          const smallCls = isStatic ? "rv-small-s" : "rv-small";
-          smallSvg = '<path class="' + smallCls + '" d="M' + pt(smallX0, smallNums[0]) + " L" + pt(116, smallNums[1]) + '"/>'
-                   + '<path class="' + smallCls + '" d="M' + pt(smallX0, smallNums[2]) + " L" + pt(116, smallNums[3]) + '"/>';
-        }
-        let brkArrow = "";
-        if (state.smallBrk && pts.length >= 2) { // v862: 작은 채널 이탈 방향 화살표
-          const lp2 = pts[pts.length - 1].split(",").map(Number);
-          const dirY = state.smallBrk === "up" ? -1 : 1;
-          const ay = Math.max(3, Math.min(61, lp2[1] + dirY * 7));
-          brkArrow = '<path d="M' + (lp2[0] - 5 * FX).toFixed(1) + "," + lp2[1].toFixed(1) + " L" + lp2[0].toFixed(1) + "," + ay.toFixed(1) + '" fill="none" stroke="' + (dirY < 0 ? "#34d399" : "#fb7185") + '" stroke-width="1.4" stroke-linecap="round"/>'
-                   + '<path d="M' + (lp2[0] - 3.2 * FX).toFixed(1) + "," + (ay - dirY * 3.4).toFixed(1) + " L" + lp2[0].toFixed(1) + "," + ay.toFixed(1) + " L" + (lp2[0] + 0.4 * FX).toFixed(1) + "," + (ay - dirY * 3.4).toFixed(1) + '" fill="none" stroke="' + (dirY < 0 ? "#34d399" : "#fb7185") + '" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>';
-        }
-        let d = "M" + pts.join(" L");
-        const price = '<path class="' + priceCls + '" pathLength="100" d="' + d + '"/>';
-        let volRevKink = "";
-        if (volRevKc && pts.length >= 2) {
-          volRevKink = '<path class="' + (isStatic ? "" : "rv-volrev") + '" pathLength="100" fill="none" stroke="' + volRevKc + '" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d="M' + pts[pts.length - 2] + " L" + pts[pts.length - 1] + '"/>';
-        }
-        // 가격선 끝점 동그라미 (v367): 현재 위치 지점에 링+점
-        let endDot = "";
-        {
-          const lp = pts[pts.length - 1].split(",");
-          const ey = Math.max(4.4, Math.min(59.6, parseFloat(lp[1])));
-          const suf = state.volRev === "long" ? "-up" : (state.volRev === "short" ? "-dn" : (state.slope === "up" ? "-up" : (state.slope === "down" ? "-dn" : "")));
-          endDot = '<circle class="' + (isStatic ? "rv-endd-s" : "rv-endd") + " rv-ends" + suf + '" cx="' + lp[0] + '" cy="' + ey.toFixed(1) + '" r="' + rs(3.9) + '"/>'
-                 + '<circle class="' + (isStatic ? "rv-endd-f-s" : "rv-endd-f") + " rv-endf" + suf + '" cx="' + lp[0] + '" cy="' + ey.toFixed(1) + '" r="' + rs(1.8) + '"/>';
-        }
-        // 가짜돌파 강조 (v357): 스파이크 지점에 주황 링+점 마커
-        let fakeSvg = "";
-        if (state.event === "fakeout" && pts.length >= 3) {
-          const sp = pts[2].split(",");
-          const sy = Math.max(4.4, Math.min(59.6, parseFloat(sp[1])));
-          fakeSvg = '<circle class="' + (isStatic ? "rv-fake-mk-s" : "rv-fake-mk") + '" cx="' + sp[0] + '" cy="' + sy.toFixed(1) + '" r="' + rs(3.9) + '"/>'
-                  + '<circle class="' + (isStatic ? "rv-fake-dot-s" : "rv-fake-dot") + '" cx="' + sp[0] + '" cy="' + sy.toFixed(1) + '" r="' + rs(1.5) + '"/>';
-        }
-        // 다이버 마커 (v347→v349): 발생 위치(divPos)가 있으면 그 구역(상단/중단/하단)에 다이버 글리프를 직접 그리고, 없으면(구 선언) 가격선 극값 쌍에 앰버 지표선+점을 얹는다
-        let divSvg = "";
-        if (state.div === "bottom" || state.div === "top") {
-          const isB = state.div === "bottom";
-          const lineCls = isStatic ? "rv-divm-s" : "rv-divm";
-          const dotCls = isStatic ? "rv-divd-s" : "rv-divd";
-          if (divNums) {
-            divSvg = '<g' + (state.divExhausted ? ' class="rv-div-exhausted"' : '') + ' transform="translate(' + (divNums.gx * FX).toFixed(1) + "," + divGy.toFixed(1) + ') scale(' + divGSstr + ')">'
-                   + '<path class="' + (isStatic ? "rv-divp-s" : "rv-divp") + '" pathLength="100" d="' + divNums.pD + '"/>'
-                   + '<path class="' + lineCls + '" pathLength="100" d="' + divNums.iD + '"/>'
-                   + '<circle class="' + (isStatic ? "rv-divpd-s" : "rv-divpd") + '" cx="' + divNums.d1[0] + '" cy="' + divNums.d1[1] + '" r="2.4"/>'
-                   + '<circle class="' + (isStatic ? "rv-divpd-s" : "rv-divpd") + '" cx="' + divNums.d2[0] + '" cy="' + divNums.d2[1] + '" r="2.4"/>'
-                   + '<circle class="' + dotCls + '" cx="' + divNums.e1[0] + '" cy="' + divNums.e1[1] + '" r="1.7"/>'
-                   + '<circle class="' + dotCls + '" cx="' + divNums.e2[0] + '" cy="' + divNums.e2[1] + '" r="1.7"/>'
-                   + "</g>";
-          } else {
-          const P = pts.map(function (p) { const a = p.split(","); return [parseFloat(a[0]), parseFloat(a[1])]; });
-          const ex = [];
-          for (let i = 0; i < P.length; i++) {
-            const y = P[i][1], py = i > 0 ? P[i - 1][1] : null, ny = i < P.length - 1 ? P[i + 1][1] : null;
-            const isEx = isB ? ((py === null || y >= py) && (ny === null || y >= ny)) : ((py === null || y <= py) && (ny === null || y <= ny));
-            if (isEx) ex.push(P[i]);
-          }
-          let pair = null;
-          if (ex.length >= 2) {
-            const lastEx = ex[ex.length - 1];
-            const prevs = ex.slice(0, -1);
-            let firstEx = prevs[prevs.length - 1];
-            if (state.divPos) {
-              const tgt = function (p) { const c = CY + k * AMP * (p[0] - 60) / 60; const zo = state.divPos === "bottom" ? HH * 0.65 : (state.divPos === "top" ? -HH * 0.65 : 0); return Math.abs(p[1] - (c + zo)); };
-              for (let j = 0; j < prevs.length; j++) if (tgt(prevs[j]) < tgt(firstEx)) firstEx = prevs[j];
+        function transition(last, prevDir, target, needDir, rTarget, fullSearch) {
+          const gap = target[0] - last[0];
+          let best = null;
+          for (let m = 2; m <= 12; m++) {
+            const dirs = [];
+            for (let i = 0; i < m; i++) dirs.push(-prevDir * (i % 2 === 0 ? 1 : -1));
+            if (needDir != null && dirs[m - 1] !== needDir) continue;
+            for (const firstW of (fullSearch ? [1.6, 1.3, 1.0, 2.0] : [1.3, 1.0, 1.6])) for (const lastW of (fullSearch ? [1.0, 1.5, 2.0, 0.8, 0.5] : [1.0, 1.5, 0.8])) {
+              const weights = m >= 2 ? [firstW].concat(Array(Math.max(0, m - 2)).fill(1.0), [lastW]) : [1.0];
+              const wsum = weights.reduce(function (a, c) { return a + c; }, 0);
+              const xs = []; let acc = last[0];
+              for (let i = 0; i < weights.length - 1; i++) { acc += gap * weights[i] / wsum; xs.push(acc); }
+              for (const amp0 of (fullSearch ? [20, 26, 32, 16, 38, 12] : [20, 26, 16, 32])) for (const amp1 of (fullSearch ? [34, 28, 40, 24, 46, 18, 14, 10, 8] : [34, 28, 24, 18, 40])) for (const decay of (fullSearch ? [0.82, 0.9, 0.74, 1.0] : [0.82, 0.9])) {
+                const pts = [];
+                for (let i = 0; i < xs.length; i++) {
+                  const t = (i + 1) / m;
+                  const center = rTarget * Math.pow(t, 0.7);
+                  const amp = i === 0 ? amp0 : amp1 * Math.pow(decay, i - 1);
+                  pts.push([xs[i], bigCenter(xs[i]) + center + dirs[i] * amp]);
+                }
+                const full = [last].concat(pts, [target]);
+                let ok = true, score = 0; const segDirs = [];
+                for (let i = 0; i < full.length - 1; i++) {
+                  const sl = Math.abs(full[i + 1][1] - full[i][1]) / (full[i + 1][0] - full[i][0]);
+                  if (!(sl >= 0.42 && sl <= 2.6)) { ok = false; break; }
+                  segDirs.push(full[i + 1][1] > full[i][1] ? 1 : -1);
+                  score += Math.abs(sl - 1.1);
+                }
+                if (ok) for (let i = 0; i < segDirs.length - 1; i++) if (segDirs[i] === segDirs[i + 1]) { ok = false; break; }
+                if (!ok) continue;
+                if (pts.some(function (p) { return Math.abs(p[1] - bigCenter(p[0])) > 92; })) continue;
+                if (pts.some(function (p) { return p[1] < 8 || p[1] > H - 8; })) continue;
+                score += Math.abs(gap / m - 40) / 40;
+                if (!best || score < best[0]) best = [score, pts];
+              }
             }
-            pair = [firstEx, lastEx];
-          } else {
-            const sorted = P.slice().sort(function (a, b) { return isB ? b[1] - a[1] : a[1] - b[1]; });
-            pair = [sorted[0], sorted[1]].sort(function (a, b) { return a[0] - b[0]; });
           }
-          const a = pair[0], b = pair[1];
-          const off = isB ? 8 : -8, tilt = isB ? -5 : 5;
-          const clampY = function (v) { return Math.max(4, Math.min(60, v)); };
-          const i1 = [a[0], clampY(a[1] + off)], i2 = [b[0], clampY(b[1] + off + tilt)];
-          divSvg = '<path class="' + lineCls + '" pathLength="100" d="M' + (i1[0] * FX).toFixed(1) + "," + i1[1].toFixed(1) + " L" + (i2[0] * FX).toFixed(1) + "," + i2[1].toFixed(1) + '"/>'
-                 + '<circle class="' + dotCls + '" cx="' + (a[0] * FX).toFixed(1) + '" cy="' + a[1].toFixed(1) + '" r="' + rs(2.6) + '"/>'
-                 + '<circle class="' + dotCls + '" cx="' + (b[0] * FX).toFixed(1) + '" cy="' + b[1].toFixed(1) + '" r="' + rs(2.6) + '"/>';
-          }
+          if (!best && !fullSearch) return transition(last, prevDir, target, needDir, rTarget, true);
+          if (!best) throw new Error("transition fail " + big + " " + target + " need=" + needDir);
+          return best[1];
         }
-        return '<svg viewBox="0 0 ' + HW + ' 64" class="rv-svg" preserveAspectRatio="none" aria-hidden="true">' + zoneSvg + chan + smallSvg + price + volRevKink + brkArrow + fakeSvg + endDot + divSvg + "</svg>";
+        // 큰 채널 파동: 상승·횡보는 하단 2번, 하락은 상단 2번
+        const bigPts = big === "down"
+          ? [[20, bigCenter(20) - 25], [85, bigCenter(85) - B], [155, bigCenter(155) + B], [225, bigCenter(225) - B]]
+          : [[20, bigCenter(20) + 25], [85, bigCenter(85) + B], [155, bigCenter(155) - B], [225, bigCenter(225) + B]];
+        let pts, touches = [], smallLines = null, half = null, length = null, slope = null, centerEnd = null;
+        if (small === "none") {
+          const prevDir = bigPts[3][1] > bigPts[2][1] ? 1 : -1;
+          pts = bigPts.concat(transition(bigPts[3], prevDir, end, null, BIGPOS_OFF[bp]));
+        } else {
+          let s = SMALL_SLOPE[small], best = null;
+          const offOf = function (h) { return { top: -h, mid: 0, bottom: h, brkUp: -(h + BREAK_OFF), brkDown: h + BREAK_OFF }[st]; };
+          const seq0 = touchSeq(small, st);
+          const fracs0 = seq0.length === 3 ? [0.10, 0.35, 0.60] : [0.06, 0.28, 0.50, 0.72];
+          const segOk = function (h, len, ss) {
+            const off = offOf(h), rEnd = BIGPOS_OFF[bp] - off, rStart = rEnd - (ss - b) * len;
+            if (Math.abs(rEnd) > B - h - 1 || Math.abs(rStart) > B - h - 1) return false;
+            const offs = seq0.map(function (side) { return side === "top" ? -h : h; }).concat([off]);
+            const xs0 = fracs0.map(function (f) { return f * len; }).concat([len]);
+            for (let i = 0; i < offs.length - 1; i++) {
+              const dy = (offs[i + 1] - offs[i]) + ss * (xs0[i + 1] - xs0[i]);
+              const need = (i === offs.length - 2 && (st === "brkUp" || st === "brkDown")) ? 0.85 : 0.42;
+              if (Math.abs(dy) / (xs0[i + 1] - xs0[i]) < need) return false;
+            }
+            return true;
+          };
+          for (let len = 40; len <= 175; len += 5) {
+            for (let s10 = 280; s10 >= 30; s10 -= 5) {
+              const h = s10 / 10;
+              if (!segOk(h, len, s)) continue;
+              const cand = [h, len];
+              if (!best || cand[0] > best[0] || (cand[0] === best[0] && Math.abs(cand[1] - 130) < Math.abs(best[1] - 130))) best = cand;
+              break;
+            }
+          }
+          if (!best) throw new Error("small channel fit fail");
+          half = best[0]; length = best[1];
+          // 파동 간격이 너무 좁으면 길이를 늘리는 대신 기울기를 줄인다 (최소 길이 85·최소 기울기 0.15)
+          if (length < 70 || 2 * half / (0.22 * length) > 2.6) {
+            const sign = small === "up" ? -1 : (small === "down" ? 1 : 0);
+            let best2 = null;
+            for (let len2 = 70; len2 <= 175; len2 += 5) for (let s10 = 60; s10 <= 280; s10 += 5) {
+              const h2 = s10 / 10, off2 = offOf(h2), rEnd2 = BIGPOS_OFF[bp] - off2;
+              if (Math.abs(rEnd2) > B - h2 - 1) continue;
+              const offs = seq0.map(function (side) { return side === "top" ? -h2 : h2; }).concat([off2]);
+              const xs0 = fracs0.map(function (f) { return f * len2; }).concat([len2]);
+              const mags = sign === 0 ? [0] : Array.from({ length: 36 }, function (_, i) { return (37 - i) / 100; });
+              for (const mag of mags) {
+                const s2 = sign * mag, rStart2 = rEnd2 - (s2 - b) * len2;
+                if (Math.abs(rStart2) > B - h2 - 1) continue;
+                let ok = true;
+                for (let i = 0; i < offs.length - 1; i++) {
+                  const dy = (offs[i + 1] - offs[i]) + s2 * (xs0[i + 1] - xs0[i]);
+                  const need = (i === offs.length - 2 && (st === "brkUp" || st === "brkDown")) ? 0.85 : 0.42;
+                  if (Math.abs(dy) / (xs0[i + 1] - xs0[i]) < need) { ok = false; break; }
+                  if ((offs[i + 1] - offs[i]) !== 0 && dy * (offs[i + 1] - offs[i]) <= 0) { ok = false; break; }
+                }
+                if (!ok) continue;
+                const ratio = 2 * h2 / (0.22 * len2);
+                const score = Math.max(0, 90 - len2) + Math.max(0, 32 - 2 * h2) * 2 + Math.max(0, 0.15 - mag) * 400
+                  + Math.max(0, ratio - 2.2) * 30 + (0.37 - mag) * 40 + (56 - 2 * h2) * 0.5 + Math.abs(len2 - 120) * 0.2;
+                if (!best2 || score < best2[0]) best2 = [score, h2, len2, s2];
+              }
+            }
+            if (best2) { half = best2[1]; length = best2[2]; s = best2[3]; }
+          }
+          slope = s;
+          const x0 = ENDX - length;
+          centerEnd = end[1] - offOf(half);
+          const sY = function (x, off) { return centerEnd + off + s * (x - ENDX); };
+          touches = seq0.map(function (side, i) {
+            const x = x0 + fracs0[i] * length;
+            return [x, sY(x, side === "top" ? -half : half), side];
+          });
+          const first = touches[0];
+          const needDir = first[2] === "bottom" ? 1 : -1;
+          const rFirst = (centerEnd + s * (first[0] - ENDX)) - bigCenter(first[0]);
+          const prevDir = bigPts[3][1] > bigPts[2][1] ? 1 : -1;
+          pts = bigPts.concat(transition(bigPts[3], prevDir, [first[0], first[1]], needDir, rFirst),
+                              touches.map(function (t) { return [t[0], t[1]]; }));
+          smallLines = [[x0, sY(x0, -half)], [505, sY(505, -half)], [x0, sY(x0, half)], [505, sY(505, half)]];
+        }
+        // ---- 다이버 ----
+        let dots = null, rsi = null;
+        const div = (state.div === "bottom" || state.div === "top") ? state.div : "none";
+        if (div !== "none" && !noChan) {
+          const isB = div === "bottom"; // 상승 다이버=하단, 하락 다이버=상단
+          const rel = state.divSmallRel;
+          if (rel === "overlap" && small !== "none") {
+            // 겹침: 작은 채널 터치점 자체가 다이버 극값
+            const side = isB ? "bottom" : "top";
+            const touchIdx = [];
+            touches.forEach(function (t, i) { if (t[2] === side) touchIdx.push(pts.length - touches.length + i); });
+            const endIsDot = (st === side);
+            if (endIsDot) {
+              // 끝점이 두 번째 극값인 경우: 끝점 직전에 극값 점을 넣어 두 번째 저점/고점을 갱신한다
+              // (끝점과 같은 터치 에피소드라 터치 횟수는 각 2번 유지)
+              const d1 = pts[touchIdx[0]];
+              const dipY = isB ? Math.max(end[1] + 16, d1[1] + 12) : Math.min(end[1] - 16, d1[1] - 12);
+              const dip = [ENDX - 20, dipY];
+              pts = pts.concat([dip]);
+              dots = [[d1[0], d1[1]], dip];
+            } else {
+              const i1 = touchIdx[0], i2 = touchIdx[1];
+              // 두 번째 극값이 첫 번째를 갱신하게, 필요하면 채널선 밖으로 살짝 빼서 찍는다
+              if (isB && pts[i2][1] < pts[i1][1] + 12) {
+                pts[i2] = [pts[i2][0], Math.min(232, pts[i1][1] + 12)];
+                if (pts[i2][1] < pts[i1][1] + 12) pts[i1] = [pts[i1][0], pts[i2][1] - 12];
+              }
+              if (!isB && pts[i2][1] > pts[i1][1] - 12) {
+                pts[i2] = [pts[i2][0], Math.max(8, pts[i1][1] - 12)];
+                if (pts[i2][1] > pts[i1][1] - 12) pts[i1] = [pts[i1][0], pts[i2][1] + 12];
+              }
+              dots = [[pts[i1][0], pts[i1][1]], [pts[i2][0], pts[i2][1]]];
+            }
+          } else {
+            // 먼저/해당 없음/작은 채널 없음: 큰 채널 왼쪽 구간, 가격선 자체를 다이버에 맞게 다시 그린다
+            const sgn = isB ? 1 : -1;
+            const wave = [
+              [20, bigCenter(20) - sgn * B],
+              [95, bigCenter(95) + sgn * 72],
+              [155, bigCenter(155) + sgn * 10],
+              [220, bigCenter(220) + sgn * 92]
+            ];
+            dots = [wave[1], wave[3]];
+            const tail = small !== "none" ? touches.map(function (t) { return [t[0], t[1]]; }) : [];
+            const target = small !== "none" ? [touches[0][0], touches[0][1]] : end;
+            const needDir = small !== "none" ? (touches[0][2] === "bottom" ? 1 : -1) : null;
+            const rTarget = small !== "none"
+              ? (centerEnd + slope * (target[0] - ENDX)) - bigCenter(target[0])
+              : BIGPOS_OFF[bp];
+            const prevDir = sgn;
+            pts = wave.concat(transition(wave[3], prevDir, target, needDir, rTarget), tail);
+          }
+          // 보라 RSI선: 반대 기울기, 상승은 가격선 하단·하락은 가격선 상단, 동떨어지지 않게
+          const rOff = isB ? Math.min(24, 234 - dots[0][1]) : Math.min(24, dots[0][1] - 6);
+          rsi = isB
+            ? [[dots[0][0], dots[0][1] + rOff], [dots[1][0], dots[0][1] + Math.max(4, rOff - 14)]]
+            : [[dots[0][0], dots[0][1] - rOff], [dots[1][0], dots[0][1] - Math.max(4, rOff - 14)]];
+        }
+        // 돌파/이탈 색 시작점: 작은 채널 선과 교차하는 시점
+        let cross = null;
+        if ((st === "brkUp" || st === "brkDown") && smallLines) {
+          const a = st === "brkUp" ? smallLines[0] : smallLines[2];
+          const bb = st === "brkUp" ? smallLines[1] : smallLines[3];
+          const p1 = pts[pts.length - 1], p2 = end;
+          const den = (p2[0] - p1[0]) * (bb[1] - a[1]) - (p2[1] - p1[1]) * (bb[0] - a[0]);
+          let t = den ? ((a[0] - p1[0]) * (bb[1] - a[1]) - (a[1] - p1[1]) * (bb[0] - a[0])) / den : 0.5;
+          t = Math.max(0, Math.min(1, t));
+          cross = [p1[0] + (p2[0] - p1[0]) * t, p1[1] + (p2[1] - p1[1]) * t];
+        }
+        return { W: W, H: H, big: big, bp: bp, small: small, st: st, noChan: noChan,
+                 pts: pts, end: end, touches: touches, smallLines: smallLines,
+                 half: half, length: length, slope: slope, centerEnd: centerEnd,
+                 dots: dots, rsi: rsi, cross: cross, div: div,
+                 bigCenter: bigCenter, B: B };
+      }
+      if (typeof window !== "undefined") window.__vizGeom872 = vizGeom872;
+      function vizScene(state, isStatic, host) {
+        let g;
+        try { g = vizGeom872(state); } catch (e) { g = vizGeom872({ slope: "flat", pos: "mid" }); }
+        const VW = 540, FX = 1;
+        const P = function (p) { return (p[0] * FX).toFixed(1) + "," + p[1].toFixed(1); };
+        const path = function (arr) { return "M" + arr.map(P).join(" L"); };
+        const suf = isStatic ? "-s" : "";
+        let svg = "";
+        if (!g.noChan) {
+          const bc = g.bigCenter;
+          svg += '<path class="rv872-chan' + suf + '" pathLength="100" d="' + path([[20, bc(20) - g.B], [520, bc(520) - g.B]]) + '"/>';
+          svg += '<path class="rv872-chan' + suf + '" pathLength="100" d="' + path([[20, bc(20) + g.B], [520, bc(520) + g.B]]) + '"/>';
+          svg += '<path class="rv872-zone' + suf + '" d="' + path([[20, bc(20)], [520, bc(520)]]) + '"/>';
+        }
+        const priceCls = "rv872-price" + suf;
+        if (g.cross) {
+          const col = g.st === "brkUp" ? "#38bdf8" : "#fb7185";
+          svg += '<path class="' + priceCls + '" pathLength="100" d="' + path(g.pts.concat([g.cross])) + '"/>';
+          svg += '<path fill="none" stroke="' + col + '" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" d="' + path([g.cross, g.end]) + '"/>';
+        } else {
+          svg += '<path class="' + priceCls + '" pathLength="100" d="' + path(g.pts.concat([g.end])) + '"/>';
+        }
+        if (g.smallLines) {
+          const sl = g.smallLines;
+          svg += '<path class="rv872-small' + suf + '" d="' + path([sl[0], sl[1]]) + '"/>';
+          svg += '<path class="rv872-small' + suf + '" d="' + path([sl[2], sl[3]]) + '"/>';
+        }
+        const endCol = g.st === "brkUp" ? "#38bdf8" : (g.st === "brkDown" ? "#fb7185" : "#34d399");
+        svg += '<circle fill="none" stroke="' + endCol + '" stroke-width="4" cx="' + (g.end[0] * FX).toFixed(1) + '" cy="' + g.end[1].toFixed(1) + '" r="9"/>';
+        if (g.dots) {
+          svg += '<g' + (state.divExhausted ? ' class="rv-div-exhausted"' : "") + '>';
+          svg += '<path class="rv872-divm' + suf + '" pathLength="100" d="' + path(g.rsi) + '"/>';
+          g.dots.forEach(function (d) {
+            svg += '<circle class="rv872-divpd' + suf + '" cx="' + (d[0] * FX).toFixed(1) + '" cy="' + d[1].toFixed(1) + '" r="6.5"/>';
+          });
+          g.rsi.forEach(function (d) {
+            svg += '<circle class="rv872-divd' + suf + '" cx="' + (d[0] * FX).toFixed(1) + '" cy="' + d[1].toFixed(1) + '" r="5"/>';
+          });
+          svg += "</g>";
+        }
+        return '<svg viewBox="0 0 ' + VW + ' 240" class="rv-svg" preserveAspectRatio="none" aria-hidden="true">' + svg + "</svg>";
       }
       function vizStack(scenes, altCls, host) {
         let h = '<div class="rv-stack ' + altCls + '">';
